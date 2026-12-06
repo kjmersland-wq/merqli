@@ -1,0 +1,669 @@
+{
+ "excluded": [
+  {
+   "id": "lemon_squeezy",
+   "name": "Lemon Squeezy",
+   "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+   "source": "https://docs.lemonsqueezy.com/migration"
+  }
+ ],
+ "providers": [
+  {
+   "adapter_status": "planned",
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [
+     "PL",
+     "NO"
+    ],
+    "mode": "list",
+    "source": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "yes",
+    "sole_trader": "yes"
+   },
+   "entity_note": null,
+   "entity_overrides": {},
+   "entity_source": "https://docs.dodopayments.com/miscellaneous/verification-process",
+   "extra_sources": [],
+   "features": {
+    "license_keys": "yes",
+    "python_sdk": "yes",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": null,
+    "fixed_usd": "0.4",
+    "note": "Plus possible surcharges; see pricing page.",
+    "percent": "4.0",
+    "percent_on_top": null
+   },
+   "fees_source": "https://dodopayments.com/pricing",
+   "id": "dodo",
+   "name": "Dodo Payments",
+   "products": {
+    "ai_app": "yes",
+    "digital_content": "yes",
+    "downloadable_software": "yes",
+    "marketplace": "check",
+    "physical_goods": "no",
+    "saas": "yes",
+    "services": "check",
+    "wordpress_plugin_theme": "yes"
+   },
+   "products_source": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance",
+   "review_time": "1-3 business days",
+   "role": "merchant_of_record",
+   "site_requirements": [
+    {
+     "copy_text": null,
+     "id": "live_public",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "price_visible",
+     "level": "required",
+     "note": "Include billing interval for subscriptions",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "terms",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "privacy",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "refund_cancellation",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "contact",
+     "level": "required",
+     "note": "Monitored support email or contact form",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "not_login_wall",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "matches_application",
+     "level": "manual",
+     "note": "Description, price and delivery on site must match your application form",
+     "user_agent": null
+    }
+   ],
+   "site_source": "https://docs.dodopayments.com/miscellaneous/verification-process",
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "planned",
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [],
+    "mode": "check",
+    "source": "https://www.paddle.com/help"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "yes",
+    "sole_trader": "yes"
+   },
+   "entity_note": null,
+   "entity_overrides": {},
+   "entity_source": "https://www.paddle.com/help/start/account-verification/what-is-account-verification",
+   "extra_sources": [
+    "https://www.paddle.com/seller-guides/seller-handbook"
+   ],
+   "features": {
+    "license_keys": "check",
+    "python_sdk": "yes",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": null,
+    "fixed_usd": "0.5",
+    "note": "Custom pricing may apply for products under $10.",
+    "percent": "5.0",
+    "percent_on_top": null
+   },
+   "fees_source": "https://www.paddle.com/pricing",
+   "id": "paddle",
+   "name": "Paddle",
+   "products": {
+    "ai_app": "yes",
+    "digital_content": "check",
+    "downloadable_software": "yes",
+    "marketplace": "no",
+    "physical_goods": "no",
+    "saas": "yes",
+    "services": "no",
+    "wordpress_plugin_theme": "yes"
+   },
+   "products_source": "https://www.paddle.com/seller-guides/seller-handbook",
+   "review_time": null,
+   "role": "merchant_of_record",
+   "site_requirements": [
+    {
+     "copy_text": null,
+     "id": "live_public",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "https",
+     "level": "recommended",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "product_description",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "price_visible",
+     "level": "required",
+     "note": "Must match your Paddle catalog",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "terms",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "privacy",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "refund_cancellation",
+     "level": "required",
+     "note": "Refund window 14-90 days; 'all sales are final' is typically rejected; 30 days recommended",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "contact",
+     "level": "required",
+     "note": "Reachable within 2 clicks from homepage; email and phone recommended",
+     "user_agent": null
+    },
+    {
+     "copy_text": "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.",
+     "id": "mor_clause",
+     "level": "required",
+     "note": "Terms must name Paddle.com as Merchant of Record",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "legal_name_in_terms",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "domain_approval",
+     "level": "manual",
+     "note": "Paddle approves each checkout domain",
+     "user_agent": null
+    }
+   ],
+   "site_source": "https://developer.paddle.com/build/go-live-checklist",
+   "strictness": "high",
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "planned",
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [
+     "PL"
+    ],
+    "mode": "list",
+    "source": "https://polar.sh/docs/merchant-of-record/supported-countries"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "check",
+    "sole_trader": "yes"
+   },
+   "entity_note": "Individuals allowed where Stripe Connect Express supports individuals in your country",
+   "entity_overrides": {},
+   "entity_source": "https://polar.sh/docs/merchant-of-record/supported-countries",
+   "extra_sources": [],
+   "features": {
+    "license_keys": "yes",
+    "python_sdk": "yes",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": null,
+    "fixed_usd": "0.5",
+    "note": "Starter plan. Pro $20/mo: 3.8% + $0.40. +1.5% for non-US cards. Fee is on amount incl. tax.",
+    "percent": "5.0",
+    "percent_on_top": null
+   },
+   "fees_source": "https://polar.sh/docs/merchant-of-record/fees",
+   "id": "polar",
+   "name": "Polar",
+   "products": {
+    "ai_app": "yes",
+    "digital_content": "yes",
+    "downloadable_software": "yes",
+    "marketplace": "check",
+    "physical_goods": "no",
+    "saas": "yes",
+    "services": "check",
+    "wordpress_plugin_theme": "yes"
+   },
+   "products_source": null,
+   "review_time": "Automatic review usually 1-2 minutes",
+   "role": "merchant_of_record",
+   "site_requirements": [
+    {
+     "copy_text": null,
+     "id": "https",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "loads_fast",
+     "level": "required",
+     "note": "Polar must load the page within 5 seconds",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "not_bot_blocked",
+     "level": "required",
+     "note": "Cloudflare/Vercel bot challenges cause 'could not reach this URL'. Allow user agent 'Polar/1.0 (+https://polar.sh)'",
+     "user_agent": "Polar/1.0 (+https://polar.sh)"
+    },
+    {
+     "copy_text": null,
+     "id": "not_login_wall",
+     "level": "required",
+     "note": "No login, password, coming-soon or IP allowlist",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "product_description",
+     "level": "required",
+     "note": "At least 30 characters",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "support_email_same_domain",
+     "level": "recommended",
+     "note": null,
+     "user_agent": null
+    }
+   ],
+   "site_source": "https://polar.sh/docs/merchant-of-record/review-checklist",
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "none",
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [
+     "PL"
+    ],
+    "mode": "list",
+    "source": "https://docs.creem.io/merchant-of-record/supported-countries"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "yes",
+    "sole_trader": "yes"
+   },
+   "entity_note": null,
+   "entity_overrides": {},
+   "entity_source": null,
+   "extra_sources": [],
+   "features": {
+    "license_keys": "yes",
+    "python_sdk": "check",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": null,
+    "fixed_usd": "0.4",
+    "note": null,
+    "percent": "3.9",
+    "percent_on_top": null
+   },
+   "fees_source": "https://www.creem.io/pricing",
+   "id": "creem",
+   "name": "Creem",
+   "products": {
+    "ai_app": "yes",
+    "digital_content": "yes",
+    "downloadable_software": "yes",
+    "marketplace": "no",
+    "physical_goods": "no",
+    "saas": "yes",
+    "services": "no",
+    "wordpress_plugin_theme": "check"
+   },
+   "products_source": null,
+   "review_time": "1-2 business days",
+   "role": "merchant_of_record",
+   "site_requirements": [
+    {
+     "copy_text": null,
+     "id": "live_public",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "own_domain",
+     "level": "required",
+     "note": "Rejected: *.vercel.app, *.netlify.app, *.github.io, *.pages.dev, *.workers.dev, Notion, Google Sites, social profiles, Gumroad/Payhip/Whop pages, GitHub repos",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "terms",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "privacy",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "price_visible",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "product_description",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "support_email_same_domain",
+     "level": "required",
+     "note": "Email in your Creem business details must match the site",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "no_fake_social_proof",
+     "level": "manual",
+     "note": null,
+     "user_agent": null
+    }
+   ],
+   "site_source": "https://docs.creem.io/merchant-of-record/account-reviews/account-reviews",
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "planned",
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [],
+    "mode": "check",
+    "source": null
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "yes",
+    "sole_trader": "yes"
+   },
+   "entity_note": null,
+   "entity_overrides": {},
+   "entity_source": "https://freemius.com/help/faq/all/",
+   "extra_sources": [],
+   "features": {
+    "license_keys": "yes",
+    "python_sdk": "no",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": null,
+    "fixed_usd": "0.5",
+    "note": "Plus gateway fees (not quantified on pricing page). WordPress offering +2.3%.",
+    "percent": "3.8",
+    "percent_on_top": null
+   },
+   "fees_source": "https://freemius.com/pricing/",
+   "id": "freemius",
+   "name": "Freemius",
+   "products": {
+    "ai_app": "yes",
+    "digital_content": "no",
+    "downloadable_software": "yes",
+    "marketplace": "no",
+    "physical_goods": "no",
+    "saas": "yes",
+    "services": "no",
+    "wordpress_plugin_theme": "yes"
+   },
+   "products_source": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/",
+   "review_time": null,
+   "role": "merchant_of_record",
+   "site_requirements": [],
+   "site_source": "https://freemius.com/help/documentation/selling-with-freemius/verification/",
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "planned",
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [],
+    "mode": "list",
+    "source": "https://stripe.com/global"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "check",
+    "sole_trader": "yes"
+   },
+   "entity_note": null,
+   "entity_overrides": {
+    "PL": {
+     "company": null,
+     "individual": "no",
+     "note": "Only businesses (including sole proprietors) located in Poland",
+     "sole_trader": null,
+     "source": "https://stripe.com/en-pl/legal/ssa/pl"
+    }
+   },
+   "entity_source": null,
+   "extra_sources": [],
+   "features": {
+    "license_keys": "no",
+    "python_sdk": "yes",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": "1.00 PLN",
+    "fixed_usd": null,
+    "note": "Example: Poland, EEA cards. Varies by country; international cards cost more. Stripe Tax only calculates tax; you register and file yourself.",
+    "percent": "1.5",
+    "percent_on_top": null
+   },
+   "fees_source": "https://stripe.com/en-pl/pricing",
+   "id": "stripe",
+   "name": "Stripe",
+   "products": {
+    "ai_app": "yes",
+    "digital_content": "yes",
+    "downloadable_software": "yes",
+    "marketplace": "check",
+    "physical_goods": "yes",
+    "saas": "yes",
+    "services": "yes",
+    "wordpress_plugin_theme": "yes"
+   },
+   "products_source": null,
+   "review_time": null,
+   "role": "processor",
+   "site_requirements": [
+    {
+     "copy_text": null,
+     "id": "product_description",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "currency_clear",
+     "level": "recommended",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "contact",
+     "level": "required",
+     "note": "More than a contact form: email, phone or chat",
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "refund_cancellation",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "privacy",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    },
+    {
+     "copy_text": null,
+     "id": "https",
+     "level": "required",
+     "note": null,
+     "user_agent": null
+    }
+   ],
+   "site_source": "https://docs.stripe.com/get-started/checklist/website",
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "none",
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [],
+    "mode": "list",
+    "source": "https://docs.stripe.com/payments/managed-payments/eligibility"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "no",
+    "sole_trader": "yes"
+   },
+   "entity_note": null,
+   "entity_overrides": {},
+   "entity_source": "https://docs.stripe.com/payments/managed-payments/eligibility",
+   "extra_sources": [],
+   "features": {},
+   "fees": {
+    "builds_on": "stripe",
+    "fixed_local": null,
+    "fixed_usd": null,
+    "note": "+3.5% on top of standard Stripe fees, on the amount incl. tax",
+    "percent": null,
+    "percent_on_top": "3.5"
+   },
+   "fees_source": "https://stripe.com/managed-payments",
+   "id": "stripe_managed_payments",
+   "name": "Stripe Managed Payments",
+   "products": {
+    "ai_app": "yes",
+    "digital_content": "yes",
+    "downloadable_software": "yes",
+    "marketplace": "no",
+    "physical_goods": "no",
+    "saas": "yes",
+    "services": "no",
+    "wordpress_plugin_theme": "yes"
+   },
+   "products_source": null,
+   "review_time": null,
+   "role": "merchant_of_record",
+   "site_requirements": [],
+   "site_source": null,
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  }
+ ],
+ "verified_at": "2026-12-06",
+ "verified_at_default": "2026-12-06"
+}
