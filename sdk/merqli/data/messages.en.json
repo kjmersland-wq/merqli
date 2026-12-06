@@ -324,5 +324,7 @@
   "cli.test_purchase.cards": "Test card",
   "cli.test_purchase.cards_check": "See the provider's own test-card page: {link}",
   "cli.test_purchase.open": "Open this checkout in your browser",
-  "connect.step.key.manual_local": "In the provider's dashboard, in test mode, create a key with only these permissions: {permissions}. Merqli cannot use it for this provider yet, so it stays with you: put it in your own .env when your app needs it."
+  "connect.step.key.manual_local": "In the provider's dashboard, in test mode, create a key with only these permissions: {permissions}. Merqli cannot use it for this provider yet, so it stays with you: put it in your own .env when your app needs it.",
+  "match.approx.quote_only": "This provider publishes no rate card, so the fee is not estimated. Ask them for a quote.",
+  "match.score.fee_quote": "No published rate, so the fee is not part of the score. Ask the provider for a quote."
 }

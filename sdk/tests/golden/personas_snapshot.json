@@ -136,6 +136,52 @@
      "verify_url": null
     },
     {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 70,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
      "adapter_status": "planned",
      "fee": {
       "approximate": false,
@@ -353,6 +399,71 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
     }
    ],
    "not_available": [
@@ -451,7 +562,179 @@
      "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
     }
    ],
-   "self_vat": [],
+   "self_vat": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://help.mollie.com/hc/en-us/articles/115000481665-What-documents-do-I-need-to-set-up-my-Mollie-account"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://help.mollie.com/hc/en-us/articles/115000481665-What-documents-do-I-need-to-set-up-my-Mollie-account"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+    }
+   ],
    "verified_at": "2026-12-06"
   }
  },
@@ -839,6 +1122,68 @@
      "adapter_status": "none",
      "fee": {
       "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.wordpress_plugin_theme"
+       },
+       "points": null,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://fastspring.com/pricing/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
       "approximate_reason": "fixed_local",
       "customer_pays": {
        "amount": 2900,
@@ -899,6 +1244,71 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.wordpress_plugin_theme"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
     }
    ],
    "not_available": [],
@@ -981,6 +1391,168 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.wordpress_plugin_theme"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.mollie.com/pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.sole_trader"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "NO"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.wordpress_plugin_theme"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -1001,7 +1573,7 @@
     ],
     "wants_mor": true
    },
-   "best": null,
+   "best": "gumroad",
    "excluded": [
     {
      "name": "Lemon Squeezy",
@@ -1010,7 +1582,135 @@
      "source": "https://docs.lemonsqueezy.com/migration"
     }
    ],
-   "main": [],
+   "main": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 65,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "GB"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/13-getting-paid"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 30,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/13-getting-paid"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://fastspring.com/pricing/"
+    }
+   ],
    "not_available": [
     {
      "adapter_status": "none",
@@ -1383,6 +2083,159 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.mollie.com/pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "GB"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -1589,6 +2442,142 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://fastspring.com/pricing/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/13-getting-paid"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/13-getting-paid"
     }
    ],
    "not_available": [
@@ -1688,6 +2677,53 @@
      "section": "not_available",
      "status": "not_eligible",
      "verify_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "country_no",
+      "message_key": "match.reason.country_no",
+      "params": {
+       "country": "US"
+      },
+      "points": null,
+      "source_url": "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
+     },
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "country_no",
+       "message_key": "match.reason.country_no",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
     },
     {
      "adapter_status": "planned",
@@ -1881,6 +2917,96 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/en-pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -1901,7 +3027,7 @@
     ],
     "wants_mor": true
    },
-   "best": "dodo",
+   "best": "fastspring",
    "excluded": [
     {
      "name": "Lemon Squeezy",
@@ -1911,6 +3037,101 @@
     }
    ],
    "main": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 70,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 60,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
     {
      "adapter_status": "planned",
      "fee": {
@@ -2404,6 +3625,159 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.digital_content"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.mollie.com/pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DE"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.digital_content"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -2797,6 +4171,77 @@
      "adapter_status": "none",
      "fee": {
       "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.ai_app"
+       },
+       "points": null,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": 0,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://fastspring.com/pricing/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
       "approximate_reason": "fixed_local",
       "customer_pays": {
        "amount": 2900,
@@ -2866,6 +4311,80 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.ai_app"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": 5,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
     }
    ],
    "not_available": [],
@@ -2957,6 +4476,186 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 40,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.ai_app"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_no",
+       "message_key": "match.score.feature_no",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": -15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.mollie.com/pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 40,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.sole_trader"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.ai_app"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_no",
+       "message_key": "match.score.feature_no",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": -15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -2977,7 +4676,7 @@
     ],
     "wants_mor": true
    },
-   "best": "dodo",
+   "best": "fastspring",
    "excluded": [
     {
      "name": "Lemon Squeezy",
@@ -2987,6 +4686,43 @@
     }
    ],
    "main": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 65,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
     {
      "adapter_status": "planned",
      "fee": {
@@ -3312,6 +5048,62 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.downloadable_software"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
     }
    ],
    "not_available": [
@@ -3442,6 +5234,159 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/en-pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://help.mollie.com/hc/en-us/articles/115000481665-What-documents-do-I-need-to-set-up-my-Mollie-account"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.downloadable_software"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://help.mollie.com/hc/en-us/articles/115000481665-What-documents-do-I-need-to-set-up-my-Mollie-account"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "SE"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.downloadable_software"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -3639,6 +5584,142 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://fastspring.com/pricing/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/13-getting-paid"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/13-getting-paid"
     }
    ],
    "not_available": [
@@ -3738,6 +5819,53 @@
      "section": "not_available",
      "status": "not_eligible",
      "verify_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "country_no",
+      "message_key": "match.reason.country_no",
+      "params": {
+       "country": "US"
+      },
+      "points": null,
+      "source_url": "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
+     },
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "country_no",
+       "message_key": "match.reason.country_no",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
     },
     {
      "adapter_status": "planned",
@@ -3922,6 +6050,87 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -4117,6 +6326,52 @@
       "en": "Automatic review, usually 1-2 minutes",
       "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
      },
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 70,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      }
+     ],
+     "review_time": null,
      "role": "merchant_of_record",
      "section": "main",
      "status": "eligible",
@@ -4348,6 +6603,145 @@
        "currency": "usd"
       },
       "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.mollie.com/pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
        "amount": 145,
        "currency": "usd"
       },
@@ -4402,6 +6796,71 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
     }
    ],
    "not_available": [],
@@ -4602,6 +7061,151 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://fastspring.com/pricing/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DK"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/13-getting-paid"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/13-getting-paid"
     }
    ],
    "not_available": [
@@ -4876,6 +7480,186 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.mollie.com/pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.sole_trader"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DK"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -5295,6 +8079,73 @@
      "adapter_status": "none",
      "fee": {
       "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://developer.fastspring.com/docs/tax-information-reporting"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://developer.fastspring.com/docs/payout-portal-overview"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://developer.fastspring.com/docs/tax-information-reporting"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
       "approximate_reason": "fixed_local",
       "customer_pays": {
        "amount": 2900,
@@ -5360,6 +8211,76 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/260-your-payout-settings-page"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/13-getting-paid"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/260-your-payout-settings-page"
     }
    ],
    "not_available": [],
@@ -5447,6 +8368,160 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/en-pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://help.mollie.com/hc/en-us/articles/115000481665-What-documents-do-I-need-to-set-up-my-Mollie-account"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://help.mollie.com/hc/en-us/articles/115000481665-What-documents-do-I-need-to-set-up-my-Mollie-account"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -5468,7 +8543,7 @@
     ],
     "wants_mor": true
    },
-   "best": "dodo",
+   "best": "fastspring",
    "excluded": [
     {
      "name": "Lemon Squeezy",
@@ -5478,6 +8553,43 @@
     }
    ],
    "main": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2900,
+       "currency": "usd"
+      }
+     },
+     "fit": 65,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
     {
      "adapter_status": "planned",
      "fee": {
@@ -5796,6 +8908,71 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 454,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2446,
+       "currency": "usd"
+      }
+     },
+     "fit": 45,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "FR"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/13-getting-paid"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:454:usd",
+        "keep": "money:2446:usd"
+       },
+       "points": 10,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/13-getting-paid"
     }
    ],
    "not_available": [
@@ -5917,6 +9094,159 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 52,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2848,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.digital_content"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:52:usd",
+        "keep": "money:2848:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.mollie.com/pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 84,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2816,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "FR"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.digital_content"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:84:usd",
+        "keep": "money:2816:usd"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"
@@ -6060,6 +9390,52 @@
       "en": "Automatic review, usually 1-2 minutes",
       "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
      },
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "quote_only",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 0,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4900,
+       "currency": "eur"
+      }
+     },
+     "fit": 70,
+     "main_reason": null,
+     "name": "FastSpring",
+     "provider_id": "fastspring",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_quote",
+       "params": {},
+       "points": 15,
+       "source_url": "https://fastspring.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://fastspring.com/pricing/"
+      }
+     ],
+     "review_time": null,
      "role": "merchant_of_record",
      "section": "main",
      "status": "eligible",
@@ -6325,6 +9701,71 @@
      "section": "main",
      "status": "needs_check",
      "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_other_currency",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 632,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4268,
+       "currency": "eur"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Gumroad",
+     "provider_id": "gumroad",
+     "reasons": [
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:632:eur",
+        "keep": "money:4268:eur"
+       },
+       "points": 15,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://gumroad.com/help/article/66-gumroads-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://gumroad.com/help/article/121-sales-tax-on-gumroad"
     }
    ],
    "not_available": [],
@@ -6407,6 +9848,168 @@
      "section": "self_vat",
      "status": "needs_check",
      "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 88,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4812,
+       "currency": "eur"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "Mollie",
+     "provider_id": "mollie",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:88:eur",
+        "keep": "money:4812:eur"
+       },
+       "points": 15,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.mollie.com/pl/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.mollie.com/pl/pricing"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 142,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4758,
+       "currency": "eur"
+      }
+     },
+     "fit": 55,
+     "main_reason": null,
+     "name": "PayPal",
+     "provider_id": "paypal",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.sole_trader"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.saas"
+       },
+       "points": null,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:142:eur",
+        "keep": "money:4758:eur"
+       },
+       "points": 15,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paypal.com/pl/business/paypal-business-fees"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://www.paypal.com/pl/business/paypal-business-fees"
     }
    ],
    "verified_at": "2026-12-06"

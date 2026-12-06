@@ -175,5 +175,6 @@
   "start.connect.cards.none": "See the provider's own test-card page.",
   "start.connect.install": "Install the open-source SDK and CLI",
   "start.connect.toggle": "Connect {provider}",
-  "start.connect.sandbox_note": "Use test mode first. {note}"
+  "start.connect.sandbox_note": "Use test mode first. {note}",
+  "start.pricing_on_request": "Pricing on request"
 }

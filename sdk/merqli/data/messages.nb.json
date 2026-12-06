@@ -324,5 +324,7 @@
   "cli.test_purchase.cards": "Testkort",
   "cli.test_purchase.cards_check": "Se leverandørens egen side med testkort: {link}",
   "cli.test_purchase.open": "Åpne denne kassen i nettleseren",
-  "connect.step.key.manual_local": "Lag en nøkkel i testmodus i dashbordet til leverandøren, med bare disse tillatelsene: {permissions}. Merqli kan ikke bruke den for denne leverandøren ennå, så den blir hos deg: legg den i din egen .env når appen trenger den."
+  "connect.step.key.manual_local": "Lag en nøkkel i testmodus i dashbordet til leverandøren, med bare disse tillatelsene: {permissions}. Merqli kan ikke bruke den for denne leverandøren ennå, så den blir hos deg: legg den i din egen .env når appen trenger den.",
+  "match.approx.quote_only": "Leverandøren publiserer ingen prisliste, så gebyret er ikke anslått. Be dem om et tilbud.",
+  "match.score.fee_quote": "Ingen publisert pris, så gebyret teller ikke med i poengsummen. Be leverandøren om et tilbud."
 }

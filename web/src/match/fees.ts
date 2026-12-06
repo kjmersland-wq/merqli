@@ -20,6 +20,7 @@ function feeScaled(
   if (depth > 3) throw new Error("fees.builds_on is nested too deeply");
   const fees = provider.fees;
   let total = 0n;
+  if (fees.quote_only) notes.push("quote_only");
   if (fees.builds_on) {
     const base = data.providers.find((p) => p.id === fees.builds_on);
     if (!base) throw new Error(`unknown provider ${fees.builds_on}`);

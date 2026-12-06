@@ -40,6 +40,10 @@ only. `check` means unverified and is never shown as a fact.
 | Creem | `yes` | `on_create` | `yes` | `embedded` | `yes` | `no` | `check` | `yes` |
 | Freemius | `no` | `dashboard_only` | `no` | `no` | `link_builder` | `no` | `check` | `yes` |
 | Stripe | `yes` | `on_create` | `yes` | `separate_call` | `yes` | `no` | `no` | `no` |
+| FastSpring | `check` | `dashboard_only` | `yes` | `check` | `yes` | `no` | `check` | `yes` |
+| Gumroad | `check` | `none_unsigned` | `check` | `check` | `link_builder` | `no` | `check` | `yes` |
+| PayPal | `yes` | `none_verify_via_api` | `yes` | `separate_call` | `yes` | `yes` | `check` | `yes` |
+| Mollie | `yes` | `check` | `no` | `no` | `yes` | `check` | `yes` | `yes` |
 
 <!-- END GENERATED -->
 

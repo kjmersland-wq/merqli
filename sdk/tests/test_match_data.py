@@ -21,6 +21,7 @@ def test_expected_providers_and_exclusion() -> None:
     ids = {p.id for p in DATA.providers}
     assert ids == {
         "dodo", "paddle", "polar", "creem", "freemius", "stripe", "stripe_managed_payments",
+        "fastspring", "gumroad", "paypal", "mollie",
     }  # fmt: skip
     assert "lemon_squeezy" not in ids
     assert [x.id for x in DATA.excluded] == ["lemon_squeezy"]
@@ -63,8 +64,8 @@ def test_all_entities_and_products_are_covered_by_valid_values() -> None:
     for provider in DATA.providers:
         assert set(provider.entity) == set(ENTITY_TYPES), provider.id
         assert set(provider.products) <= set(PRODUCT_CATEGORIES), provider.id
-        if provider.id != "stripe_managed_payments" or provider.products:
-            assert set(provider.products) == set(PRODUCT_CATEGORIES), provider.id
+        # Categories a provider does not list are treated as "check" by the matcher, never "no".
+        assert all(v in ("yes", "no", "check") for v in provider.products.values()), provider.id
 
 
 def test_norway_is_not_boolean_false() -> None:
@@ -113,6 +114,7 @@ def test_every_connect_block_lists_http_sources() -> None:
     blocks = [p for p in data.providers if p.connect is not None]
     assert {p.id for p in blocks} == {
         "dodo", "paddle", "polar", "creem", "freemius", "stripe",
+        "fastspring", "gumroad", "paypal", "mollie",
     }  # fmt: skip
     for p in blocks:
         assert p.connect is not None
@@ -123,12 +125,14 @@ def test_every_connect_block_lists_http_sources() -> None:
 
 def test_no_raw_boolean_reaches_the_matcher_or_connect_data() -> None:
     data = load_provider_data().model_dump(mode="json")
+    for provider in data["providers"]:
+        provider["fees"].pop("quote_only")  # the one real boolean in the schema
     assert [v for v in _walk(data) if isinstance(v, bool)] == []
 
 
 def test_connect_capability_values_are_known_words_or_free_text() -> None:
     known = {"yes", "no", "check", "on_create", "separate_call", "embedded", "dashboard_only",
-             "link_builder"}  # fmt: skip
+             "link_builder", "none_unsigned", "none_verify_via_api"}  # fmt: skip
     for p in load_provider_data().providers:
         if p.connect is None:
             continue
@@ -153,3 +157,43 @@ def test_every_user_facing_provider_string_has_en_and_nb() -> None:
         if provider.review_time is not None:
             assert set(provider.review_time) == {"en", "nb"}, provider.id
             assert all(v.strip() for v in provider.review_time.values()), provider.id
+
+
+def test_every_merchant_of_record_has_a_role_source() -> None:
+    for p in DATA.providers:
+        if p.role == "merchant_of_record":
+            assert p.role_source, p.id
+            assert p.role_source == "check" or p.role_source.startswith("https://"), p.id
+
+
+def test_new_providers_follow_the_data_rules() -> None:
+    for pid in ("fastspring", "gumroad", "paypal", "mollie"):
+        p = DATA.get(pid)
+        assert p.adapter_status == "none"
+        assert p.site_requirements == ()
+        assert p.verified_at.isoformat() == "2026-12-06"
+        for group in GROUPS:
+            url, _ = p.source_for(group)
+            assert url and url.startswith("https://"), (pid, group)
+    assert DATA.get("fastspring").fees.quote_only
+    assert DATA.get("paypal").role_source == "check"
+    # Unlisted product categories stay "check" (never silently "no").
+    assert "services" not in DATA.get("paypal").products
+
+
+def test_payout_summaries_have_both_languages_and_a_source() -> None:
+    filled = [p for p in DATA.providers if p.payout is not None]
+    assert {p.id for p in filled} == {"gumroad", "mollie"}
+    for p in filled:
+        assert p.payout is not None
+        assert set(p.payout.summary) == {"en", "nb"}
+        assert p.payout.source.startswith("https://")
+
+
+def test_country_lists_are_two_letter_codes_and_norway_is_a_string() -> None:
+    for pid in ("fastspring", "gumroad", "mollie"):
+        c = DATA.get(pid).countries
+        for code in (*c.known_yes, *c.known_no):
+            assert isinstance(code, str) and len(code) == 2 and code.isupper()
+    assert "NO" in DATA.get("mollie").countries.known_yes
+    assert "NO" in DATA.get("gumroad").countries.known_yes

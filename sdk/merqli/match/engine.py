@@ -170,9 +170,10 @@ def _score(
 
     # An approximate fee leaves out part of the real fee (see match/fees.py), so it must not win
     # the "cheapest" comparison: it gets a neutral half score and is excluded from the baseline.
+    quote_only = fee.approximate_reason is not None and "quote_only" in fee.approximate_reason
     if fee.approximate:
         points = FEE_MAX_POINTS // 2
-        fee_key = "match.score.fee_approx"
+        fee_key = "match.score.fee_quote" if quote_only else "match.score.fee_approx"
     else:
         fee_minor = fee.provider_fee.amount
         points = round(FEE_MAX_POINTS * cheapest_minor / fee_minor) if fee_minor else FEE_MAX_POINTS
@@ -183,7 +184,9 @@ def _score(
             code="fee_score",
             message_key=fee_key,
             points=points,
-            params={
+            params={}
+            if quote_only
+            else {
                 "keep": f"money:{fee.you_keep.amount}:{fee.you_keep.currency}",
                 "fee": f"money:{fee.provider_fee.amount}:{fee.provider_fee.currency}",
             },

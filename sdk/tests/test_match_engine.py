@@ -76,8 +76,9 @@ def test_example_fee_from_the_brief() -> None:
 
 def test_processor_is_listed_but_demoted_when_mor_wanted_and_not_when_not() -> None:
     wanted = run({"country": "NO", "entity": "sole_trader", "sells": ["saas"]})
-    assert [m.provider_id for m in wanted.self_vat] == ["stripe"]
-    assert "stripe" not in [m.provider_id for m in wanted.main]
+    assert {m.provider_id for m in wanted.self_vat} == {"stripe", "paypal", "mollie"}
+    assert all(m.role == "processor" for m in wanted.self_vat)
+    assert all(m.role == "merchant_of_record" for m in wanted.main)
     not_wanted = run(
         {"country": "NO", "entity": "sole_trader", "sells": ["saas"], "wants_mor": False}
     )
@@ -150,7 +151,15 @@ def test_property_a_hard_no_never_ranks_as_eligible(answers: Answers) -> None:
                 value = getattr(override, entity)
             hard_no |= value == "no"
         hard_no |= any(provider.products.get(p, "check") == "no" for p in answers.sells)
-        if answers.country in provider.countries.known_no:
+        country_rule = provider.countries
+        if answers.country is not None and (
+            answers.country in country_rule.known_no
+            or (
+                country_rule.mode == "list"
+                and country_rule.default == "no"
+                and answers.country not in country_rule.known_yes
+            )
+        ):
             hard_no = True
         if hard_no:
             assert match.status == "not_eligible" and match.fit is None
@@ -171,3 +180,30 @@ def test_every_message_key_exists_in_both_languages_and_renders() -> None:
                 for lang in ("en", "nb"):
                     text = render(lang, reason.message_key, reason.params)
                     assert text != reason.message_key and "{" not in text, reason.message_key
+
+
+def test_quote_only_fee_is_never_cheapest_and_shows_no_keep_number() -> None:
+    fee = compute_fee(DATA, DATA.get("fastspring"), Money(amount=2900, currency="usd"))
+    assert fee.approximate and fee.approximate_reason == "quote_only"
+    rec = run({"country": "PL", "entity": "company", "sells": ["saas"]})
+    match = next(m for m in rec.ranked if m.provider_id == "fastspring")
+    reason = next(r for r in match.reasons if r.code == "fee_score")
+    assert reason.message_key == "match.score.fee_quote"
+    assert reason.params == {}  # no "keep" or fee number is offered
+    neutral = next(
+        r.points
+        for m in rec.ranked
+        if m.provider_id == "stripe"
+        for r in m.reasons
+        if r.code == "fee_score"
+    )
+    assert reason.points == neutral  # same neutral half as any approximate fee
+    # The baseline for "cheapest" ignores quote-only providers.
+    cheapest_fee_points = max(
+        r.points or 0
+        for m in rec.ranked
+        if m.provider_id != "fastspring"
+        for r in m.reasons
+        if r.code == "fee_score"
+    )
+    assert (reason.points or 0) <= cheapest_fee_points

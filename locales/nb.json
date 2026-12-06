@@ -175,5 +175,6 @@
   "start.connect.cards.none": "Se leverandørens egen side med testkort.",
   "start.connect.install": "Installer SDK-en og CLI-en (åpen kildekode)",
   "start.connect.toggle": "Koble til {provider}",
-  "start.connect.sandbox_note": "Bruk testmodus først. {note}"
+  "start.connect.sandbox_note": "Bruk testmodus først. {note}",
+  "start.pricing_on_request": "Pris på forespørsel"
 }

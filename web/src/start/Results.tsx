@@ -38,6 +38,10 @@ const CHECK_TO_ITEM: Record<CheckResult["status"], ItemStatus> = {
   unknown: "unverified",
 };
 
+function isQuoteOnly(fee: { approximate_reason: string | null }): boolean {
+  return (fee.approximate_reason ?? "").split(",").includes("quote_only");
+}
+
 function Mark({ status, label }: { status: ItemStatus; label: string }) {
   return (
     <span className={`mark mark-${STATUS_CLASS[status]}`}>
@@ -236,13 +240,19 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
             {best.review_time && <span className="muted">{t("start.review_time", { time: best.review_time[lang] ?? best.review_time.en })}</span>}
           </p>
           <p className="keep">
-            <strong className="num">
-              {t("start.keep_line", {
-                price: formatMoney(lang, best.fee.customer_pays),
-                keep: formatMoney(lang, best.fee.you_keep),
-              })}
-            </strong>{" "}
-            <span className="muted">&middot; {t("report.fee_short", { fee: formatMoney(lang, best.fee.provider_fee) })}</span>
+            {isQuoteOnly(best.fee) ? (
+              <strong>{t("start.pricing_on_request")}</strong>
+            ) : (
+              <>
+                <strong className="num">
+                  {t("start.keep_line", {
+                    price: formatMoney(lang, best.fee.customer_pays),
+                    keep: formatMoney(lang, best.fee.you_keep),
+                  })}
+                </strong>{" "}
+                <span className="muted">&middot; {t("report.fee_short", { fee: formatMoney(lang, best.fee.provider_fee) })}</span>
+              </>
+            )}
           </p>
           <p className="muted small">{t("start.fit_note")}</p>
           <p className="muted small">{t("start.fee_note")}</p>
@@ -340,8 +350,14 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
                     {m.section === "self_vat" && <span className="badge badge-neutral">{t("start.selfvat")}</span>}
                   </div>
                   <p className="small">
-                    <span className="num">{formatMoney(lang, m.fee.you_keep)}</span>{" "}
-                    <span className="muted">/ {formatMoney(lang, m.fee.customer_pays)}</span>
+                    {isQuoteOnly(m.fee) ? (
+                      <span>{t("start.pricing_on_request")}</span>
+                    ) : (
+                      <>
+                        <span className="num">{formatMoney(lang, m.fee.you_keep)}</span>{" "}
+                        <span className="muted">/ {formatMoney(lang, m.fee.customer_pays)}</span>
+                      </>
+                    )}
                     {r && r.items.length > 0 && (
                       <span className="muted"> &middot; {t("readiness.score", { ready: r.ready, total: r.total })}</span>
                     )}

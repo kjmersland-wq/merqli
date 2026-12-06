@@ -213,9 +213,10 @@ function score(
 
   let points: number;
   let feeKey: string;
+  const quoteOnly = (fee.approximate_reason ?? "").split(",").includes("quote_only");
   if (fee.approximate) {
     points = Math.floor(FEE_MAX_POINTS / 2);
-    feeKey = "match.score.fee_approx";
+    feeKey = quoteOnly ? "match.score.fee_quote" : "match.score.fee_approx";
   } else {
     const feeMinor = fee.provider_fee.amount;
     points = feeMinor ? roundHalfEven((FEE_MAX_POINTS * cheapestMinor) / feeMinor) : FEE_MAX_POINTS;
@@ -225,10 +226,12 @@ function score(
   reasons.push(
     reason("fee_score", feeKey, {
       points,
-      params: {
-        keep: `money:${fee.you_keep.amount}:${fee.you_keep.currency}`,
-        fee: `money:${fee.provider_fee.amount}:${fee.provider_fee.currency}`,
-      },
+      params: quoteOnly
+        ? {}
+        : {
+            keep: `money:${fee.you_keep.amount}:${fee.you_keep.currency}`,
+            fee: `money:${fee.provider_fee.amount}:${fee.provider_fee.currency}`,
+          },
       source_url: sourceFor(p, "fees")[0],
     }),
   );

@@ -64,6 +64,7 @@ class Fees(_Model):
     fixed_local: str | None = None
     percent_on_top: Rate | None = None
     builds_on: str | None = None
+    quote_only: bool = False  # no published rate: treated like an approximate fee, never "cheapest"
     note: str | None = None
 
 
@@ -118,10 +119,18 @@ class Connect(_Model):
     sources: tuple[str, ...]
 
 
+class Payout(_Model):
+    """When and how the money arrives; only filled where a source states it."""
+
+    summary: dict[str, str]
+    source: str
+
+
 class Provider(_Model):
     id: str
     name: str
     role: Literal["merchant_of_record", "processor"]
+    role_source: str | None = None  # an official page stating the role; ``check`` if none found
     adapter_status: Literal["available", "planned", "none"]
     fees: Fees
     fees_source: str | None = None
@@ -134,6 +143,7 @@ class Provider(_Model):
     products_source: str | None = None
     features: dict[str, Tri] = {}
     review_time: dict[str, str] | None = None
+    payout: Payout | None = None
     strictness: str | None = None
     connect: Connect | None = None
     site_requirements: tuple[Requirement, ...] = ()

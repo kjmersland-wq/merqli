@@ -13,18 +13,24 @@
       "main": [
         "dodo",
         "creem",
+        "fastspring",
         "freemius",
         "paddle",
-        "polar"
+        "polar",
+        "gumroad"
       ],
-      "self_vat": [],
+      "self_vat": [
+        "mollie",
+        "paypal"
+      ],
       "not_available": {
         "stripe": "entity_no",
         "stripe_managed_payments": "entity_no"
       },
       "eligible": [
         "dodo",
-        "creem"
+        "creem",
+        "fastspring"
       ]
     }
   },
@@ -45,10 +51,14 @@
         "creem",
         "paddle",
         "polar",
-        "stripe_managed_payments"
+        "fastspring",
+        "stripe_managed_payments",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {},
       "eligible": [
@@ -66,10 +76,15 @@
       ]
     },
     "expect": {
-      "best": null,
-      "main": [],
+      "best": "gumroad",
+      "main": [
+        "gumroad",
+        "fastspring"
+      ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {
         "creem": "product_no",
@@ -95,14 +110,18 @@
       "best": "dodo",
       "main": [
         "dodo",
-        "polar"
+        "polar",
+        "fastspring",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "paypal"
       ],
       "not_available": {
         "creem": "product_no",
         "freemius": "product_no",
+        "mollie": "country_no",
         "paddle": "product_no",
         "stripe_managed_payments": "entity_no"
       },
@@ -120,8 +139,10 @@
       "billing": "subscription"
     },
     "expect": {
-      "best": "dodo",
+      "best": "fastspring",
       "main": [
+        "fastspring",
+        "gumroad",
         "dodo",
         "creem",
         "paddle",
@@ -129,12 +150,17 @@
         "stripe_managed_payments"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {
         "freemius": "product_no"
       },
-      "eligible": []
+      "eligible": [
+        "fastspring",
+        "gumroad"
+      ]
     }
   },
   {
@@ -155,10 +181,14 @@
         "polar",
         "freemius",
         "paddle",
-        "stripe_managed_payments"
+        "fastspring",
+        "stripe_managed_payments",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {},
       "eligible": [
@@ -179,21 +209,27 @@
       "billing": "one_time"
     },
     "expect": {
-      "best": "dodo",
+      "best": "fastspring",
       "main": [
+        "fastspring",
         "dodo",
         "freemius",
         "creem",
         "paddle",
-        "polar"
+        "polar",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {
         "stripe_managed_payments": "entity_no"
       },
-      "eligible": []
+      "eligible": [
+        "fastspring"
+      ]
     }
   },
   {
@@ -209,14 +245,18 @@
       "best": "dodo",
       "main": [
         "dodo",
-        "polar"
+        "polar",
+        "fastspring",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "paypal"
       ],
       "not_available": {
         "creem": "product_no",
         "freemius": "product_no",
+        "mollie": "country_no",
         "paddle": "product_no",
         "stripe_managed_payments": "product_no"
       },
@@ -239,17 +279,22 @@
         "dodo",
         "creem",
         "polar",
+        "fastspring",
         "freemius",
         "paddle",
         "stripe",
-        "stripe_managed_payments"
+        "mollie",
+        "paypal",
+        "stripe_managed_payments",
+        "gumroad"
       ],
       "self_vat": [],
       "not_available": {},
       "eligible": [
         "dodo",
         "creem",
-        "polar"
+        "polar",
+        "fastspring"
       ]
     }
   },
@@ -267,10 +312,14 @@
       "best": "dodo",
       "main": [
         "dodo",
-        "polar"
+        "polar",
+        "fastspring",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {
         "creem": "product_no",
@@ -292,10 +341,14 @@
         "creem",
         "paddle",
         "polar",
-        "stripe_managed_payments"
+        "fastspring",
+        "stripe_managed_payments",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {},
       "eligible": []
@@ -313,21 +366,27 @@
       "billing": "one_time"
     },
     "expect": {
-      "best": "dodo",
+      "best": "fastspring",
       "main": [
+        "fastspring",
         "dodo",
         "creem",
         "paddle",
         "polar",
-        "stripe_managed_payments"
+        "stripe_managed_payments",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {
         "freemius": "product_no"
       },
-      "eligible": []
+      "eligible": [
+        "fastspring"
+      ]
     }
   },
   {
@@ -346,18 +405,23 @@
       "main": [
         "dodo",
         "polar",
+        "fastspring",
         "creem",
         "freemius",
         "paddle",
-        "stripe_managed_payments"
+        "stripe_managed_payments",
+        "gumroad"
       ],
       "self_vat": [
-        "stripe"
+        "stripe",
+        "mollie",
+        "paypal"
       ],
       "not_available": {},
       "eligible": [
         "dodo",
         "polar",
+        "fastspring",
         "creem"
       ]
     }

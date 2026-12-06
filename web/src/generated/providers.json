@@ -92,11 +92,13 @@
     "fixed_usd": "0.4",
     "note": "Plus possible surcharges; see pricing page.",
     "percent": "4.0",
-    "percent_on_top": null
+    "percent_on_top": null,
+    "quote_only": false
    },
    "fees_source": "https://dodopayments.com/pricing",
    "id": "dodo",
    "name": "Dodo Payments",
+   "payout": null,
    "products": {
     "ai_app": "yes",
     "digital_content": "yes",
@@ -113,6 +115,7 @@
     "nb": "1-3 virkedager"
    },
    "role": "merchant_of_record",
+   "role_source": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance",
    "site_requirements": [
     {
      "copy_text": null,
@@ -270,11 +273,13 @@
     "fixed_usd": "0.5",
     "note": "Custom pricing may apply for products under $10.",
     "percent": "5.0",
-    "percent_on_top": null
+    "percent_on_top": null,
+    "quote_only": false
    },
    "fees_source": "https://www.paddle.com/pricing",
    "id": "paddle",
    "name": "Paddle",
+   "payout": null,
    "products": {
     "ai_app": "yes",
     "digital_content": "check",
@@ -288,6 +293,7 @@
    "products_source": "https://www.paddle.com/seller-guides/seller-handbook",
    "review_time": null,
    "role": "merchant_of_record",
+   "role_source": "https://www.paddle.com/help/start/intro-to-paddle/how-paddle-is-able-to-take-on-your-vat-and-tax-responsibilities",
    "site_requirements": [
     {
      "copy_text": null,
@@ -467,11 +473,13 @@
     "fixed_usd": "0.5",
     "note": "Starter plan. Pro $20/mo: 3.8% + $0.40. +1.5% for non-US cards. Fee is on amount incl. tax.",
     "percent": "5.0",
-    "percent_on_top": null
+    "percent_on_top": null,
+    "quote_only": false
    },
    "fees_source": "https://polar.sh/docs/merchant-of-record/fees",
    "id": "polar",
    "name": "Polar",
+   "payout": null,
    "products": {
     "ai_app": "yes",
     "digital_content": "yes",
@@ -488,6 +496,7 @@
     "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
    },
    "role": "merchant_of_record",
+   "role_source": "https://polar.sh/docs/merchant-of-record/introduction",
    "site_requirements": [
     {
      "copy_text": null,
@@ -631,11 +640,13 @@
     "fixed_usd": "0.4",
     "note": null,
     "percent": "3.9",
-    "percent_on_top": null
+    "percent_on_top": null,
+    "quote_only": false
    },
    "fees_source": "https://www.creem.io/pricing",
    "id": "creem",
    "name": "Creem",
+   "payout": null,
    "products": {
     "ai_app": "yes",
     "digital_content": "yes",
@@ -652,6 +663,7 @@
     "nb": "1-2 virkedager"
    },
    "role": "merchant_of_record",
+   "role_source": "https://www.creem.io/pricing",
    "site_requirements": [
     {
      "copy_text": null,
@@ -787,11 +799,13 @@
     "fixed_usd": "0.5",
     "note": "Plus gateway fees (not quantified on pricing page). WordPress offering +2.3%.",
     "percent": "3.8",
-    "percent_on_top": null
+    "percent_on_top": null,
+    "quote_only": false
    },
    "fees_source": "https://freemius.com/pricing/",
    "id": "freemius",
    "name": "Freemius",
+   "payout": null,
    "products": {
     "ai_app": "yes",
     "digital_content": "no",
@@ -805,6 +819,7 @@
    "products_source": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/",
    "review_time": null,
    "role": "merchant_of_record",
+   "role_source": "https://freemius.com/merchant-of-record/",
    "site_requirements": [],
    "site_source": "https://freemius.com/help/documentation/selling-with-freemius/verification/",
    "strictness": null,
@@ -910,11 +925,13 @@
     "fixed_usd": null,
     "note": "Example: Poland, EEA cards. Varies by country; international cards cost more. Stripe Tax only calculates tax; you register and file yourself.",
     "percent": "1.5",
-    "percent_on_top": null
+    "percent_on_top": null,
+    "quote_only": false
    },
    "fees_source": "https://stripe.com/en-pl/pricing",
    "id": "stripe",
    "name": "Stripe",
+   "payout": null,
    "products": {
     "ai_app": "yes",
     "digital_content": "yes",
@@ -928,6 +945,7 @@
    "products_source": null,
    "review_time": null,
    "role": "processor",
+   "role_source": null,
    "site_requirements": [
     {
      "copy_text": null,
@@ -1002,11 +1020,13 @@
     "fixed_usd": null,
     "note": "+3.5% on top of standard Stripe fees, on the amount incl. tax",
     "percent": null,
-    "percent_on_top": "3.5"
+    "percent_on_top": "3.5",
+    "quote_only": false
    },
    "fees_source": "https://stripe.com/managed-payments",
    "id": "stripe_managed_payments",
    "name": "Stripe Managed Payments",
+   "payout": null,
    "products": {
     "ai_app": "yes",
     "digital_content": "yes",
@@ -1020,8 +1040,419 @@
    "products_source": null,
    "review_time": null,
    "role": "merchant_of_record",
+   "role_source": "https://stripe.com/managed-payments",
    "site_requirements": [],
    "site_source": null,
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "none",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "yes",
+     "granular_keys": "check",
+     "oauth_third_party": "check",
+     "price_create": "check",
+     "product_create": "yes",
+     "test_event_api": "no",
+     "webhook_create": "check",
+     "webhook_secret": "dashboard_only"
+    },
+    "golive_manual": [
+     "Sign the User Agreement",
+     "Submit W-8/W-9 tax information",
+     "KYC with your FastSpring representative, then switch the store to Live",
+     "Activate the payout account"
+    ],
+    "golive_verified": "yes",
+    "key_permissions": {},
+    "links": {
+     "keys_help": "https://developer.fastspring.com/reference/api-overview"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "note": "None on PyPI (checked 2026-12-06). Use httpx.",
+     "official": "no",
+     "package": null
+    },
+    "sources": [
+     "https://developer.fastspring.com/reference/api-overview",
+     "https://developer.fastspring.com/reference/webhooks-overview",
+     "https://developer.fastspring.com/reference/createsession",
+     "https://developer.fastspring.com/docs/test-orders",
+     "https://developer.fastspring.com/docs/activate-your-store"
+    ],
+    "test_cards": "check",
+    "test_env": {
+     "kind": "flag_in_request",
+     "live_base": "https://api.fastspring.com",
+     "note": "Same host. Sessions take `live: false`; test storefronts insert `.test.` in the store URL. A User-Agent header is mandatory. Authentication details: check.",
+     "test_base": "https://api.fastspring.com"
+    }
+   },
+   "countries": {
+    "default": "yes",
+    "known_no": [
+     "CU",
+     "IR",
+     "IQ",
+     "MM",
+     "KP",
+     "RU",
+     "SO",
+     "SD",
+     "SY"
+    ],
+    "known_yes": [],
+    "mode": "list",
+    "source": "https://developer.fastspring.com/docs/payout-portal-overview"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "yes",
+    "sole_trader": "yes"
+   },
+   "entity_note": "Tax form offers 'Individual / Sole Proprietor'; payout account can be Individual. Activation is sales-led with KYC.",
+   "entity_overrides": {},
+   "entity_source": "https://developer.fastspring.com/docs/tax-information-reporting",
+   "extra_sources": [],
+   "features": {
+    "license_keys": "check",
+    "python_sdk": "no",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": null,
+    "fixed_usd": null,
+    "note": "No public rate card: pricing is a custom quote and varies by volume.",
+    "percent": null,
+    "percent_on_top": null,
+    "quote_only": true
+   },
+   "fees_source": "https://fastspring.com/pricing/",
+   "id": "fastspring",
+   "name": "FastSpring",
+   "payout": null,
+   "products": {
+    "digital_content": "yes",
+    "downloadable_software": "yes",
+    "saas": "yes"
+   },
+   "products_source": "https://fastspring.com/pricing/",
+   "review_time": null,
+   "role": "merchant_of_record",
+   "role_source": "https://fastspring.com/pricing/",
+   "site_requirements": [],
+   "site_source": "https://fastspring.com/pricing/",
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "none",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "link_builder",
+     "granular_keys": "check",
+     "oauth_third_party": "check",
+     "price_create": "check",
+     "product_create": "check",
+     "test_event_api": "no",
+     "webhook_create": "check",
+     "webhook_secret": "none_unsigned"
+    },
+    "golive_manual": [],
+    "golive_verified": "yes",
+    "key_permissions": {
+     "note": "OAuth scopes and API behaviour not verified; check the API page."
+    },
+    "links": {
+     "api": "https://gumroad.com/api",
+     "ping": "https://gumroad.com/ping"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "note": "No official Python SDK.",
+     "official": "no",
+     "package": null
+    },
+    "sources": [
+     "https://gumroad.com/api",
+     "https://gumroad.com/ping"
+    ],
+    "test_cards": "check",
+    "test_env": {
+     "kind": "none_documented",
+     "note": "No sandbox or test mode found in the docs."
+    }
+   },
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [
+     "PL",
+     "NO",
+     "DE",
+     "SE"
+    ],
+    "mode": "list",
+    "source": "https://gumroad.com/help/article/13-getting-paid"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "yes",
+    "sole_trader": "yes"
+   },
+   "entity_note": "You need a supported local bank account or an unrestricted PayPal account to be paid out.",
+   "entity_overrides": {},
+   "entity_source": "https://gumroad.com/help/article/260-your-payout-settings-page",
+   "extra_sources": [],
+   "features": {
+    "license_keys": "yes",
+    "python_sdk": "no",
+    "subscriptions": "check"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": null,
+    "fixed_usd": "0.8",
+    "note": "10% + $0.50 Gumroad fee plus card processing 2.9% + $0.30 on direct sales (two published figures summed; PayPal fees differ). Discover marketplace sales: flat 30% all-in. 5% + $0.50 on request after $20,000 in a month.",
+    "percent": "12.9",
+    "percent_on_top": null,
+    "quote_only": false
+   },
+   "fees_source": "https://gumroad.com/help/article/66-gumroads-fees",
+   "id": "gumroad",
+   "name": "Gumroad",
+   "payout": {
+    "source": "https://gumroad.com/help/article/13-getting-paid",
+    "summary": {
+     "en": "Bank payout or PayPal; standard minimum payout $100.",
+     "nb": "Utbetaling til bank eller PayPal; vanlig minstegrense $100."
+    }
+   },
+   "products": {
+    "digital_content": "yes",
+    "physical_goods": "yes"
+   },
+   "products_source": "https://gumroad.com/help/article/121-sales-tax-on-gumroad",
+   "review_time": null,
+   "role": "merchant_of_record",
+   "role_source": "https://gumroad.com/help/article/121-sales-tax-on-gumroad",
+   "site_requirements": [],
+   "site_source": "https://gumroad.com/help/article/121-sales-tax-on-gumroad",
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "none",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "yes",
+     "granular_keys": "no",
+     "oauth_third_party": "check",
+     "price_create": "separate_call",
+     "product_create": "yes",
+     "test_event_api": "yes",
+     "webhook_create": "yes",
+     "webhook_secret": "none_verify_via_api"
+    },
+    "golive_manual": [],
+    "golive_verified": "yes",
+    "key_permissions": {},
+    "links": {
+     "developer_webhooks": "https://developer.paypal.com/api/webhooks/v1/webhooks-post"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "note": "github.com/paypal/PayPal-Python-Server-SDK. The older paypalrestsdk is deprecated.",
+     "official": "yes",
+     "package": "paypal-server-sdk"
+    },
+    "sources": [
+     "https://developer.paypal.com/api/webhooks/v1/webhooks-post",
+     "https://developer.paypal.com/api/webhooks/v1/simulate-event-post",
+     "https://developer.paypal.com/api/webhooks/v1/verify-webhook-signature-post",
+     "https://developer.paypal.com/api/make-api-requests",
+     "https://developer.paypal.com/api/orders/v2/orders-create",
+     "https://developer.paypal.com/platforms/subscriptions/integrate"
+    ],
+    "test_cards": "check",
+    "test_env": {
+     "kind": "separate_host",
+     "live_base": "https://api-m.paypal.com",
+     "note": "Separate sandbox and live client id/secret pairs; token via OAuth2 client_credentials.",
+     "test_base": "https://api-m.sandbox.paypal.com"
+    }
+   },
+   "countries": {
+    "default": "check",
+    "known_no": [],
+    "known_yes": [],
+    "mode": "check",
+    "source": null
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "check",
+    "sole_trader": "check"
+   },
+   "entity_note": "Business account. Whether a private person or an unregistered sole trader can receive commercial payments depends on the country; verify.",
+   "entity_overrides": {},
+   "entity_source": "https://www.paypal.com/pl/business/paypal-business-fees",
+   "extra_sources": [],
+   "features": {
+    "license_keys": "no",
+    "python_sdk": "yes",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": "1.35 PLN",
+    "fixed_usd": null,
+    "note": "Poland, domestic commercial payments. Fixed fee depends on currency (0.35 EUR, 1.35 PLN). International payments add 0% (EEA), 1.29% (UK) or 1.99% (other). Cards without a PayPal account and alternative methods differ.",
+    "percent": "2.9",
+    "percent_on_top": null,
+    "quote_only": false
+   },
+   "fees_source": "https://www.paypal.com/pl/business/paypal-business-fees",
+   "id": "paypal",
+   "name": "PayPal",
+   "payout": null,
+   "products": {},
+   "products_source": null,
+   "review_time": null,
+   "role": "processor",
+   "role_source": "check",
+   "site_requirements": [],
+   "site_source": "https://www.paypal.com/pl/business/paypal-business-fees",
+   "strictness": null,
+   "verified_at": "2026-12-06"
+  },
+  {
+   "adapter_status": "none",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "yes",
+     "granular_keys": "yes",
+     "oauth_third_party": "yes",
+     "price_create": "no",
+     "product_create": "no",
+     "test_event_api": "check",
+     "webhook_create": "yes",
+     "webhook_secret": "check"
+    },
+    "golive_manual": [],
+    "golive_verified": "yes",
+    "key_permissions": {
+     "note": "POST /v2/webhooks needs an advanced access token or OAuth token with webhooks.write, not a plain API key. Mollie says to use OAuth, not API keys, for third-party integrations.",
+     "scopes": [
+      "webhooks.write"
+     ]
+    },
+    "links": {
+     "auth": "https://docs.mollie.com/reference/authentication"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "official": "yes",
+     "package": "mollie-api-python"
+    },
+    "sources": [
+     "https://docs.mollie.com/reference/create-webhook",
+     "https://docs.mollie.com/reference/authentication",
+     "https://docs.mollie.com/reference/create-payment",
+     "https://docs.mollie.com/reference/webhooks-api"
+    ],
+    "test_cards": "check",
+    "test_env": {
+     "kind": "key_pair",
+     "live_base": "https://api.mollie.com",
+     "note": "Same host. API keys come in test/live pairs; OAuth requests pass `testmode`. Key prefixes not verified.",
+     "test_base": "https://api.mollie.com"
+    }
+   },
+   "countries": {
+    "default": "no",
+    "known_no": [],
+    "known_yes": [
+     "AT",
+     "BE",
+     "BG",
+     "HR",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "FR",
+     "DE",
+     "GR",
+     "HU",
+     "IS",
+     "IE",
+     "IT",
+     "LV",
+     "LI",
+     "LT",
+     "LU",
+     "MT",
+     "NL",
+     "NO",
+     "PL",
+     "PT",
+     "RO",
+     "SK",
+     "SI",
+     "ES",
+     "SE",
+     "CH",
+     "GB"
+    ],
+    "mode": "list",
+    "source": "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
+   },
+   "entity": {
+    "company": "yes",
+    "individual": "check",
+    "sole_trader": "yes"
+   },
+   "entity_note": "Registered businesses. Whether a private individual can sign up: check. Registered sole traders can sign up; in Germany and the UK unregistered freelancers can use tax documents.",
+   "entity_overrides": {},
+   "entity_source": "https://help.mollie.com/hc/en-us/articles/115000481665-What-documents-do-I-need-to-set-up-my-Mollie-account",
+   "extra_sources": [],
+   "features": {
+    "license_keys": "no",
+    "python_sdk": "yes",
+    "subscriptions": "yes"
+   },
+   "fees": {
+    "builds_on": null,
+    "fixed_local": "1.00 PLN",
+    "fixed_usd": null,
+    "note": "Poland page: EEA consumer cards 1.80% + 1 PLN; EEA commercial cards 2.90% + 1 PLN; non-EEA cards 3.25% + 1 PLN; BLIK 1.30% + 0.50 PLN; Przelewy24 1.90% + 1 PLN. Payout fees may apply.",
+    "percent": "1.8",
+    "percent_on_top": null,
+    "quote_only": false
+   },
+   "fees_source": "https://www.mollie.com/pl/pricing",
+   "id": "mollie",
+   "name": "Mollie",
+   "payout": {
+    "source": "https://www.mollie.com/pl/pricing",
+    "summary": {
+     "en": "You choose: every business day, weekly, or monthly.",
+     "nb": "Du velger: hver virkedag, ukentlig eller månedlig."
+    }
+   },
+   "products": {},
+   "products_source": null,
+   "review_time": null,
+   "role": "processor",
+   "role_source": "check",
+   "site_requirements": [],
+   "site_source": "https://www.mollie.com/pl/pricing",
    "strictness": null,
    "verified_at": "2026-12-06"
   }

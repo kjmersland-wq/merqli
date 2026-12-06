@@ -112,7 +112,13 @@ export interface Fees {
   fixed_local: string | null;
   percent_on_top: string | null;
   builds_on: string | null;
+  quote_only: boolean;
   note: string | null;
+}
+
+export interface Payout {
+  summary: Record<string, string>;
+  source: string;
 }
 
 export interface EntityOverride {
@@ -147,6 +153,7 @@ export interface Provider {
   id: string;
   name: string;
   role: Role;
+  role_source: string | null;
   adapter_status: AdapterStatus;
   fees: Fees;
   fees_source: string | null;
@@ -164,6 +171,7 @@ export interface Provider {
   products_source: string | null;
   features: Record<string, Tri>;
   review_time: Record<string, string> | null;
+  payout: Payout | null;
   connect: Connect | null;
   site_requirements: Requirement[];
   site_source: string | null;

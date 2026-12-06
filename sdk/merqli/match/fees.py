@@ -22,6 +22,8 @@ def _fee_minor(
         raise ValueError("fees.builds_on is nested too deeply")
     fees = provider.fees
     total = Decimal(0)
+    if fees.quote_only:
+        notes.append("quote_only")
     if fees.builds_on:
         total += _fee_minor(data, data.get(fees.builds_on), price, notes, depth + 1)
     if fees.percent is not None:
