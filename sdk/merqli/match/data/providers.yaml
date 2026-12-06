@@ -236,7 +236,7 @@ providers:
         granular_keys: yes             # restricted keys rk_test_/rk_live_
       test_env: { kind: same_host_key_prefix, test_base: "https://api.stripe.com", live_base: "https://api.stripe.com", test_key_prefix: "rk_test_ or sk_test_", live_key_prefix: "rk_live_ or sk_live_", note: "Use a sandbox and its test keys. Prefer restricted keys; refuse sk_ keys unless the user explicitly overrides." }
       python_sdk: { package: stripe, official: yes }
-      key_permissions: { webhook_endpoints: write, products: write, prices: write, checkout_sessions: write, note: "Stripe's dashboard accepts a pre-filled restricted-key link (https://dashboard.stripe.com/apikeys/create?name=...&permissions[0]=...). Stripe does not document it; it was reported working by third parties. Treat as best effort and always link the plain keys page as fallback." }
+      key_permissions: { webhook_endpoints: write, products: write, prices: write, checkout_sessions: write, unrestricted_key_prefixes: [ "sk_test_", "sk_live_" ], note: "Stripe's dashboard accepts a pre-filled restricted-key link (https://dashboard.stripe.com/apikeys/create?name=...&permissions[0]=...). Stripe does not document it; it was reported working by third parties. Treat as best effort and always link the plain keys page as fallback." }
       links: { keys_test: "https://dashboard.stripe.com/test/apikeys", keys_live: "https://dashboard.stripe.com/apikeys", keys_help: "https://docs.stripe.com/keys/restricted-api-keys" }
       test_cards: [ { number: "4242 4242 4242 4242", note: "success (Stripe test cards page)" } ]
       golive_verified: false   # generic steps, not confirmed in official docs; UI must say 'check the provider's go-live docs'

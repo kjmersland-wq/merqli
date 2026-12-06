@@ -60,12 +60,15 @@ class Listener:
         port: int = 8787,
         emit: Callable[[str], None] = print,
         store: SqliteEntitlementStore | None = None,
+        testing_format: bool = True,
     ) -> None:
         self.scheme: SigningProvider = scheme
         self._secret = secret
         self.emit = emit
         self.store = store or SqliteEntitlementStore(":memory:")
         self.events: list[WebhookEvent] = []
+        self.effects: list[str] = []
+        self._mapper = testing_mapper if testing_format else None
         listener = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -96,7 +99,7 @@ class Listener:
         stamp = datetime.now(UTC).strftime("%H:%M:%S")
         try:
             event = verify_webhook(
-                self.scheme, body, dict(h.headers.items()), self._secret, mapper=testing_mapper
+                self.scheme, body, dict(h.headers.items()), self._secret, mapper=self._mapper
             )
         except WebhookError as exc:
             self.emit(f"{stamp}  signature FAILED  ({type(exc).__name__})")
@@ -104,6 +107,7 @@ class Listener:
             return
         effect = self.store.apply(event)
         self.events.append(event)
+        self.effects.append(effect)
         self.emit(f"{stamp}  signature ok  {describe_event(event, effect)}")
         self._reply(h, 200, {"ok": True, "effect": effect})
 

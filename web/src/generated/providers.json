@@ -835,6 +835,10 @@
      "note": "Stripe's dashboard accepts a pre-filled restricted-key link (https://dashboard.stripe.com/apikeys/create?name=...&permissions[0]=...). Stripe does not document it; it was reported working by third parties. Treat as best effort and always link the plain keys page as fallback.",
      "prices": "write",
      "products": "write",
+     "unrestricted_key_prefixes": [
+      "sk_test_",
+      "sk_live_"
+     ],
      "webhook_endpoints": "write"
     },
     "links": {
