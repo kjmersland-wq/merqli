@@ -21,6 +21,7 @@ from pydantic import SecretStr
 
 from merqli.capabilities import Capabilities
 from merqli.errors import NotFoundError, ValidationError
+from merqli.testing_events import testing_mapper
 from merqli.types import (
     Checkout,
     CheckoutRequest,
@@ -53,6 +54,7 @@ __all__ = [
     "TestingProvider",
     "generate_webhook_secret",
     "sign_webhook",
+    "testing_mapper",
 ]
 
 __test__ = False  # not a pytest class, despite the name
