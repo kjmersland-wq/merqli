@@ -3,8 +3,19 @@
   // Static site served by Workers static assets. No Worker script (no "main") is needed.
   "name": "merqli",
   "compatibility_date": "2026-12-06",
+  // merqli.com and www.merqli.com are attached as Custom Domains. If the build token cannot create
+  // them, the deploy fails: remove "routes" and add both in the dashboard (docs/DEPLOY.md, Part D).
+  // merqli.kjmersland.workers.dev keeps working either way.
+  "routes": [
+    { "pattern": "merqli.com", "custom_domain": true },
+    { "pattern": "www.merqli.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    // Every public page is prerendered to a static file (scripts/prerender.mjs). An unknown path
+    // gets dist/404.html with a real 404 status instead of the SPA fallback answering 200.
+    "not_found_handling": "404-page",
+    // /en/pricing serves en/pricing.html; /en/pricing/ redirects to /en/pricing.
+    "html_handling": "drop-trailing-slash"
   }
 }

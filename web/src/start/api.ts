@@ -1,13 +1,23 @@
 import type { Answers } from "../match";
 import type { ScanEvent } from "./types";
 
+const WORKERS_DEV_API = "https://merqli-api.kjmersland.workers.dev";
+const OWN_DOMAINS = ["merqli.com", "www.merqli.com"];
+
 /**
- * Where the scan API lives. Empty means "same origin" (the dev mock, or a custom-domain route).
- * On workers.dev it is the separate ``merqli-api`` Worker (docs/DEPLOY.md, Part C).
+ * Where the scan API lives. Empty means "same origin": the dev mock, or merqli.com where
+ * ``merqli.com/api/*`` is routed to the ``merqli-api`` Worker (docs/DEPLOY.md, Part D). On
+ * workers.dev the page calls the separate Worker (CORS allows it). ``VITE_API_BASE`` overrides.
  */
-export const API_BASE: string =
-  (import.meta.env.VITE_API_BASE as string | undefined) ??
-  (import.meta.env.DEV ? "" : "https://merqli-api.kjmersland.workers.dev");
+export function apiBase(
+  hostname: string = typeof location === "undefined" ? "" : location.hostname,
+): string {
+  const env = import.meta.env as Record<string, unknown> | undefined;
+  const override = env?.VITE_API_BASE as string | undefined;
+  if (override !== undefined) return override;
+  if (env?.DEV === true || OWN_DOMAINS.includes(hostname)) return "";
+  return WORKERS_DEV_API;
+}
 
 export class ScanUnavailable extends Error {}
 
@@ -20,7 +30,7 @@ export async function streamScan(
 ): Promise<void> {
   let response: Response;
   try {
-    response = await fetch(`${API_BASE}/api/scan`, {
+    response = await fetch(`${apiBase()}/api/scan`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ url, answers }),

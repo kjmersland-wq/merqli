@@ -134,3 +134,10 @@ test("freshness UI strings exist in both languages", () => {
     assert.ok(en[key] && nb[key], key);
   }
 });
+
+test("the scan API is same-origin on merqli.com and separate on workers.dev", async () => {
+  const { apiBase } = await import("../start/api.ts");
+  assert.equal(apiBase("merqli.com"), "");
+  assert.equal(apiBase("www.merqli.com"), "");
+  assert.equal(apiBase("merqli.kjmersland.workers.dev"), "https://merqli-api.kjmersland.workers.dev");
+});

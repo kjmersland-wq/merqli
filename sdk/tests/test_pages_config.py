@@ -27,8 +27,9 @@ def test_headers_file_limits() -> None:
     assert "frame-ancestors 'none'" in "\n".join(lines)
 
 
-def test_no_top_level_404_and_no_catch_all_rule() -> None:
-    assert not (WEB / "public" / "404.html").exists()  # would disable the SPA fallback
+def test_404_page_is_generated_and_no_catch_all_rule() -> None:
+    # dist/404.html comes from scripts/prerender.mjs, so it is never hand-written in public/.
+    assert not (WEB / "public" / "404.html").exists()
     rules = [
         line.split()
         for line in (WEB / "public" / "_redirects").read_text().splitlines()
@@ -50,8 +51,13 @@ def test_wrangler_config_serves_built_spa() -> None:
     assert config["name"] == "merqli"
     assert config["assets"] == {
         "directory": "./dist",
-        "not_found_handling": "single-page-application",
+        "not_found_handling": "404-page",
+        "html_handling": "drop-trailing-slash",
     }
+    assert config["routes"] == [
+        {"pattern": "merqli.com", "custom_domain": True},
+        {"pattern": "www.merqli.com", "custom_domain": True},
+    ]
     assert "main" not in config  # a Worker script would bypass _headers/_redirects
     assert "run_worker_first" not in config["assets"]
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", config["compatibility_date"])

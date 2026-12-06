@@ -12,8 +12,9 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Hosted on a Cloudflare-provided domain: do not index. Remove these two rules when merqli.com is
-# attached (Milestone 12). Workers: name.subdomain.workers.dev; Pages: project.pages.dev.
+# Cloudflare-provided hostnames are not indexed; merqli.com (the canonical host) is. These rules
+# match by host, so they stay in place while both names serve the site.
+# Workers: name.subdomain.workers.dev; Pages: project.pages.dev.
 https://:name.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 https://:project.pages.dev/*
