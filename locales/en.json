@@ -83,9 +83,9 @@
   "terms.title": "Terms",
   "terms.lead": "Placeholder page.",
   "terms.stub": "Placeholder. The terms will be written before launch, in the marketing-site milestone. Nothing on this page is a binding term yet.",
-  "start.eyebrow": "Match & Ready",
+  "start.eyebrow": "Payment provider",
   "start.title": "Find your payment provider",
-  "start.lead": "Paste your site and answer three taps. In under 30 seconds you see which providers accept you, the best fit with the fee maths, and what to fix before you apply. No sign-up.",
+  "start.lead": "Paste your website, tap through three questions, and see in under 30 seconds who will take you, what fits best and what to fix before you apply. No sign-up.",
   "start.form.label": "Your answers",
   "start.url.label": "Your website (optional)",
   "start.url.hint": "We read your public pages to check readiness. Leave it empty to only match providers.",
@@ -93,7 +93,7 @@
   "start.q.country": "Where are you based?",
   "start.country.placeholder": "Choose a country",
   "start.country.skip": "Prefer not to say",
-  "start.q.entity": "How do you run the business?",
+  "start.q.entity": "How do you sell today?",
   "start.entity.individual": "Private individual",
   "start.entity.individual.hint": "No company registered",
   "start.entity.sole_trader": "Sole trader",
@@ -155,5 +155,5 @@
   "start.connect.body": "Create your account with {provider} using your own details, then connect it with the open-source Merqli CLI. Your API keys stay on your machine.",
   "start.connect.soon": "Coming soon",
   "start.connect.rules": "{provider}'s own rules",
-  "start.disclaimer.title": "Please note"
+  "start.disclaimer.title": "Good to know"
 }

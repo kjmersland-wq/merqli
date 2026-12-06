@@ -1,0 +1,95 @@
+# Shared by docs/VOICE.md and scripts/lint_copy.py. Matching is case-insensitive and whole-phrase.
+# In a phrase, "..." stands for a few words in between.
+
+banned:
+  en:
+    - seamless
+    - seamlessly
+    - leverage
+    - unlock
+    - empower
+    - elevate
+    - robust
+    - delve
+    - supercharge
+    - streamline
+    - harness
+    - unleash
+    - cutting-edge
+    - game-changer
+    - game-changing
+    - revolutionize
+    - best-in-class
+    - world-class
+    - holistic
+    - ever-evolving
+    - landscape
+    - plethora
+    - "in today's fast-paced world"
+    - "in today's digital landscape"
+    - "take it to the next level"
+    - "dive in"
+    - "deep dive"
+    - "navigate the complexities"
+    - "it's important to note"
+    - "it's worth noting"
+    - "look no further"
+    - "Certainly!"
+    - "Furthermore,"
+    - "Moreover,"
+    - effortless
+    - effortlessly
+    - please
+  nb:
+    - sømløs
+    - sømløst
+    - "utnytte potensialet"
+    - "i dagens digitale landskap"
+    - "i en verden der"
+    - revolusjonerende
+    - banebrytende
+    - "skreddersydd løsning"
+    - "levere verdi"
+    - "ta ... til neste nivå"
+    - "låse opp"
+    - "robust løsning"
+    - helhetlig
+    - innovativ
+    - "digital reise"
+    - "på daglig basis"
+    - adressere
+    - booste
+    - vennligst
+
+style:
+  max_exclamations: 1
+  max_em_dashes: 1
+  # Keys whose text is a heading or an error: no exclamation marks, no em dashes.
+  strict_key_patterns:
+    - "(^|\\.)(title|eyebrow|heading|h1|h2)$"
+    - "(^|\\.)error(\\.|$)"
+    - "rate_limited|\\.failed$|unavailable"
+  # Words in capitals that are fine (acronyms and code-like tokens).
+  caps_allowlist: [API, CLI, MCP, VAT, MVA, ENK, AS, PL, NO, SDK, USD, EUR, GBP, NOK, PLN, SEK, DKK,
+    URL, HTTP, HTTPS, DNS, AI, MOR, HTML, UK, US, DE, SE, DK, JDG, LLC, ISO, CDN, WAF, JSON, MIT,
+    CSS, FAQ, ID, PDF, SSE, TLS, SSL, IP, UTM, OAuth, GO, LIVE, SMS, EEA, EU, OSS, KYC, NB, EN, OK,
+    SPA, JS, DOM, XML, YAML, SaaS, GDPR, DOCS, CSV, CORS, CSP, TODO]
+
+identical:
+  # An nb value may equal its en value only for these (brand names, code, shared tech words).
+  allow_values: ["SaaS", "API", "CLI", "SDK", "Merqli", "Dodo Payments", "Paddle", "Polar", "Creem",
+    "Freemius", "Stripe", "Stripe Managed Payments", "WordPress", "AI", "MCP", "webhook", "Webhook", "Monitor", "Pro", "System"]
+  allow_key_patterns:
+    - "^start\\.url\\.placeholder$"
+    - "^app\\.name$"
+    - "^lang\\."
+    - "^start\\.sells\\.saas$"
+    - "^start\\.sells\\.services$"
+    - "\\.code$"
+
+# Provider UI names that may appear in quotes inside copy and are exempt from the caps check.
+quoted_ui_names: []
+
+scan:
+  - [locales/en.json, locales/nb.json]
+  - [sdk/merqli/data/messages.en.json, sdk/merqli/data/messages.nb.json]

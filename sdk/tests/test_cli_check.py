@@ -79,7 +79,7 @@ def test_check_without_url_only_matches() -> None:
         app, ["check", "--country", "PL", "--entity", "individual", "--sells", "saas"]
     )
     assert result.exit_code == 0, result.output
-    assert "Best fit" in result.output
+    assert "Best match for you" in result.output
     assert "Site readiness" not in result.output
 
 
@@ -92,7 +92,7 @@ def test_bad_price_is_rejected() -> None:
 def test_report_never_recommends_lemon_squeezy_and_lists_it_as_unavailable() -> None:
     text = report_markdown(build_report(Answers(country="PL", entity="individual"), None))
     assert "Lemon Squeezy" in text
-    best = text.split("## Best fit: ")[1].split("\n")[0]
+    best = text.split("## Best match for you: ")[1].split("\n")[0]
     assert "Lemon" not in best
 
 
