@@ -5,6 +5,7 @@ import { I18nProvider, useI18n } from "./i18n/I18nProvider";
 import { Design } from "./pages/Design";
 import { Home } from "./pages/Home";
 import { SignIn } from "./pages/SignIn";
+import { Pricing } from "./pages/Pricing";
 import { Stub } from "./pages/Stub";
 
 function NotFound() {
@@ -27,7 +28,7 @@ function LangRoutes() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="pricing" element={<Stub name="pricing" />} />
+          <Route path="pricing" element={<Pricing />} />
           <Route path="docs" element={<Stub name="docs" />} />
           <Route path="design" element={<Design />} />
           <Route path="app/signin" element={<SignIn />} />

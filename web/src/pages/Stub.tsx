@@ -1,7 +1,7 @@
 import { useI18n } from "../i18n/I18nProvider";
 
 /** Placeholder page used for Pricing and Docs until their milestones. */
-export function Stub({ name }: { name: "pricing" | "docs" }) {
+export function Stub({ name }: { name: "docs" }) {
   const { t } = useI18n();
   return (
     <>

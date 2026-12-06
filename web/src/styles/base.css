@@ -422,3 +422,8 @@ main {
     margin-left: auto;
   }
 }
+
+.price strong {
+  font-size: var(--fs-28);
+  letter-spacing: -0.02em;
+}

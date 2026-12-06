@@ -1,0 +1,9 @@
+{
+  "_note": "Single source of truth for prices. All amounts are integer minor units (cents). Placeholder values; confirm before launch. No lifetime plan in v1.",
+  "currency": "usd",
+  "plans": {
+    "free": { "kind": "free", "amount_minor": 0 },
+    "pro": { "kind": "one_time_per_project", "amount_minor": 3900 },
+    "monitor": { "kind": "subscription", "interval": "month", "amount_minor": 700 }
+  }
+}

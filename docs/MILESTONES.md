@@ -1,0 +1,53 @@
+# Milestones (current plan)
+
+This file supersedes the pricing, provider and milestone sections of `MASTER_PROMPT.md`. Work one milestone at a time; run the verify checklist, commit, stop.
+
+## Business model (hybrid)
+
+| Plan | Price (placeholder) | What |
+|---|---|---|
+| Free | $0 | Open-source SDK + CLI (MIT). Keys stay local. |
+| Pro | $39 one-time **per project** | Multi-provider setup, Freemius adapter, checkout/license templates, provider switching. |
+| Monitor | $7/mo (optional) | Hosted webhook monitoring, failed-payment alerts, revenue-limit watcher with email, notices when provider fees or tax rules change. |
+
+No lifetime plan in v1. Prices live in `config/pricing.json` only. Merqli is sold via Dodo Payments (Merchant of Record).
+
+## Providers
+
+Order: **Dodo, Stripe, Freemius, Paddle, Polar.** No Lemon Squeezy (shutting down March 2027).
+Paddle is first-class: Merchant of Record, 5% + $0.50, Paddle.js checkout on the merchant's own domain, strict seller review.
+
+## Connection model
+
+Users connect with their own API keys (prefer restricted keys) or OAuth where supported (Stripe). The CLI creates products/prices, registers the webhook endpoint via the provider API, writes `.env` and generates handler code. In Free/Pro mode keys stay local and never pass through our servers. Only Monitor stores secrets, encrypted.
+
+## Plan
+
+| # | Milestone | Status |
+|---|---|---|
+| 0 | Scaffold and design shell | done |
+| 1 | SDK types | |
+| 2 | Webhook crypto + testing provider (Stripe, Standard Webhooks, Freemius, Paddle) | |
+| 3 | Dodo adapter | |
+| 4 | Stripe adapter (restricted keys + OAuth Connect) | |
+| 5 | Freemius adapter | |
+| 6 | Paddle adapter | |
+| 7 | Polar adapter | |
+| 8 | CLI: `init`, `connect`, create product/price, register webhook, write `.env`, generate handler | |
+| 9 | **MCP server**: same core functions as the CLI, no duplicated logic; works in Claude Code, Cursor, Windsurf, Codex; Claude Code install docs | |
+| 10 | Polish cap watcher (library + CLI + MCP tool) | |
+| 11 | Establishment data + CLI | |
+| 12 | Marketing site (full pricing table, docs index) | |
+| 13 | Auth and dashboard shell | |
+| 14 | Monitor: encrypted provider connections + hosted webhooks | |
+| 15 | Hosted watcher + establishment calculator | |
+| 16 | Bill Merqli via Dodo (Pro per project, Monitor subscription, entitlements, portal) | |
+| 17 | CI, security pass, launch checklist | |
+
+### Milestone 9 — MCP server (detail)
+
+Expose as MCP tools: connect provider, create product/price, register webhook, generate handler, check status, switch provider, check revenue limit. Implemented as a thin layer over the same functions the CLI calls (a shared `merqli.core` module); CLI and MCP must not contain separate business logic. Secrets are read from the local environment and never returned in tool output. Ship install instructions for Claude Code (`claude mcp add ...`) and config snippets for Cursor, Windsurf and Codex.
+
+### Entitlement note for Milestone 16
+
+Pro is per project: the entitlement is keyed to a project, not a workspace. Dodo one-time payment webhooks grant it; Monitor follows `subscription.*` webhooks. The open-source SDK/CLI is never gated by a license key.

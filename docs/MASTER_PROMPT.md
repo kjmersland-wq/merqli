@@ -1,3 +1,5 @@
+> **Superseded in part.** Pricing, provider order and the milestone list are now in [`MILESTONES.md`](MILESTONES.md). Where the two disagree, `MILESTONES.md` wins.
+
 # Merqli — Claude Code master prompt
 
 ## Kort på norsk (les dette først)

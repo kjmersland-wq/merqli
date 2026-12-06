@@ -1,74 +1,167 @@
-# CLAUDE.md — Merqli project constitution
+# CLAUDE.md
 
-> Placeholder brand: **Merqli**. If the name changes, rename package, CLI, UI strings and docs in one dedicated change.
-> This file wins over any later instruction unless the owner explicitly overrides it.
+Merqli — Python SDK, CLI, and a small Cloudflare-hosted web app that helps indie founders connect a project to billing providers, understand Merchant of Record vs processor, look up sourced business-formation costs, and watch the Polish unregistered-activity revenue cap.
 
-## What this is
+This file is the project constitution. Follow it over conversational convenience. Still 0.x: a clean model wins over backwards compatibility, but never break callers silently.
 
-Open-source Python billing SDK + CLI and a small web app for indie founders. One Python API over Stripe, Dodo Payments, Freemius, Polar and Paddle. Explains Merchant of Record (MoR) vs processor, shows sourced and dated establishment costs, and watches the Polish *działalność nierejestrowana* quarterly revenue cap.
+## Product
 
-It is **not** a payment processor, a tax authority, or legal/accounting advice. Every tax or establishment surface shows a short disclaimer, an `as_of` date and a source URL.
+- **SDK + CLI** are open source and remain fully usable without an account.
+- **Business model is hybrid** (see Pricing): Free (open-source SDK + CLI, MIT), Pro (one-time purchase per project), Monitor (optional subscription for ongoing value). Merqli itself is sold through **Dodo Payments** (Merchant of Record).
+- **Providers, in build order:** Dodo, Stripe, Freemius, Paddle, Polar. Paddle is a first-class adapter, not an afterthought.
+- **MCP server** exposes the same core functions as the CLI so the tool works inside Claude Code, Cursor, Windsurf and Codex.
+- Languages: English (source) and Norwegian (`nb`) from day one. Polish later is a new locale, not a fork.
+- Brand placeholder: **Merqli**. Rename in one dedicated change if the domain choice differs.
+- We are not a tax advisor, law firm, or payment processor. Tax and formation UIs always show a short disclaimer, `as_of`, and source URLs.
 
-## Working rules
+## Commands
 
-1. One milestone at a time. Run its verify checklist, commit, then stop and wait.
-2. Tests ship with the feature. No placeholders that pretend to work.
-3. Uncertain about tax or Polish law: show a disclaimer and write `TODO(accountant)`. Never invent a rule.
-4. Never register domains, create paid accounts or spend money.
-5. Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
-6. If Python Workers block a milestone, fall back to a TypeScript Hono Worker for the HTTP edge only, and say so.
+- `pytest` — unit + adapter contract tests (no live network)
+- `pytest -m live` — optional, env-gated live tests; never default CI
+- `ruff check .` / `ruff format --check .`
+- `mypy sdk`
+- SDK/CLI: `pip install -e ".[dev]"` then `merqli --help`
+- Web: `npm` scripts in `web/` (`dev`, `build`, `preview`). Dependencies are pinned to exact versions (`save-exact=true`); commit the lockfile and upgrade deliberately.
+- Worker: `wrangler dev` / `wrangler deploy` (staging first)
+- `npm run` / `wrangler` must not require production secrets in git
 
-## Repository layout
+## Hard constraints
 
-| Path | Purpose |
-|---|---|
-| `sdk/` | Python package `merqli` (SDK + `merqli` CLI via typer). Source in `sdk/src/merqli`. |
-| `web/` | Vite + React + TypeScript, deployed to Cloudflare Pages. |
-| `worker/` | Cloudflare Python Worker (API + webhooks). Stub until Milestone 10. |
-| `data/establishments/` | YAML per country + entity (Milestone 7). |
-| `locales/` | `en.json`, `nb.json` (later `pl.json`). Single source for UI strings. |
-| `docs/` | Docs and the original master prompt. |
+- Money is integer minor units (and `Decimal` only for FX rates, never for currency amounts). **No `float` money.**
+- Every public model that maps a provider object keeps `raw` (untouched payload).
+- IDs are `str`. Datetimes are timezone-aware UTC.
+- Adapters are thin; `create_client(provider)` owns validation, capability gating, and at most one bounded retry on safe reads. Writes are not retried without an idempotency key.
+- Unsupported features raise a typed `unsupported` error. Never drop a field silently.
+- No module-level mutable client state (Workers may reuse isolates).
+- No `print` of secrets. Error messages never echo API keys, webhook secrets, or license keys.
+- Provider secrets in the web app are encrypted at rest with a key from Workers Secrets. Never plaintext in D1.
+- Webhook verification uses the **raw body**, constant-time compare, and the documented signature scheme. Default timestamp tolerance 300s where the scheme has a timestamp. Freemius signs the body only (HMAC-SHA256 hex, product secret, `x-signature`).
+- Do not add Lemon Squeezy as a provider (platform is winding down; stops processing 31 March 2027).
+- **Connection model:** users connect with their own API keys (prefer restricted keys) or OAuth where the provider supports it (Stripe). In Free and Pro mode keys stay local (env/`.env`) and never pass through our servers. Only Monitor stores provider secrets, encrypted. The CLI/MCP create products and prices, register the webhook endpoint via API, write `.env` and generate handler code.
+- **One core, two front ends:** CLI and MCP server call the same `core` functions. No business logic in `cli/` or `mcp/`. MCP tool output never contains secrets.
+- Prices live in `config/pricing.json` only. Never hard-code a price in code, copy or tests.
+- Do not register domains, open paid cloud accounts, or spend money unless the operator explicitly does it outside this agent.
 
-## SDK conventions
+## Architecture
 
-- Python 3.11+, hatchling, httpx, pydantic v2, typer, pytest, ruff, mypy (strict).
-- Thin httpx adapters; official SDKs are never required runtime dependencies.
-- Money is **integer minor units** plus lowercase ISO currency. Never float. FX rates are `Decimal`.
-- Amounts: `gross`, `tax_collected`, `fee`, `net`, `payout_amount`, `payout_currency`, `fx_rate`.
-- Subscription status: `incomplete | trialing | active | past_due | unpaid | paused | canceled`. `canceled` is terminal only. Scheduled cancel is `cancel_at_period_end=True` with status unchanged.
-- `Capabilities` flags; unsupported features **raise**, never silently drop.
-- `seller_of_record`: `"provider"` (MoR) or `"merchant"`. Tax hooks and invoice guidance only in `merchant` mode.
-- Webhooks: standalone `verify_webhook` / `parse_webhook`; raw body only; constant-time compare; 300 s default timestamp tolerance; every event has an `idempotency_key` (`{provider}:{id}` or SHA-256 of raw body). Unknown events become `unknown`, never throw. Provider payload kept untouched in `raw`.
-- Never block the open-source SDK/CLI behind a license key.
+```
+sdk/merqli/          # installable package (CLI included)
+  types.py           # normalized models
+  capabilities.py
+  client.py          # create_client
+  errors.py
+  http.py            # httpx wrapper, no leaked secrets
+  webhooks/          # verify + parse helpers, shared crypto
+  providers/<name>/  # adapter + webhook mapping + tests fixtures
+  testing.py         # in-memory provider + sign_webhook
+  compliance/        # pl_unregistered watcher
+  establish/         # YAML loader + renderer
+  core/              # shared functions: connect, create product/price, register webhook,
+                     #   generate handler, status, switch provider, revenue limit
+  cli/               # typer front end over core: init, connect, limits, establish
+  mcp/               # MCP server front end over core (same functions, no extra logic)
+web/                 # Vite + React + TS, Cloudflare Pages
+worker/              # Python Worker / FastAPI ASGI: auth, API, webhooks
+config/pricing.json  # single source of truth for prices
+data/establishments/ # one YAML file per country+entity
+locales/en.json locales/nb.json
+```
 
-### Provider status mapping
+### Provider interface (conceptual)
 
-Documented here as each adapter lands (Dodo: Milestone 3, Stripe/Freemius: Milestone 4). Empty until then.
+Providers: `dodo`, `stripe`, `freemius`, `paddle`, `polar`. Seller of record: Dodo, Freemius, Paddle, Polar = `"provider"`; Stripe = `"merchant"`. Paddle facts to encode in capabilities/docs: Merchant of Record, 5% + $0.50 per transaction, Paddle.js overlay/inline checkout on the merchant's own domain, strict seller review before going live (document this; do not promise approval).
 
-## Security (non-negotiable)
+A provider is an object (not a global singleton) with `name`, `capabilities`, and methods for checkout, customer, subscription, entitlement, portal, and payout where supported. Capabilities include at least:
 
-- Never commit secrets; never log secrets or raw license keys.
-- Provider keys and webhook secrets are encrypted at rest (`ciphertext`, `kid`, `alg`), key from Workers Secrets.
-- Webhooks: read raw body once, verify, then parse; 401 on failure; dedupe on `idempotency_key`.
-- Auth: magic link, httpOnly + secure + SameSite cookies. CSP, rate limits, no open CORS.
+- `seller_of_record`: `"provider"` (MoR/reseller) or `"merchant"` (founder is the seller)
+- `hosted_checkout`, `customer_portal`, `license_keys`, `pause`, `pause_behaviors`
 
-## Web conventions
+Amount fields on money-moving objects: `gross`, `tax_collected`, `fee`, `net`, `payout_amount`, `payout_currency`, `fx_rate`. MoR adapters fill tax as collected by the provider (not the founder’s output VAT). Processor adapters fill tax only when a tax API is actually used.
 
-- Vite + React + TypeScript. No component library; small internal design system below.
-- i18n: flat-key JSON in `locales/`, routes `/en/...` and `/nb/...` (default `en`). Adding Polish = add `pl.json` + one entry in `web/src/i18n/config.ts`. English is the source; every key must exist in every locale (enforced by a test).
-- No lorem ipsum, no fake testimonials, no invented numbers on final screens.
+### Subscription status (do not relitigate)
 
-### Design system
+`incomplete | trialing | active | past_due | unpaid | paused | canceled`
 
-Boringly clear, premium, professional. One accent colour, generous whitespace, restrained shadows.
+- `canceled` is terminal only.
+- Cancel-at-period-end is a flag, not a status.
+- Pause-at-period-end is a flag; `paused` only after it takes effect.
 
-- **Tokens** live in `web/src/styles/tokens.css` as CSS variables; light is default, dark via `[data-theme="dark"]`. Theme choice: `light | dark | system`, persisted in `localStorage`.
-- **Type:** system UI stack for text, system mono for code. Scale 12/14/16/18/22/28/40/56. Body 16/1.6. Headings tight (1.15), weight 650.
-- **Spacing:** 4 px base: 4, 8, 12, 16, 24, 32, 48, 64, 96.
-- **Radius:** 6 / 10 / 16. **Max content width:** 1120 px.
-- **Colour roles:** `bg`, `surface`, `surface-2`, `text`, `text-muted`, `border`, `accent`, `accent-contrast`, `success`, `warning`, `danger`. Text/background pairs meet WCAG AA.
-- Responsive down to 360 px. Visible focus rings. Respect `prefers-reduced-motion`.
+Map provider-specific states explicitly in each adapter (document the table next to the adapter). If a mapping is unknown, fail the test — do not guess in production; prefer a conservative status plus `raw`.
 
-## Compliance copy
+### Webhook event types
 
-Standard disclaimer (EN): "Merqli is software, not legal, tax or accounting advice. Figures are dated and sourced; confirm with a qualified accountant before relying on them."
+`checkout.completed | order.paid | subscription.created | subscription.updated | subscription.canceled | license.issued | customer.updated | refund.created | unknown`
+
+`idempotency_key` is always set. Unknown provider types parse as `unknown`. `refund.created` should note `initiated_by: provider | merchant` when known.
+
+Signature schemes (verify against official docs, do not invent):
+
+| Provider | Header | Signed payload | Key |
+|---|---|---|---|
+| Stripe | `stripe-signature` | `{t}.{body}` | secret verbatim, hex `v1=` |
+| Dodo / Polar | Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature`) | `{id}.{ts}.{body}` | Dodo: strip `whsec_`, base64-decode |
+| Paddle | `paddle-signature` (`ts=` / `h1=`) | `{ts}:{body}` | secret verbatim, hex |
+| Freemius | `x-signature` | body only | product secret, hex HMAC-SHA256 |
+
+### `merqli init` and `merqli connect`
+
+`init` writes `.env.example`, a FastAPI webhook stub, and `COMPLIANCE.md`. Idempotent. `--force` overwrites. Asks MoR vs processor so the stub and compliance notes differ. `connect` takes the user's own key (restricted where possible) or runs OAuth (Stripe), creates the product/price, registers the webhook endpoint through the provider API, writes `.env` and generates the handler. Re-running must not duplicate products or webhooks.
+
+### MCP server
+
+Exposes: connect provider, create product/price, register webhook, generate handler, check status, switch provider, check revenue limit. Thin layer over `core`. Reads secrets from the local environment only. Docs include Claude Code install (`claude mcp add`) and config snippets for Cursor, Windsurf and Codex.
+
+## Web app and design system
+
+Audience: solo founders. The UI must feel **calm, premium, and clear** — closer to a well-set document than to a crowded SaaS dashboard. Whitespace is a feature. One accent color. No decorative gradients, no generic indigo-on-white Tailwind default look, no fake testimonials.
+
+### Visual tokens
+
+**Color (light):** page `#F6F1E8`, surface `#FFFDF8`, text `#14110D`, muted `#5C564C`, line `#E3D9C8`, accent `#1F6B5A`, accent-hover `#185548`, warning `#B45309`, danger `#B42318`, focus ring = accent.
+
+**Color (dark):** page `#0E0F0C`, surface `#181A16`, text `#F3EEE4`, muted `#A39C90`, line `#2A2C27`, accent `#3D9B84`.
+
+**Type:** headings — [Fraunces](https://fonts.google.com/specimen/Fraunces) (optical size, not italic everywhere). Body/UI — [Inter](https://rsms.me/inter/) or Geist if we vendor it. Numbers for money: `font-variant-numeric: tabular-nums`. Code and IDs: a monospaced font (Geist Mono or IBM Plex Mono), 13–14px.
+
+**Scale:** 12, 14, 16, 18, 24, 32, 40, 56. Body 16px / 1.5. Headings 1.15–1.2 with tight tracking on large sizes. 8px spacing grid. Page padding 24px (mobile) / 40px. Content max 1120px. Radius 8px (buttons, inputs, cards). Cards: 1px line, no heavy drop shadow. Button height 40px.
+
+**Themes:** light/dark via a class on `html`, follow `prefers-color-scheme`, allow a user override stored locally. **Motion:** 150–200ms opacity/transform only; honor `prefers-reduced-motion`.
+
+**Accessibility:** WCAG 2.2 AA contrast, visible focus, keyboard-complete navigation, form labels (not only placeholders), `lang` on the document, skip link. Test with a screen-reader pass before Milestone 12 (marketing site) is called done.
+
+**i18n:** every user-visible string from `locales/en.json` and `locales/nb.json`. Routes `/en/...` and `/nb/...`. Dates and money formatted per locale, but provider amounts stay in their currency with an explicit code (do not silently convert except in the PLN watcher, which uses an injected rate).
+
+**App chrome:** left nav (Overview, Providers, Events, Entitlements, Limits, Establish, Settings). Empty states explain the next action in one sentence. Tables for events and entitlements. Language switch in the header. Footer disclaimer on tax/formation pages.
+
+## Pricing (hybrid; sold via Dodo)
+
+Placeholder prices, USD, defined only in `config/pricing.json`.
+
+| Plan | Price | What |
+|---|---|---|
+| Free | 0 | Open-source SDK + CLI (MIT), keys stay local, unlimited use |
+| Pro | $39 one-time **per project** | Multi-provider setup, Freemius adapter, checkout/license templates, provider switching |
+| Monitor | $7 / month (optional) | Hosted webhook monitoring, failed-payment alerts, revenue-limit watcher with email, notices when provider fees or tax rules change |
+
+- Pro is an entitlement keyed to a **project**, granted by the Dodo payment webhook. Monitor follows `subscription.*` webhooks.
+- Gate **web features and Pro-only templates/adapters in the hosted flow** only. Never put a license check in the open-source SDK/CLI core paths.
+- Only Monitor stores provider secrets (encrypted). Free/Pro never send keys to our servers.
+- No lifetime SKU in v1.
+
+## Establishment data
+
+Each YAML file must validate against the schema: `country`, `entity`, `currency`, `as_of`, `valid_from`, `setup`, `running`, `tax`, `vat`, `flags`, `sources[]` (`field`, `url`, `retrieved_at`, `confidence`), `next_review`. Confidence is `verified | secondary | estimate`. If `next_review` is past or `as_of` is older than 90 days, the UI/CLI must say the data may be stale. Always show `residency_mismatch` when the operator’s residence country is not the entity country.
+
+## Compliance copy (do not soften)
+
+User-facing: “This is information, not legal, tax, or accounting advice. Confirm figures and your situation with a qualified adviser (in Poland: a księgowa). Values can become out of date.”
+
+## Git and quality
+
+- Conventional Commits (`feat(dodo): ...`, `fix(webhooks): ...`).
+- Tests live next to the behavior. Adapter contract tests use httpx mock transport, not the network.
+- Do not commit `dist/`, `.env`, Wrangler secret values, or fixture bodies that contain live keys.
+
+## Out of scope for v0.1
+
+Usage-based billing UI, coupons, affiliate tracking, in-app purchases, Lemon Squeezy, a mobile app, a TypeScript SDK, automatic company formation, and legal advice.

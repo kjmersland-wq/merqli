@@ -1,0 +1,48 @@
+import pricing from "../../../config/pricing.json";
+import { useI18n } from "../i18n/I18nProvider";
+
+const PLANS = ["free", "pro", "monitor"] as const;
+const SUFFIX = { free: null, pro: "pricing.price.once", monitor: "pricing.price.month" } as const;
+
+/** Plan copy comes from locales/; prices come from config/pricing.json (single source of truth). */
+export function Pricing() {
+  const { lang, t } = useI18n();
+  const money = (minor: number) =>
+    new Intl.NumberFormat(lang === "nb" ? "nb-NO" : "en-US", {
+      style: "currency",
+      currency: pricing.currency.toUpperCase(),
+      minimumFractionDigits: 0,
+    }).format(minor / 100);
+
+  return (
+    <>
+      <div className="page-head">
+        <h1>{t("pricing.title")}</h1>
+        <p className="lead">{t("pricing.lead")}</p>
+      </div>
+      <div className="grid-3">
+        {PLANS.map((id) => {
+          const amount = pricing.plans[id].amount_minor;
+          const suffix = SUFFIX[id];
+          return (
+            <article className="card" key={id}>
+              <h3>{t(`pricing.plan.${id}.name`)}</h3>
+              <p className="price">
+                <strong>{amount === 0 ? t("pricing.price.free") : money(amount)}</strong>
+                {suffix && <span className="muted"> {t(suffix)}</span>}
+              </p>
+              <p className="muted">{t(`pricing.plan.${id}.desc`)}</p>
+            </article>
+          );
+        })}
+      </div>
+      <p className="muted" style={{ marginTop: "var(--space-5)" }}>
+        {t("pricing.note.keys")}
+      </p>
+      <p className="muted">{t("pricing.note.mor")}</p>
+      <p>
+        <span className="badge badge-warning">{t("pricing.placeholder")}</span>
+      </p>
+    </>
+  );
+}
