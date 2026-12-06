@@ -111,7 +111,15 @@ def test_every_fix_and_readiness_message_exists(lang: str) -> None:
         for r in p.site_requirements
         if r.level == "manual"
     ]
-    keys = [*fix_keys(), *manual, "readiness.disclaimer", "readiness.score", "readiness.no_check"]
+    manual += [f"{k}.title" for k in manual]
+    keys = [
+        *fix_keys(),
+        *manual,
+        "readiness.no_requirements",
+        "readiness.disclaimer",
+        "readiness.score",
+        "readiness.no_check",
+    ]
     keys += [
         f"readiness.status.{s}" for s in ("ready", "attention", "blocked", "unverified", "manual")
     ]
