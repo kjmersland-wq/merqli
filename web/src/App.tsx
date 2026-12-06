@@ -4,6 +4,7 @@ import { DEFAULT_LANG, isLang } from "./i18n/config";
 import { I18nProvider, useI18n } from "./i18n/I18nProvider";
 import { Design } from "./pages/Design";
 import { Home } from "./pages/Home";
+import { Legal } from "./pages/Legal";
 import { SignIn } from "./pages/SignIn";
 import { Pricing } from "./pages/Pricing";
 import { Stub } from "./pages/Stub";
@@ -30,6 +31,9 @@ function LangRoutes() {
           <Route index element={<Home />} />
           <Route path="pricing" element={<Pricing />} />
           <Route path="docs" element={<Stub name="docs" />} />
+          <Route path="legal" element={<Legal />} />
+          <Route path="privacy" element={<Stub name="privacy" />} />
+          <Route path="terms" element={<Stub name="terms" />} />
           <Route path="design" element={<Design />} />
           <Route path="app/signin" element={<SignIn />} />
           <Route path="*" element={<NotFound />} />

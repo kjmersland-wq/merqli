@@ -79,6 +79,17 @@ export function Layout() {
         <div className="container">
           <p>{t("footer.disclaimer")}</p>
           <p>{t("footer.notpayment")}</p>
+          <div className="footer-meta">
+            {/* Year comes from the current date, never hard-coded. */}
+            <p>{t("footer.copyright", { year: new Date().getFullYear() })}</p>
+            <nav aria-label={t("footer.links")}>
+              <Link to={`/${lang}/legal`}>{t("footer.legal")}</Link>
+              <span aria-hidden="true"> · </span>
+              <Link to={`/${lang}/privacy`}>{t("footer.privacy")}</Link>
+              <span aria-hidden="true"> · </span>
+              <Link to={`/${lang}/terms`}>{t("footer.terms")}</Link>
+            </nav>
+          </div>
         </div>
       </footer>
     </div>
