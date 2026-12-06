@@ -439,5 +439,6 @@
   "contact.hello.body": "Questions, partnerships or press? Write to [{hello}](mailto:{hello}).",
   "contact.support.heading": "Help with Merqli",
   "contact.support.body": "Stuck with the tool, your licence, billing or a refund? Write to [{support}](mailto:{support}).",
-  "pricing.works_with": "Guides and matching for {providers}, and more."
+  "pricing.works_with": "Guides and matching for {providers}, and more.",
+  "pricing.note.vat": "Prices exclude VAT. VAT is calculated at checkout by Dodo Payments, our Merchant of Record."
 }

@@ -439,5 +439,6 @@
   "contact.hello.body": "Spørsmål, samarbeid eller presse? Skriv til [{hello}](mailto:{hello}).",
   "contact.support.heading": "Hjelp med Merqli",
   "contact.support.body": "Står du fast med verktøyet, lisensen, betalingen eller en refusjon? Skriv til [{support}](mailto:{support}).",
-  "pricing.works_with": "Veivisere og sammenligning for {providers} og flere."
+  "pricing.works_with": "Veivisere og sammenligning for {providers} og flere.",
+  "pricing.note.vat": "Prisene er uten mva. Mva beregnes i kassen av Dodo Payments, vår Merchant of Record."
 }

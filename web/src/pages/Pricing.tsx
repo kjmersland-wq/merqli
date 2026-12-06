@@ -42,6 +42,7 @@ export function Pricing() {
           );
         })}
       </div>
+      <p className="muted">{t("pricing.note.vat")}</p>
       <p className="muted small">
         {t("pricing.works_with", { providers: names })}
       </p>

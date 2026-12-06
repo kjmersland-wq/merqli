@@ -152,13 +152,13 @@ Audience: solo founders. The UI must feel **calm, premium, and clear** — close
 
 ## Pricing (hybrid; sold via Dodo)
 
-Placeholder prices, USD, defined only in `config/pricing.json`.
+Placeholder prices, EUR, defined only in `config/pricing.json`.
 
 | Plan | Price | What |
 |---|---|---|
 | Free | 0 | Open-source SDK + CLI (MIT), keys stay local, unlimited use |
-| Pro | $39 one-time **per project** | Multi-provider setup, Freemius adapter, checkout/license templates, provider switching |
-| Monitor | $7 / month (optional) | Hosted webhook monitoring, failed-payment alerts, revenue-limit watcher with email, notices when provider fees or tax rules change |
+| Pro | €39 one-time **per project** | Multi-provider setup, Freemius adapter, checkout/license templates, provider switching |
+| Monitor | €7 / month (optional) | Hosted webhook monitoring, failed-payment alerts, revenue-limit watcher with email, notices when provider fees or tax rules change |
 
 - Pro is an entitlement keyed to a **project**, granted by the Dodo payment webhook. Monitor follows `subscription.*` webhooks.
 - Gate **web features and Pro-only templates/adapters in the hosted flow** only. Never put a license check in the open-source SDK/CLI core paths.
