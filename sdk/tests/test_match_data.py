@@ -98,3 +98,49 @@ def test_seed_values_are_exactly_as_supplied() -> None:
     mor = paddle.requirement("mor_clause")
     assert mor is not None and mor.copy_text and mor.copy_text.startswith("Our order process")
     assert DATA.get("freemius").site_requirements == ()
+
+
+def _walk(node: object) -> list[object]:
+    if isinstance(node, dict):
+        return [v for x in node.values() for v in _walk(x)]
+    if isinstance(node, list | tuple):
+        return [v for x in node for v in _walk(x)]
+    return [node]
+
+
+def test_every_connect_block_lists_http_sources() -> None:
+    data = load_provider_data()
+    blocks = [p for p in data.providers if p.connect is not None]
+    assert {p.id for p in blocks} == {
+        "dodo", "paddle", "polar", "creem", "freemius", "stripe",
+    }  # fmt: skip
+    for p in blocks:
+        assert p.connect is not None
+        assert p.connect.sources, p.id
+        assert all(s.startswith("https://") for s in p.connect.sources), p.id
+        assert p.verified_at, p.id
+
+
+def test_no_raw_boolean_reaches_the_matcher_or_connect_data() -> None:
+    data = load_provider_data().model_dump(mode="json")
+    assert [v for v in _walk(data) if isinstance(v, bool)] == []
+
+
+def test_connect_capability_values_are_known_words_or_free_text() -> None:
+    known = {"yes", "no", "check", "on_create", "separate_call", "embedded", "dashboard_only",
+             "link_builder"}  # fmt: skip
+    for p in load_provider_data().providers:
+        if p.connect is None:
+            continue
+        for name, value in p.connect.capabilities.items():
+            if name == "test_event_other":
+                continue
+            assert value in known, (p.id, name, value)
+
+
+def test_connect_links_and_test_cards_follow_the_check_rule() -> None:
+    d = load_provider_data()
+    assert d.get("dodo").connect.test_cards == "check"  # type: ignore[union-attr]
+    cards = d.get("paddle").connect.test_cards  # type: ignore[union-attr]
+    assert cards != "check" and cards[0].number == "4242 4242 4242 4242"
+    assert d.get("polar").connect.golive_verified == "no"  # type: ignore[union-attr]

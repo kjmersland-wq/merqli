@@ -131,6 +131,18 @@ export interface Requirement {
   user_agent: string | null;
 }
 
+export interface Connect {
+  capabilities: Record<string, string>;
+  test_env: Record<string, unknown>;
+  python_sdk: Record<string, unknown>;
+  key_permissions: Record<string, unknown>;
+  links: Record<string, string>;
+  test_cards: "check" | { number: string; note: string }[];
+  golive_manual: string[];
+  golive_verified: Tri;
+  sources: string[];
+}
+
 export interface Provider {
   id: string;
   name: string;
@@ -152,6 +164,7 @@ export interface Provider {
   products_source: string | null;
   features: Record<string, Tri>;
   review_time: string | null;
+  connect: Connect | null;
   site_requirements: Requirement[];
   site_source: string | null;
   verified_at: string;

@@ -91,6 +91,33 @@ class Requirement(_Model):
     user_agent: str | None = None
 
 
+class TestCard(_Model):
+    __test__ = False  # not a pytest class
+
+    number: str
+    note: str
+
+
+class Connect(_Model):
+    """How Merqli can connect to this provider (milestone 2.5c and the guide, 2.5d).
+
+    Matching and the scanner never read this block. ``capabilities`` values are ``yes`` | ``no`` |
+    ``check`` or a specific word (``on_create``, ``separate_call``, ``embedded`` ...). A capability
+    is only treated as automated when an operations module for the provider is also registered.
+    """
+
+    capabilities: dict[str, str]
+    test_env: dict[str, Any]
+    python_sdk: dict[str, Any]
+    key_permissions: dict[str, Any] = {}
+    links: dict[str, Any] = {}
+    oauth: dict[str, Any] | None = None
+    test_cards: Literal["check"] | tuple[TestCard, ...] = "check"
+    golive_manual: tuple[str, ...] = ()
+    golive_verified: Tri = "yes"
+    sources: tuple[str, ...]
+
+
 class Provider(_Model):
     id: str
     name: str
@@ -108,6 +135,7 @@ class Provider(_Model):
     features: dict[str, Tri] = {}
     review_time: str | None = None
     strictness: str | None = None
+    connect: Connect | None = None
     site_requirements: tuple[Requirement, ...] = ()
     site_source: str | None = None
     extra_sources: tuple[str, ...] = ()

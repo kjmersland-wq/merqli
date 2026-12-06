@@ -10,6 +10,58 @@
  "providers": [
   {
    "adapter_status": "planned",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "yes",
+     "granular_keys": "yes",
+     "oauth_third_party": "check",
+     "price_create": "embedded",
+     "product_create": "yes",
+     "test_event_api": "no",
+     "test_event_other": "Dashboard: webhook > Testing > Send example. CLI: `dodo wh trigger` sends unsigned mock payloads; `dodo wh listen` forwards real test-mode events.",
+     "webhook_create": "yes",
+     "webhook_secret": "separate_call"
+    },
+    "golive_manual": [
+     "Complete business verification (identity, bank account, product)",
+     "Create live-mode API key and webhook (Merqli can do the webhook; keys are always created by you)"
+    ],
+    "golive_verified": "yes",
+    "key_permissions": {
+     "note": "Resource names from the dashboard key form; which resource covers checkout sessions is not documented, verify in the first live-sandbox run.",
+     "payments": "check",
+     "products": "write",
+     "webhooks": "write"
+    },
+    "links": {
+     "keys_help": "https://docs.dodopayments.com/api-reference/introduction",
+     "signup": "check"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "official": "yes",
+     "package": "dodopayments"
+    },
+    "sources": [
+     "https://docs.dodopayments.com/api-reference/introduction",
+     "https://docs.dodopayments.com/api-reference/webhooks/create-webhook",
+     "https://docs.dodopayments.com/api-reference/webhooks/get-webhook-signing-key",
+     "https://docs.dodopayments.com/api-reference/products/post-products",
+     "https://docs.dodopayments.com/api-reference/checkout-sessions/create",
+     "https://docs.dodopayments.com/miscellaneous/test-mode-vs-live-mode",
+     "https://docs.dodopayments.com/developer-resources/webhooks",
+     "https://docs.dodopayments.com/features/connected-apps"
+    ],
+    "test_cards": "check",
+    "test_env": {
+     "kind": "separate_host",
+     "live_base": "https://live.dodopayments.com",
+     "live_key_prefix": "dodo_live_",
+     "note": "Keys created before prefixes existed have no prefix. Products and webhooks are separate per mode.",
+     "test_base": "https://test.dodopayments.com",
+     "test_key_prefix": "dodo_test_"
+    }
+   },
    "countries": {
     "default": "check",
     "known_no": [],
@@ -122,6 +174,70 @@
   },
   {
    "adapter_status": "planned",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "yes",
+     "granular_keys": "yes",
+     "oauth_third_party": "check",
+     "price_create": "separate_call",
+     "product_create": "yes",
+     "test_event_api": "yes",
+     "test_event_other": "Destination must have traffic_source = simulation or all.",
+     "webhook_create": "yes",
+     "webhook_secret": "on_create"
+    },
+    "golive_manual": [
+     "Complete account verification",
+     "Get your checkout domain approved",
+     "Create live API key and live notification destination"
+    ],
+    "golive_verified": "yes",
+    "key_permissions": {
+     "notification_setting": "write",
+     "notification_simulation": "write",
+     "price": "write",
+     "product": "write",
+     "transaction": "write"
+    },
+    "links": {
+     "dashboard": "https://vendors.paddle.com",
+     "keys_help": "https://developer.paddle.com/api-reference/about/authentication",
+     "signup": "https://login.paddle.com/start"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "official": "yes",
+     "package": "paddle-python-sdk"
+    },
+    "sources": [
+     "https://developer.paddle.com/api-reference/notification-settings/create-notification-setting",
+     "https://developer.paddle.com/api-reference/products/create-product",
+     "https://developer.paddle.com/api-reference/prices/create-price",
+     "https://developer.paddle.com/api-reference/transactions/create-transaction",
+     "https://developer.paddle.com/webhooks/simulator/test-webhooks",
+     "https://developer.paddle.com/sdks/sandbox",
+     "https://developer.paddle.com/sdks/ai/paddle-mcp",
+     "https://developer.paddle.com/sdks/libraries/python"
+    ],
+    "test_cards": [
+     {
+      "note": "success, no 3DS",
+      "number": "4242 4242 4242 4242"
+     },
+     {
+      "note": "success, 3DS",
+      "number": "4000 0038 0000 0446"
+     }
+    ],
+    "test_env": {
+     "kind": "separate_host",
+     "live_base": "https://api.paddle.com",
+     "live_key_prefix": "pdl_live_",
+     "note": "Sandbox is a separate ACCOUNT: sign up for it separately even if you already have a live account. Mixing keys and hosts returns `forbidden`.",
+     "test_base": "https://sandbox-api.paddle.com",
+     "test_key_prefix": "pdl_sdbx_"
+    }
+   },
    "countries": {
     "default": "check",
     "known_no": [],
@@ -254,6 +370,71 @@
   },
   {
    "adapter_status": "planned",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "yes",
+     "granular_keys": "yes",
+     "oauth_third_party": "yes",
+     "price_create": "embedded",
+     "product_create": "yes",
+     "test_event_api": "no",
+     "test_event_other": "CLI: `polar webhook trigger <event>`; `polar webhook listen <url>` forwards events to your machine.",
+     "webhook_create": "yes",
+     "webhook_secret": "on_create"
+    },
+    "golive_manual": [
+     "Finish organization review / payout setup in production",
+     "Create production access token and webhook"
+    ],
+    "golive_verified": "no",
+    "key_permissions": {
+     "note": "products:* and webhooks:write are documented; the exact checkout scope name is not verified.",
+     "scopes": [
+      "products:write",
+      "webhooks:write",
+      "checkouts:check"
+     ]
+    },
+    "links": {
+     "keys": "https://polar.sh/to/dashboard/settings/access-tokens",
+     "keys_help": "https://polar.sh/docs/integrate/oat",
+     "signup_sandbox": "https://sandbox.polar.sh/start"
+    },
+    "oauth": {
+     "client_registration": "Account Settings -> OAuth Apps (manual, by the Merqli operator)",
+     "discovery_prod": "https://api.polar.sh/.well-known/openid-configuration",
+     "discovery_sandbox": "https://sandbox-api.polar.sh/.well-known/openid-configuration",
+     "note": "Optional, later. Needs a Merqli OAuth app registered by the operator; scope list for webhooks/checkouts via OAuth not verified."
+    },
+    "python_sdk": {
+     "note": "Polar(token, environment='sandbox')",
+     "official": "yes",
+     "package": "polar-sdk"
+    },
+    "sources": [
+     "https://polar.sh/docs/api-reference/2026-10/webhooks/create-webhook-endpoint",
+     "https://polar.sh/docs/integrate/webhooks/endpoints",
+     "https://polar.sh/docs/integrate/sandbox",
+     "https://polar.sh/docs/integrate/oauth2/introduction",
+     "https://polar.sh/docs/integrate/oauth2/setup",
+     "https://polar.sh/docs/integrate/oat",
+     "https://polar.sh/docs/api-reference/introduction"
+    ],
+    "test_cards": [
+     {
+      "note": "success; any future expiry, any CVC",
+      "number": "4242 4242 4242 4242"
+     }
+    ],
+    "test_env": {
+     "kind": "separate_environment",
+     "live_base": "https://api.polar.sh",
+     "live_key_prefix": "check",
+     "note": "Sandbox has its own dashboard (sandbox.polar.sh), accounts, organizations and tokens. Tokens are `polar_oat_...`; whether sandbox and production tokens differ by prefix is not documented, so decide mode from the configured environment, not from the key.",
+     "test_base": "https://sandbox-api.polar.sh",
+     "test_key_prefix": "check"
+    }
+   },
    "countries": {
     "default": "check",
     "known_no": [],
@@ -351,6 +532,70 @@
   },
   {
    "adapter_status": "none",
+   "connect": {
+    "capabilities": {
+     "accountless_sandbox": "yes",
+     "checkout_create": "yes",
+     "granular_keys": "yes",
+     "oauth_third_party": "check",
+     "price_create": "embedded",
+     "product_create": "yes",
+     "test_event_api": "no",
+     "test_event_other": "Dashboard: endpoint > Send test event. CLI forwards events to a local server.",
+     "webhook_create": "yes",
+     "webhook_secret": "on_create"
+    },
+    "golive_manual": [
+     "Verify your business in the dashboard",
+     "Use your own domain (free-hosting subdomains are rejected)",
+     "Create live key and live webhook"
+    ],
+    "golive_verified": "yes",
+    "key_permissions": {
+     "note": "Only webhooks:read/write verified.",
+     "scopes": [
+      "webhooks:write",
+      "products:check",
+      "checkouts:check"
+     ]
+    },
+    "links": {
+     "claim": "https://creem.io/claim",
+     "dashboard_keys": "https://creem.io/dashboard/developers"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "note": "No official Python SDK. A community package 'creem' exists on PyPI (unofficial); use httpx instead.",
+     "official": "no",
+     "package": null
+    },
+    "sources": [
+     "https://docs.creem.io/llms.txt",
+     "https://docs.creem.io/ai/for-agents/sandbox",
+     "https://docs.creem.io/code/webhooks",
+     "https://docs.creem.io/api-reference/introduction",
+     "https://docs.creem.io/api-reference/endpoint/create-product",
+     "https://docs.creem.io/ai/for-agents/hosted-mcp"
+    ],
+    "test_cards": [
+     {
+      "note": "success",
+      "number": "4111 1111 1111 1111"
+     },
+     {
+      "note": "declined",
+      "number": "4507 9900 0000 0028"
+     }
+    ],
+    "test_env": {
+     "kind": "separate_host",
+     "live_base": "https://api.creem.io",
+     "live_key_prefix": "check",
+     "note": "Auth header is `x-api-key`.",
+     "test_base": "https://test-api.creem.io",
+     "test_key_prefix": "creem_test_"
+    }
+   },
    "countries": {
     "default": "check",
     "known_no": [],
@@ -462,6 +707,50 @@
   },
   {
    "adapter_status": "planned",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "link_builder",
+     "granular_keys": "no",
+     "oauth_third_party": "check",
+     "price_create": "no",
+     "product_create": "no",
+     "test_event_api": "no",
+     "test_event_other": "Sandbox purchases create sandbox licenses/subscriptions/payments and fire the real webhooks.",
+     "webhook_create": "no",
+     "webhook_secret": "dashboard_only"
+    },
+    "golive_manual": [
+     "Complete the Freemius verification form",
+     "Add the live webhook listener in the dashboard",
+     "Create live plans in the dashboard"
+    ],
+    "golive_verified": "yes",
+    "key_permissions": {
+     "note": "Product Bearer token (read-mostly) plus product id, public key and secret key from Settings > API & Keys."
+    },
+    "links": {
+     "keys_help": "https://freemius.com/help/api/",
+     "verification": "https://freemius.com/help/documentation/selling-with-freemius/verification/"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "note": "None on PyPI as of 2026-12-06; JS SDK only. Call the REST API with httpx (Bearer token, product scope).",
+     "official": "no",
+     "package": null
+    },
+    "sources": [
+     "https://freemius.com/help/api/",
+     "https://freemius.com/help/documentation/saas/events-webhooks/",
+     "https://freemius.com/help/documentation/checkout/integration/testing/"
+    ],
+    "test_cards": "check",
+    "test_env": {
+     "kind": "sandbox_token",
+     "live_base": "https://api.freemius.com/v1",
+     "note": "Same host. Sandbox checkout needs a token computed from product id, public key and secret key (JS SDK getSandboxParams, or the documented md5 recipe), passed as `sandbox` and `s_ctx_ts` query params.",
+     "test_base": "https://api.freemius.com/v1"
+    }
+   },
    "countries": {
     "default": "check",
     "known_no": [],
@@ -514,6 +803,65 @@
   },
   {
    "adapter_status": "planned",
+   "connect": {
+    "capabilities": {
+     "checkout_create": "yes",
+     "granular_keys": "yes",
+     "oauth_third_party": "no",
+     "price_create": "separate_call",
+     "product_create": "yes",
+     "test_event_api": "no",
+     "test_event_other": "CLI `stripe trigger <event>` makes real test-mode API calls; a test checkout also fires events.",
+     "webhook_create": "yes",
+     "webhook_secret": "on_create"
+    },
+    "golive_manual": [
+     "Activate the account (business details, bank account)",
+     "Create live restricted key",
+     "Merqli can create the live webhook endpoint"
+    ],
+    "golive_verified": "no",
+    "key_permissions": {
+     "checkout_sessions": "write",
+     "note": "Stripe's dashboard accepts a pre-filled restricted-key link (https://dashboard.stripe.com/apikeys/create?name=...&permissions[0]=...). Stripe does not document it; it was reported working by third parties. Treat as best effort and always link the plain keys page as fallback.",
+     "prices": "write",
+     "products": "write",
+     "webhook_endpoints": "write"
+    },
+    "links": {
+     "keys_help": "https://docs.stripe.com/keys/restricted-api-keys",
+     "keys_live": "https://dashboard.stripe.com/apikeys",
+     "keys_test": "https://dashboard.stripe.com/test/apikeys"
+    },
+    "oauth": null,
+    "python_sdk": {
+     "official": "yes",
+     "package": "stripe"
+    },
+    "sources": [
+     "https://docs.stripe.com/api/webhook_endpoints/create",
+     "https://docs.stripe.com/keys",
+     "https://docs.stripe.com/keys/restricted-api-keys",
+     "https://docs.stripe.com/connect/oauth-standard-accounts",
+     "https://docs.stripe.com/cli/trigger",
+     "https://docs.stripe.com/api/products/create",
+     "https://docs.stripe.com/api/checkout/sessions/create"
+    ],
+    "test_cards": [
+     {
+      "note": "success (Stripe test cards page)",
+      "number": "4242 4242 4242 4242"
+     }
+    ],
+    "test_env": {
+     "kind": "same_host_key_prefix",
+     "live_base": "https://api.stripe.com",
+     "live_key_prefix": "rk_live_ or sk_live_",
+     "note": "Use a sandbox and its test keys. Prefer restricted keys; refuse sk_ keys unless the user explicitly overrides.",
+     "test_base": "https://api.stripe.com",
+     "test_key_prefix": "rk_test_ or sk_test_"
+    }
+   },
    "countries": {
     "default": "check",
     "known_no": [],
@@ -617,6 +965,7 @@
   },
   {
    "adapter_status": "none",
+   "connect": null,
    "countries": {
     "default": "check",
     "known_no": [],

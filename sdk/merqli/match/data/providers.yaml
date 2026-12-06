@@ -19,6 +19,24 @@ providers:
     products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: yes, ai_app: yes, services: check, physical_goods: no, marketplace: check }
     products_source: https://docs.dodopayments.com/miscellaneous/merchant-acceptance
     features: { subscriptions: yes, license_keys: yes, python_sdk: yes }
+    connect:
+      capabilities:
+        webhook_create: yes            # POST /webhooks (url, filter_types)
+        webhook_secret: separate_call  # GET /webhooks/{id}/secret
+        product_create: yes            # POST /products (price embedded; tax_category required)
+        price_create: embedded
+        checkout_create: yes           # POST /checkouts
+        test_event_api: no
+        test_event_other: "Dashboard: webhook > Testing > Send example. CLI: `dodo wh trigger` sends unsigned mock payloads; `dodo wh listen` forwards real test-mode events."
+        oauth_third_party: check       # OAuth exists for Dodo's own MCP server and CLI only (Connected Apps); no third-party app registration found
+        granular_keys: yes             # per-resource None/Read/Write + IP allowlist
+      test_env: { kind: separate_host, test_base: "https://test.dodopayments.com", live_base: "https://live.dodopayments.com", test_key_prefix: "dodo_test_", live_key_prefix: "dodo_live_", note: "Keys created before prefixes existed have no prefix. Products and webhooks are separate per mode." }
+      python_sdk: { package: dodopayments, official: yes }
+      key_permissions: { products: write, webhooks: write, payments: check, note: "Resource names from the dashboard key form; which resource covers checkout sessions is not documented, verify in the first live-sandbox run." }
+      links: { keys_help: "https://docs.dodopayments.com/api-reference/introduction", signup: check }
+      test_cards: check
+      golive_manual: [ "Complete business verification (identity, bank account, product)", "Create live-mode API key and webhook (Merqli can do the webhook; keys are always created by you)" ]
+      sources: [ "https://docs.dodopayments.com/api-reference/introduction", "https://docs.dodopayments.com/api-reference/webhooks/create-webhook", "https://docs.dodopayments.com/api-reference/webhooks/get-webhook-signing-key", "https://docs.dodopayments.com/api-reference/products/post-products", "https://docs.dodopayments.com/api-reference/checkout-sessions/create", "https://docs.dodopayments.com/miscellaneous/test-mode-vs-live-mode", "https://docs.dodopayments.com/developer-resources/webhooks", "https://docs.dodopayments.com/features/connected-apps" ]
     review_time: "1-3 business days"
     site_requirements:   # all must be reachable logged-out, ideally linked from footer
       - { id: live_public, level: required }
@@ -43,6 +61,24 @@ providers:
     products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: check, ai_app: yes, services: no, physical_goods: no, marketplace: no }
     products_source: https://www.paddle.com/seller-guides/seller-handbook
     features: { subscriptions: yes, license_keys: check, python_sdk: yes }
+    connect:
+      capabilities:
+        webhook_create: yes            # POST /notification-settings (type: url, destination, subscribed_events)
+        webhook_secret: on_create      # response field endpoint_secret_key (pdl_ntfset_...)
+        product_create: yes            # POST /products (tax_category required and must be enabled on the account)
+        price_create: separate_call    # POST /prices
+        checkout_create: yes           # POST /transactions -> checkout.url
+        test_event_api: yes            # Simulations API: POST /simulations, then a simulation run
+        test_event_other: "Destination must have traffic_source = simulation or all."
+        oauth_third_party: check       # OAuth is documented only for Paddle's own live MCP server
+        granular_keys: yes
+      test_env: { kind: separate_host, test_base: "https://sandbox-api.paddle.com", live_base: "https://api.paddle.com", test_key_prefix: "pdl_sdbx_", live_key_prefix: "pdl_live_", note: "Sandbox is a separate ACCOUNT: sign up for it separately even if you already have a live account. Mixing keys and hosts returns `forbidden`." }
+      python_sdk: { package: paddle-python-sdk, official: yes }
+      key_permissions: { notification_setting: write, product: write, price: write, transaction: write, notification_simulation: write }
+      links: { signup: "https://login.paddle.com/start", dashboard: "https://vendors.paddle.com", keys_help: "https://developer.paddle.com/api-reference/about/authentication" }
+      test_cards: [ { number: "4242 4242 4242 4242", note: "success, no 3DS" }, { number: "4000 0038 0000 0446", note: "success, 3DS" } ]
+      golive_manual: [ "Complete account verification", "Get your checkout domain approved", "Create live API key and live notification destination" ]
+      sources: [ "https://developer.paddle.com/api-reference/notification-settings/create-notification-setting", "https://developer.paddle.com/api-reference/products/create-product", "https://developer.paddle.com/api-reference/prices/create-price", "https://developer.paddle.com/api-reference/transactions/create-transaction", "https://developer.paddle.com/webhooks/simulator/test-webhooks", "https://developer.paddle.com/sdks/sandbox", "https://developer.paddle.com/sdks/ai/paddle-mcp", "https://developer.paddle.com/sdks/libraries/python" ]
     strictness: high
     site_requirements:
       - { id: live_public, level: required }
@@ -71,6 +107,26 @@ providers:
     countries: { mode: list, source: https://polar.sh/docs/merchant-of-record/supported-countries, known_yes: [PL], default: check }
     products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: yes, ai_app: yes, services: check, physical_goods: no, marketplace: check }
     features: { subscriptions: yes, license_keys: yes, python_sdk: yes }
+    connect:
+      capabilities:
+        webhook_create: yes            # POST /v1/webhooks/endpoints (scope webhooks:write); URL must be https and public, localhost is rejected
+        webhook_secret: on_create      # `secret` in the response
+        product_create: yes            # POST /v1/products/ (prices embedded)
+        price_create: embedded
+        checkout_create: yes           # POST /v1/checkouts/ and checkout links
+        test_event_api: no
+        test_event_other: "CLI: `polar webhook trigger <event>`; `polar webhook listen <url>` forwards events to your machine."
+        oauth_third_party: yes         # Polar is an OIDC provider; authorization code flow; you register an OAuth app (public or confidential client)
+        granular_keys: yes             # scopes in read/write pairs per resource
+      test_env: { kind: separate_environment, test_base: "https://sandbox-api.polar.sh", live_base: "https://api.polar.sh", test_key_prefix: check, live_key_prefix: check, note: "Sandbox has its own dashboard (sandbox.polar.sh), accounts, organizations and tokens. Tokens are `polar_oat_...`; whether sandbox and production tokens differ by prefix is not documented, so decide mode from the configured environment, not from the key." }
+      python_sdk: { package: polar-sdk, official: yes, note: "Polar(token, environment='sandbox')" }
+      key_permissions: { scopes: [ "products:write", "webhooks:write", "checkouts:check" ], note: "products:* and webhooks:write are documented; the exact checkout scope name is not verified." }
+      oauth: { discovery_prod: "https://api.polar.sh/.well-known/openid-configuration", discovery_sandbox: "https://sandbox-api.polar.sh/.well-known/openid-configuration", client_registration: "Account Settings -> OAuth Apps (manual, by the Merqli operator)", note: "Optional, later. Needs a Merqli OAuth app registered by the operator; scope list for webhooks/checkouts via OAuth not verified." }
+      links: { signup_sandbox: "https://sandbox.polar.sh/start", keys: "https://polar.sh/to/dashboard/settings/access-tokens", keys_help: "https://polar.sh/docs/integrate/oat" }
+      test_cards: [ { number: "4242 4242 4242 4242", note: "success; any future expiry, any CVC" } ]
+      golive_verified: false   # generic steps, not confirmed in official docs; UI must say 'check the provider's go-live docs'
+      golive_manual: [ "Finish organization review / payout setup in production", "Create production access token and webhook" ]
+      sources: [ "https://polar.sh/docs/api-reference/2026-10/webhooks/create-webhook-endpoint", "https://polar.sh/docs/integrate/webhooks/endpoints", "https://polar.sh/docs/integrate/sandbox", "https://polar.sh/docs/integrate/oauth2/introduction", "https://polar.sh/docs/integrate/oauth2/setup", "https://polar.sh/docs/integrate/oat", "https://polar.sh/docs/api-reference/introduction" ]
     review_time: "Automatic review usually 1-2 minutes"
     site_requirements:
       - { id: https, level: required }
@@ -91,6 +147,25 @@ providers:
     countries: { mode: list, source: https://docs.creem.io/merchant-of-record/supported-countries, known_yes: [PL], default: check }
     products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: check, digital_content: yes, ai_app: yes, services: no, physical_goods: no, marketplace: no }
     features: { subscriptions: yes, license_keys: yes, python_sdk: check }
+    connect:
+      capabilities:
+        webhook_create: yes            # POST /v1/webhooks (scope webhooks:write; empty events list = all events)
+        webhook_secret: on_create      # returned on create; GET secret endpoint later
+        product_create: yes            # POST /v1/products; upsert by external_id (idempotent)
+        price_create: embedded
+        checkout_create: yes           # POST /v1/checkouts
+        test_event_api: no
+        test_event_other: "Dashboard: endpoint > Send test event. CLI forwards events to a local server."
+        oauth_third_party: check       # OAuth documented only for Creem's hosted MCP server
+        granular_keys: yes             # scopes; webhooks:read / webhooks:write verified
+        accountless_sandbox: yes       # POST https://test-api.creem.io/v1/sandboxes with no key returns a test key + claim token (valid 7 days, claim at creem.io/claim). Send a custom User-Agent: Python's default is refused with 403.
+      test_env: { kind: separate_host, test_base: "https://test-api.creem.io", live_base: "https://api.creem.io", test_key_prefix: "creem_test_", live_key_prefix: check, note: "Auth header is `x-api-key`." }
+      python_sdk: { package: null, official: no, note: "No official Python SDK. A community package 'creem' exists on PyPI (unofficial); use httpx instead." }
+      key_permissions: { scopes: [ "webhooks:write", "products:check", "checkouts:check" ], note: "Only webhooks:read/write verified." }
+      links: { dashboard_keys: "https://creem.io/dashboard/developers", claim: "https://creem.io/claim" }
+      test_cards: [ { number: "4111 1111 1111 1111", note: "success" }, { number: "4507 9900 0000 0028", note: "declined" } ]
+      golive_manual: [ "Verify your business in the dashboard", "Use your own domain (free-hosting subdomains are rejected)", "Create live key and live webhook" ]
+      sources: [ "https://docs.creem.io/llms.txt", "https://docs.creem.io/ai/for-agents/sandbox", "https://docs.creem.io/code/webhooks", "https://docs.creem.io/api-reference/introduction", "https://docs.creem.io/api-reference/endpoint/create-product", "https://docs.creem.io/ai/for-agents/hosted-mcp" ]
     review_time: "1-2 business days"
     site_requirements:
       - { id: live_public, level: required }
@@ -115,6 +190,24 @@ providers:
     products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: no, ai_app: yes, services: no, physical_goods: no, marketplace: no }
     products_source: https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/
     features: { subscriptions: yes, license_keys: yes, python_sdk: no }
+    connect:
+      capabilities:
+        webhook_create: no             # dashboard only: Webhooks > Listeners > Add Webhook. No product-scope API found.
+        webhook_secret: dashboard_only # signatures use your product secret key (HMAC-SHA256 hex, x-signature)
+        product_create: no             # plan create/update needs developer scope + secret-key legacy PHP/Node client, not the product Bearer token
+        price_create: no
+        checkout_create: link_builder  # no API call: https://checkout.freemius.com/product/{product_id}/plan/{plan_id}/ (plan created in dashboard)
+        test_event_api: no
+        test_event_other: "Sandbox purchases create sandbox licenses/subscriptions/payments and fire the real webhooks."
+        oauth_third_party: check       # none found
+        granular_keys: no
+      test_env: { kind: sandbox_token, test_base: "https://api.freemius.com/v1", live_base: "https://api.freemius.com/v1", note: "Same host. Sandbox checkout needs a token computed from product id, public key and secret key (JS SDK getSandboxParams, or the documented md5 recipe), passed as `sandbox` and `s_ctx_ts` query params." }
+      python_sdk: { package: null, official: no, note: "None on PyPI as of 2026-12-06; JS SDK only. Call the REST API with httpx (Bearer token, product scope)." }
+      key_permissions: { note: "Product Bearer token (read-mostly) plus product id, public key and secret key from Settings > API & Keys." }
+      links: { verification: "https://freemius.com/help/documentation/selling-with-freemius/verification/", keys_help: "https://freemius.com/help/api/" }
+      test_cards: check
+      golive_manual: [ "Complete the Freemius verification form", "Add the live webhook listener in the dashboard", "Create live plans in the dashboard" ]
+      sources: [ "https://freemius.com/help/api/", "https://freemius.com/help/documentation/saas/events-webhooks/", "https://freemius.com/help/documentation/checkout/integration/testing/" ]
     site_requirements: []   # no public website checklist found; show "Freemius verifies via a form; no published website checklist"
     site_source: https://freemius.com/help/documentation/selling-with-freemius/verification/
 
@@ -130,6 +223,25 @@ providers:
     countries: { mode: list, source: https://stripe.com/global, default: check }
     products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: yes, ai_app: yes, services: yes, physical_goods: yes, marketplace: check }
     features: { subscriptions: yes, license_keys: no, python_sdk: yes }
+    connect:
+      capabilities:
+        webhook_create: yes            # POST /v1/webhook_endpoints (url, enabled_events)
+        webhook_secret: on_create      # `secret` (whsec_...) in the response
+        product_create: yes            # POST /v1/products
+        price_create: separate_call    # POST /v1/prices
+        checkout_create: yes           # POST /v1/checkout/sessions, POST /v1/payment_links
+        test_event_api: no
+        test_event_other: "CLI `stripe trigger <event>` makes real test-mode API calls; a test checkout also fires events."
+        oauth_third_party: no          # Connect OAuth exists for Standard accounts but is not recommended for new platforms and would make Merqli a Connect platform. Not used.
+        granular_keys: yes             # restricted keys rk_test_/rk_live_
+      test_env: { kind: same_host_key_prefix, test_base: "https://api.stripe.com", live_base: "https://api.stripe.com", test_key_prefix: "rk_test_ or sk_test_", live_key_prefix: "rk_live_ or sk_live_", note: "Use a sandbox and its test keys. Prefer restricted keys; refuse sk_ keys unless the user explicitly overrides." }
+      python_sdk: { package: stripe, official: yes }
+      key_permissions: { webhook_endpoints: write, products: write, prices: write, checkout_sessions: write, note: "Stripe's dashboard accepts a pre-filled restricted-key link (https://dashboard.stripe.com/apikeys/create?name=...&permissions[0]=...). Stripe does not document it; it was reported working by third parties. Treat as best effort and always link the plain keys page as fallback." }
+      links: { keys_test: "https://dashboard.stripe.com/test/apikeys", keys_live: "https://dashboard.stripe.com/apikeys", keys_help: "https://docs.stripe.com/keys/restricted-api-keys" }
+      test_cards: [ { number: "4242 4242 4242 4242", note: "success (Stripe test cards page)" } ]
+      golive_verified: false   # generic steps, not confirmed in official docs; UI must say 'check the provider's go-live docs'
+      golive_manual: [ "Activate the account (business details, bank account)", "Create live restricted key", "Merqli can create the live webhook endpoint" ]
+      sources: [ "https://docs.stripe.com/api/webhook_endpoints/create", "https://docs.stripe.com/keys", "https://docs.stripe.com/keys/restricted-api-keys", "https://docs.stripe.com/connect/oauth-standard-accounts", "https://docs.stripe.com/cli/trigger", "https://docs.stripe.com/api/products/create", "https://docs.stripe.com/api/checkout/sessions/create" ]
     site_requirements:
       - { id: product_description, level: required }
       - { id: currency_clear, level: recommended }
