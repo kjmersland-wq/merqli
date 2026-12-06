@@ -1,0 +1,119 @@
+// Page metadata shared by the browser (useSeo) and the build-time prerender (scripts/prerender.mjs).
+// Pure functions only: no DOM, no Node APIs.
+
+export const SITE = "https://merqli.com";
+
+/** Public pages, as the path after the language ("" is the home page). */
+export const PAGES = [
+  "",
+  "start",
+  "pricing",
+  "docs",
+  "legal",
+  "privacy",
+  "terms",
+  "refund",
+  "contact",
+] as const;
+export type Page = (typeof PAGES)[number];
+
+const OG_LOCALE: Record<string, string> = { en: "en_US", nb: "nb_NO" };
+export const DEFAULT_SEO_LANG = "en";
+
+/** `"/pricing"` or `"/pricing/"` gives `"pricing"`; the home page gives `""`; anything else null. */
+export function pageOf(rest: string): Page | null {
+  const name = rest.replace(/^\/+|\/+$/g, "");
+  return (PAGES as readonly string[]).includes(name) ? (name as Page) : null;
+}
+
+export function urlFor(lang: string, page: Page): string {
+  return `${SITE}/${lang}${page ? `/${page}` : ""}`;
+}
+
+export interface Head {
+  title: string;
+  description: string;
+  /** Empty for pages that must not be indexed. */
+  canonical: string;
+  robots: string;
+  locale: string;
+  otherLocales: string[];
+  alternates: { hreflang: string; href: string }[];
+}
+
+type T = (key: string) => string;
+
+/** `t` must translate in the page's language. `langs` lists every language the site has. */
+export function headFor(lang: string, page: Page | null, t: T, langs: readonly string[]): Head {
+  const locale = OG_LOCALE[lang] ?? lang;
+  const otherLocales = langs.filter((l) => l !== lang).map((l) => OG_LOCALE[l] ?? l);
+  if (page === null) {
+    return {
+      title: t("meta.notfound.title"),
+      description: t("meta.notfound.description"),
+      canonical: "",
+      robots: "noindex",
+      locale,
+      otherLocales,
+      alternates: [],
+    };
+  }
+  const key = page === "" ? "home" : page;
+  const alternates = langs.map((l) => ({ hreflang: l, href: urlFor(l, page) }));
+  alternates.push({ hreflang: "x-default", href: urlFor(DEFAULT_SEO_LANG, page) });
+  return {
+    title: t(`meta.${key}.title`),
+    description: t(`meta.${key}.description`),
+    canonical: urlFor(lang, page),
+    robots: "index, follow",
+    locale,
+    otherLocales,
+    alternates,
+  };
+}
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** The head tags for one page as HTML, used by the prerender. */
+export function headHtml(h: Head): string {
+  const out = [
+    `<title>${esc(h.title)}</title>`,
+    `<meta name="description" content="${esc(h.description)}" />`,
+    `<meta name="robots" content="${esc(h.robots)}" />`,
+  ];
+  if (h.canonical) out.push(`<link rel="canonical" href="${esc(h.canonical)}" />`);
+  for (const a of h.alternates) {
+    out.push(`<link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}" />`);
+  }
+  out.push(
+    `<meta property="og:title" content="${esc(h.title)}" />`,
+    `<meta property="og:description" content="${esc(h.description)}" />`,
+  );
+  if (h.canonical) out.push(`<meta property="og:url" content="${esc(h.canonical)}" />`);
+  out.push(`<meta property="og:locale" content="${esc(h.locale)}" />`);
+  for (const l of h.otherLocales) out.push(`<meta property="og:locale:alternate" content="${esc(l)}" />`);
+  return out.join("\n    ");
+}
+
+/** sitemap.xml with an hreflang alternate list for every URL. */
+export function sitemapXml(langs: readonly string[]): string {
+  const rows: string[] = [];
+  for (const lang of langs) {
+    for (const page of PAGES) {
+      const links = [...langs, "x-default"]
+        .map((l) => {
+          const href = urlFor(l === "x-default" ? DEFAULT_SEO_LANG : l, page);
+          return `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}" />`;
+        })
+        .join("\n");
+      rows.push(`  <url>\n    <loc>${urlFor(lang, page)}</loc>\n${links}\n  </url>`);
+    }
+  }
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    rows.join("\n") +
+    `\n</urlset>\n`
+  );
+}

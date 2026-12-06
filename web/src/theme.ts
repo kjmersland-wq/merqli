@@ -19,9 +19,11 @@ function apply(theme: Theme) {
 }
 
 export function useTheme(): [Theme, (t: Theme) => void] {
-  const [theme, setThemeState] = useState<Theme>(read);
+  // "system" on the server and on the first client render keeps the prerendered HTML and the
+  // hydrated page identical. The inline script in index.html has already applied the saved theme.
+  const [theme, setThemeState] = useState<Theme>("system");
 
-  useEffect(() => apply(theme), [theme]);
+  useEffect(() => setThemeState(read()), []);
 
   const setTheme = useCallback((t: Theme) => {
     try {
@@ -30,6 +32,7 @@ export function useTheme(): [Theme, (t: Theme) => void] {
     } catch {
       /* ignore */
     }
+    apply(t);
     setThemeState(t);
   }, []);
 

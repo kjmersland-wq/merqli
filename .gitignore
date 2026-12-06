@@ -13,6 +13,7 @@ build/
 *.egg-info/
 node_modules/
 web/dist/
+web/dist-ssr/
 .wrangler/
 .DS_Store
 worker/**/src/vendor/

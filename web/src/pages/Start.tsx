@@ -3,6 +3,7 @@ import { useI18n } from "../i18n/I18nProvider";
 import { recommend, type Recommendation, type TaxHandling } from "../match";
 import { streamScan, ScanUnavailable } from "../start/api";
 import { Form, initialForm, normalizeUrl, priceToMinor, toAnswers, type FormState } from "../start/Form";
+import { suggestCountry } from "../start/examples";
 import { reportMarkdown } from "../start/report";
 import { Results, type ScanState } from "../start/Results";
 import type { CheckResult } from "../start/types";
@@ -22,6 +23,13 @@ export function Start() {
   const heading = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => () => abort.current?.abort(), []);
+
+  // The browser language is read after the first render, so the prerendered page and the first
+  // client render are identical (no hydration mismatch).
+  useEffect(() => {
+    const country = suggestCountry();
+    if (country) setForm((f) => (f.country ? f : { ...f, country }));
+  }, []);
 
   const runScan = useCallback(async (url: string, answers: Recommendation["answers"], again = false) => {
     abort.current?.abort();

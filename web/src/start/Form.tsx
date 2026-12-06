@@ -13,7 +13,7 @@ import {
 } from "../match";
 import { TaxExplainer } from "./TaxExplainer";
 import { countryOptions } from "./countries";
-import { COMPANY, SOLE_TRADER, suggestCountry } from "./examples";
+import { COMPANY, SOLE_TRADER } from "./examples";
 
 export interface FormState {
   url: string;
@@ -31,7 +31,7 @@ export interface FormState {
 
 export const initialForm = (): FormState => ({
   url: "",
-  country: suggestCountry(),
+  country: "",
   entity: "",
   sells: [],
   price: "29",
