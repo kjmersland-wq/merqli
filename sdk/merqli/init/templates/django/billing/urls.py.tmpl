@@ -1,0 +1,10 @@
+from django.urls import path
+
+from . import views
+from .settings import WEBHOOK_PATH
+
+urlpatterns = [
+    path(WEBHOOK_PATH.lstrip("/"), views.webhook, name="billing_webhook"),
+    path("billing/checkout", views.checkout, name="billing_checkout"),
+    path("billing/success", views.success, name="billing_success"),
+]

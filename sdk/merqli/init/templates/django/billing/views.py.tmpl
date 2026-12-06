@@ -1,0 +1,34 @@
+"""Django views. Add `path("", include("billing.urls"))` to your project's urls.py."""
+
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_GET, require_POST
+from merqli.errors import UnsupportedError
+
+from .checkout import checkout_url
+from .webhook import handle_webhook
+
+
+@csrf_exempt  # providers cannot send a CSRF token; the signature is the authentication
+@require_POST
+def webhook(request: HttpRequest) -> JsonResponse:
+    status, payload = handle_webhook(request.body, request.headers)  # raw bytes
+    return JsonResponse(payload, status=status)
+
+
+@require_GET
+def checkout(request: HttpRequest) -> HttpResponse:
+    try:
+        url = checkout_url(
+            price_id=request.GET.get("price", "price_default"),
+            customer_id=request.GET.get("customer"),
+            success_url=request.build_absolute_uri("/billing/success"),
+        )
+    except UnsupportedError:
+        return JsonResponse({"error": "this provider's adapter is not available yet"}, status=501)
+    return HttpResponseRedirect(url)
+
+
+@require_GET
+def success(request: HttpRequest) -> JsonResponse:
+    return JsonResponse({"ok": True})

@@ -1,0 +1,34 @@
+"""Flask routes: `app.register_blueprint(billing_bp)` in your app."""
+
+from flask import Blueprint, Response, jsonify, redirect, request, url_for
+from merqli.errors import UnsupportedError
+
+from .checkout import checkout_url
+from .settings import WEBHOOK_PATH
+from .webhook import handle_webhook
+
+billing_bp = Blueprint("billing", __name__)
+
+
+@billing_bp.post(WEBHOOK_PATH)
+def webhook() -> tuple[Response, int]:
+    status, payload = handle_webhook(request.get_data(), request.headers)  # raw bytes
+    return jsonify(payload), status
+
+
+@billing_bp.get("/billing/checkout")
+def checkout() -> object:
+    try:
+        url = checkout_url(
+            price_id=request.args.get("price", "price_default"),
+            customer_id=request.args.get("customer"),
+            success_url=url_for("billing.success", _external=True),
+        )
+    except UnsupportedError:
+        return jsonify({"error": "this provider's adapter is not available yet"}), 501
+    return redirect(url, code=303)
+
+
+@billing_bp.get("/billing/success")
+def success() -> Response:
+    return jsonify({"ok": True})

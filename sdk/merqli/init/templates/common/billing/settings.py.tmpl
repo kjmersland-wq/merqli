@@ -1,0 +1,27 @@
+"""Billing settings. Reads environment variables first, then the `.env` file next to your app."""
+
+from merqli.envfile import setting
+
+BILLING = "{{BILLING}}"  # one-time | subscription | both
+SELLER_OF_RECORD = "{{SOR}}"  # provider = Merchant of Record handles tax; merchant = you do
+WEBHOOK_PATH = "{{WEBHOOK_PATH}}"
+
+
+def provider() -> str:
+    """`testing` works with no account. Switch with MERQLI_PROVIDER once `merqli connect` ran."""
+    return setting("MERQLI_PROVIDER", default="testing") or "testing"
+
+
+def scheme() -> str:
+    """Signature scheme the `testing` provider uses (`merqli simulate` signs with it)."""
+    return setting("MERQLI_TESTING_SCHEME", default="dodo") or "dodo"
+
+
+def webhook_secret() -> str:
+    if provider() == "testing":
+        return setting("MERQLI_WEBHOOK_SECRET") or ""
+    return setting(f"{provider().upper()}_WEBHOOK_SECRET") or ""
+
+
+def database_path() -> str:
+    return setting("MERQLI_DB", default="merqli_billing.db") or "merqli_billing.db"

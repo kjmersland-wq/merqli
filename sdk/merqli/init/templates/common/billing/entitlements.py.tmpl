@@ -1,0 +1,13 @@
+"""Who has access to what. The rules live in `merqli.entitlements`; this file only wires them up.
+
+Customize here: change the database, add your own grants, or swap the store for your ORM. A store
+needs `apply(event) -> effect` (idempotent per `event.idempotency_key`) and `has(customer, name)`.
+"""
+
+from merqli.entitlements import SqliteEntitlementStore
+
+from . import settings
+
+
+def get_store() -> SqliteEntitlementStore:
+    return SqliteEntitlementStore(settings.database_path())

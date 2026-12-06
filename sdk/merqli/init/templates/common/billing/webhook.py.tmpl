@@ -1,0 +1,30 @@
+"""Verify a provider webhook and apply it. Framework code passes the RAW body and the headers.
+
+Verification needs the exact bytes the provider sent: never re-serialize parsed JSON. Reply fast
+(2xx) and do slow work elsewhere. A bad signature answers 400 and says nothing about why.
+"""
+
+from collections.abc import Mapping
+from typing import Any
+
+from merqli.errors import WebhookError
+from merqli.testing import testing_mapper
+from merqli.webhooks import verify_webhook
+
+from . import settings
+from .entitlements import get_store
+
+
+def handle_webhook(body: bytes, headers: Mapping[str, str]) -> tuple[int, dict[str, Any]]:
+    secret = settings.webhook_secret()
+    if not secret:
+        return 500, {"ok": False, "error": "webhook secret is not configured"}
+    try:
+        if settings.provider() == "testing":
+            event = verify_webhook(settings.scheme(), body, headers, secret, mapper=testing_mapper)
+        else:
+            # Real providers: events parse as `unknown` until the provider adapter is installed.
+            event = verify_webhook(settings.provider(), body, headers, secret)
+    except WebhookError:
+        return 400, {"ok": False}
+    return 200, {"ok": True, "effect": get_store().apply(event)}

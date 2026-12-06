@@ -1,0 +1,22 @@
+"""Start a checkout. The `testing` provider has nothing to pay: it returns your success URL."""
+
+from merqli.sync import create_client
+from merqli.types import CheckoutRequest
+
+from . import settings
+
+
+def checkout_url(*, price_id: str, customer_id: str | None, success_url: str) -> str:
+    """The URL to send the buyer to.
+
+    Raises `merqli.errors.UnsupportedError` until the provider's adapter exists.
+    """
+    if settings.provider() == "testing":
+        return f"{success_url}?simulated=1"
+    with create_client(settings.provider()) as client:
+        checkout = client.create_checkout(
+            CheckoutRequest(price_id=price_id, customer_id=customer_id, success_url=success_url)
+        )
+    if not checkout.url:
+        raise RuntimeError("the provider returned no checkout URL")
+    return checkout.url

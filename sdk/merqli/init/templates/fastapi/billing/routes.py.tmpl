@@ -1,0 +1,36 @@
+"""FastAPI routes: `app.include_router(router)` in your app."""
+
+from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse, RedirectResponse
+from merqli.errors import UnsupportedError
+
+from .checkout import checkout_url
+from .settings import WEBHOOK_PATH
+from .webhook import handle_webhook
+
+router = APIRouter()
+
+
+@router.post(WEBHOOK_PATH)
+async def webhook(request: Request) -> JSONResponse:
+    body = await request.body()  # the raw bytes; never request.json() here
+    status, payload = handle_webhook(body, request.headers)
+    return JSONResponse(payload, status_code=status)
+
+
+@router.get("/billing/checkout")
+def checkout(
+    request: Request, price: str = "price_default", customer: str | None = None
+) -> object:
+    try:
+        success_url = str(request.url_for("billing_success"))
+        url = checkout_url(price_id=price, customer_id=customer, success_url=success_url)
+    except UnsupportedError:
+        message = "this provider's adapter is not available yet"
+        return JSONResponse({"error": message}, status_code=501)
+    return RedirectResponse(url, status_code=303)
+
+
+@router.get("/billing/success", name="billing_success")
+def success() -> dict[str, bool]:
+    return {"ok": True}

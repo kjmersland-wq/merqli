@@ -1,0 +1,23 @@
+"""Protect a route: `Depends(require_entitlement("pro", get_customer_id=my_user_id))`.
+
+`get_customer_id(request)` is yours: return the signed-in customer's id, or None. There is no safe
+default, so there is none.
+"""
+
+from collections.abc import Callable
+
+from fastapi import HTTPException, Request
+
+from .entitlements import get_store
+
+
+def require_entitlement(
+    name: str = "pro", *, get_customer_id: Callable[[Request], str | None]
+) -> Callable[[Request], str]:
+    def dependency(request: Request) -> str:
+        customer = get_customer_id(request)
+        if not customer or not get_store().has(customer, name):
+            raise HTTPException(status_code=402, detail="payment required")
+        return customer
+
+    return dependency

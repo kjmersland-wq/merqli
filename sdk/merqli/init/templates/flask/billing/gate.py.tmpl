@@ -1,0 +1,29 @@
+"""Protect a view: `@require_entitlement("pro", get_customer_id=my_user_id)`.
+
+`get_customer_id()` is yours: return the signed-in customer's id, or None. There is no safe
+default, so there is none.
+"""
+
+from collections.abc import Callable
+from functools import wraps
+from typing import Any
+
+from flask import abort
+
+from .entitlements import get_store
+
+
+def require_entitlement(
+    name: str = "pro", *, get_customer_id: Callable[[], str | None]
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    def decorator(view: Callable[..., Any]) -> Callable[..., Any]:
+        @wraps(view)
+        def wrapped(*args: Any, **kwargs: Any) -> Any:
+            customer = get_customer_id()
+            if not customer or not get_store().has(customer, name):
+                abort(402)
+            return view(*args, **kwargs)
+
+        return wrapped
+
+    return decorator
