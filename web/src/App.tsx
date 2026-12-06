@@ -1,13 +1,18 @@
+import { lazy } from "react";
 import { Link, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { DEFAULT_LANG, isLang } from "./i18n/config";
 import { I18nProvider, useI18n } from "./i18n/I18nProvider";
-import { Design } from "./pages/Design";
 import { Home } from "./pages/Home";
 import { Legal } from "./pages/Legal";
 import { SignIn } from "./pages/SignIn";
 import { Pricing } from "./pages/Pricing";
 import { Stub } from "./pages/Stub";
+
+// Dev-only style guide. In production builds the route and the module are removed.
+const Design = import.meta.env.DEV
+  ? lazy(() => import("./pages/Design").then((m) => ({ default: m.Design })))
+  : () => null;
 
 function NotFound() {
   const { lang, t } = useI18n();
@@ -34,7 +39,7 @@ function LangRoutes() {
           <Route path="legal" element={<Legal />} />
           <Route path="privacy" element={<Stub name="privacy" />} />
           <Route path="terms" element={<Stub name="terms" />} />
-          <Route path="design" element={<Design />} />
+          {import.meta.env.DEV && <Route path="design" element={<Design />} />}
           <Route path="app/signin" element={<SignIn />} />
           <Route path="*" element={<NotFound />} />
         </Route>

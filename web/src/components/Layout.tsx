@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { FEATURES } from "../config";
 import { useI18n } from "../i18n/I18nProvider";
 import { LANGS } from "../i18n/config";
 import { useTheme, type Theme } from "../theme";
@@ -38,8 +39,7 @@ export function Layout() {
             </NavLink>
             <NavLink to={`/${lang}/pricing`}>{t("nav.pricing")}</NavLink>
             <NavLink to={`/${lang}/docs`}>{t("nav.docs")}</NavLink>
-            <NavLink to={`/${lang}/design`}>{t("nav.design")}</NavLink>
-            <NavLink to={`/${lang}/app/signin`}>{t("nav.signin")}</NavLink>
+            {FEATURES.auth && <NavLink to={`/${lang}/app/signin`}>{t("nav.signin")}</NavLink>}
           </nav>
           <div className="controls">
             <div className="segmented" role="group" aria-label={t("lang.label")}>
