@@ -83,7 +83,7 @@ export interface ProviderMatch {
   main_reason: Reason | null;
   fee: FeeBreakdown;
   adapter_status: AdapterStatus;
-  review_time: string | null;
+  review_time: Record<string, string> | null;
   verify_url: string | null;
 }
 
@@ -163,7 +163,7 @@ export interface Provider {
   products: Partial<Record<ProductCategory, Tri>>;
   products_source: string | null;
   features: Record<string, Tri>;
-  review_time: string | null;
+  review_time: Record<string, string> | null;
   connect: Connect | null;
   site_requirements: Requirement[];
   site_source: string | null;

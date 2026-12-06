@@ -233,7 +233,7 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
               </span>
             ) : null}
             <span className="fit">{t("start.fit", { fit: best.fit ?? 0 })}</span>
-            {best.review_time && <span className="muted">{t("start.review_time", { time: best.review_time })}</span>}
+            {best.review_time && <span className="muted">{t("start.review_time", { time: best.review_time[lang] ?? best.review_time.en })}</span>}
           </p>
           <p className="keep">
             <strong className="num">

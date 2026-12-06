@@ -84,7 +84,7 @@ class ProviderMatch(MerqliModel):
     main_reason: Reason | None = None
     fee: FeeBreakdown | None = None
     adapter_status: Literal["available", "planned", "none"]
-    review_time: str | None = None
+    review_time: dict[str, str] | None = None
     verify_url: str | None = None
 
 

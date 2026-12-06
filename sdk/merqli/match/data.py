@@ -133,7 +133,7 @@ class Provider(_Model):
     products: dict[str, Tri] = {}
     products_source: str | None = None
     features: dict[str, Tri] = {}
-    review_time: str | None = None
+    review_time: dict[str, str] | None = None
     strictness: str | None = None
     connect: Connect | None = None
     site_requirements: tuple[Requirement, ...] = ()

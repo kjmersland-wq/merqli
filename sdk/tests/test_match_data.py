@@ -144,3 +144,12 @@ def test_connect_links_and_test_cards_follow_the_check_rule() -> None:
     cards = d.get("paddle").connect.test_cards  # type: ignore[union-attr]
     assert cards != "check" and cards[0].number == "4242 4242 4242 4242"
     assert d.get("polar").connect.golive_verified == "no"  # type: ignore[union-attr]
+
+
+def test_every_user_facing_provider_string_has_en_and_nb() -> None:
+    from merqli.match.data import load_provider_data
+
+    for provider in load_provider_data().providers:
+        if provider.review_time is not None:
+            assert set(provider.review_time) == {"en", "nb"}, provider.id
+            assert all(v.strip() for v in provider.review_time.values()), provider.id
