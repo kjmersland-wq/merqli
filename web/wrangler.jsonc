@@ -3,9 +3,11 @@
   // Static site served by Workers static assets. No Worker script (no "main") is needed.
   "name": "merqli",
   "compatibility_date": "2026-12-06",
+  // merqli.kjmersland.workers.dev stays on: without "workers_dev" the Worker is not served on its
+  // workers.dev address (error 1042).
+  "workers_dev": true,
   // merqli.com and www.merqli.com are attached as Custom Domains. If the build token cannot create
   // them, the deploy fails: remove "routes" and add both in the dashboard (docs/DEPLOY.md, Part D).
-  // merqli.kjmersland.workers.dev keeps working either way.
   "routes": [
     { "pattern": "merqli.com", "custom_domain": true },
     { "pattern": "www.merqli.com", "custom_domain": true }

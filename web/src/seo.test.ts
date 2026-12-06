@@ -44,3 +44,8 @@ test("sitemap lists every page in every language, each with alternates", () => {
   assert.ok(xml.includes("<loc>https://merqli.com/nb/refund</loc>"));
   assert.ok(xml.includes('hreflang="x-default" href="https://merqli.com/en/contact"'));
 });
+
+test("sitemap carries a lastmod only when given one", () => {
+  assert.ok(!sitemapXml(LANGS).includes("<lastmod>"));
+  assert.ok(sitemapXml(LANGS, "2026-12-06").includes("<lastmod>2026-12-06</lastmod>"));
+});

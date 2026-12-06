@@ -2,21 +2,22 @@ import type { Answers } from "../match";
 import type { ScanEvent } from "./types";
 
 const WORKERS_DEV_API = "https://merqli-api.kjmersland.workers.dev";
-const OWN_DOMAINS = ["merqli.com", "www.merqli.com"];
 
 /**
- * Where the scan API lives. Empty means "same origin": the dev mock, or merqli.com where
- * ``merqli.com/api/*`` is routed to the ``merqli-api`` Worker (docs/DEPLOY.md, Part D). On
- * workers.dev the page calls the separate Worker (CORS allows it). ``VITE_API_BASE`` overrides.
+ * Where the scan API lives, one rule:
+ * 1. ``VITE_API_BASE`` wins when it is set at all. An empty value means "same origin", so a later
+ *    ``merqli.com/api/*`` route (docs/DEPLOY.md, option C) can be switched on without a rewrite.
+ * 2. Local dev (``npm run dev``) is same origin: the mock API answers.
+ * 3. Everywhere else, merqli.com and workers.dev alike, the page calls the ``merqli-api`` Worker.
+ *    CORS on that Worker lists both site origins (``ALLOWED_ORIGINS``).
  */
 export function apiBase(
-  hostname: string = typeof location === "undefined" ? "" : location.hostname,
+  override: string | undefined = (import.meta.env as Record<string, unknown> | undefined)
+    ?.VITE_API_BASE as string | undefined,
+  dev: boolean = (import.meta.env as Record<string, unknown> | undefined)?.DEV === true,
 ): string {
-  const env = import.meta.env as Record<string, unknown> | undefined;
-  const override = env?.VITE_API_BASE as string | undefined;
   if (override !== undefined) return override;
-  if (env?.DEV === true || OWN_DOMAINS.includes(hostname)) return "";
-  return WORKERS_DEV_API;
+  return dev ? "" : WORKERS_DEV_API;
 }
 
 export class ScanUnavailable extends Error {}

@@ -35,7 +35,8 @@ for (const r of routes()) {
 }
 const nf = notFound();
 write("404.html", page({ lang: "en", url: nf.url, head: nf.head, root: ' data-static="404"' }));
-write("sitemap.xml", sitemap());
+// Every page is rebuilt on each deploy, so the build date is the last modification.
+write("sitemap.xml", sitemap(new Date().toISOString().slice(0, 10)));
 // The empty app shell is only a template. "/" is redirected, so it must not be served as a page.
 rmSync(join(dist, "index.html"));
 rmSync("dist-ssr", { recursive: true, force: true });

@@ -4,6 +4,8 @@
   "main": "src/main.py",
   "compatibility_date": "2026-12-06",
   "compatibility_flags": ["python_workers"],
+  // The API is served at https://merqli-api.kjmersland.workers.dev (the web app calls it there).
+  "workers_dev": true,
   // Not secrets: the origins allowed to call this API from a browser.
   "vars": {
     "ALLOWED_ORIGINS": "https://merqli.kjmersland.workers.dev,https://merqli.com,https://www.merqli.com",

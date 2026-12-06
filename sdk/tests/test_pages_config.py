@@ -49,6 +49,7 @@ def test_wrangler_config_serves_built_spa() -> None:
     text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("//"))
     config = json.loads(text)
     assert config["name"] == "merqli"
+    assert config["workers_dev"] is True
     assert config["assets"] == {
         "directory": "./dist",
         "not_found_handling": "404-page",

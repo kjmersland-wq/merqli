@@ -96,8 +96,8 @@ export function headHtml(h: Head): string {
   return out.join("\n    ");
 }
 
-/** sitemap.xml with an hreflang alternate list for every URL. */
-export function sitemapXml(langs: readonly string[]): string {
+/** sitemap.xml with an hreflang alternate list for every URL. `lastmod` is a YYYY-MM-DD build date. */
+export function sitemapXml(langs: readonly string[], lastmod?: string): string {
   const rows: string[] = [];
   for (const lang of langs) {
     for (const page of PAGES) {
@@ -107,7 +107,8 @@ export function sitemapXml(langs: readonly string[]): string {
           return `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}" />`;
         })
         .join("\n");
-      rows.push(`  <url>\n    <loc>${urlFor(lang, page)}</loc>\n${links}\n  </url>`);
+      const mod = lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "";
+      rows.push(`  <url>\n    <loc>${urlFor(lang, page)}</loc>\n${mod}${links}\n  </url>`);
     }
   }
   return (

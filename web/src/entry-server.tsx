@@ -39,5 +39,5 @@ export function notFound(): { url: string; head: string } {
   return { url: "/xx", head: headHtml(headFor("en", null, tFor("en"), LANGS)) };
 }
 
-export const sitemap = () => sitemapXml(LANGS);
+export const sitemap = (lastmod?: string) => sitemapXml(LANGS, lastmod);
 export const canonicalUrls = () => routes().map((r) => urlFor(r.lang, r.page));

@@ -265,9 +265,10 @@ that may call the API from a browser; any other `Origin` gets 403.
   `404.html`, `sitemap.xml` and the canonical/hreflang tags. Footer pages: Legal notice, Privacy,
   Terms, Refunds, Contact.
 - `web/public/robots.txt` allows crawling and names the sitemap.
-- On `merqli.com` the page calls `/api/scan` on its own origin; on `workers.dev` it calls
-  `merqli-api.kjmersland.workers.dev` (CORS allows both; `ALLOWED_ORIGINS` already lists
-  `merqli.com`). `VITE_API_BASE` overrides the choice.
+- The built page calls `https://merqli-api.kjmersland.workers.dev` on every host (merqli.com,
+  www and workers.dev; `ALLOWED_ORIGINS` lists all three). A `VITE_API_BASE` set at build time wins,
+  and an empty one means same origin, so a `merqli.com/api/*` route can be switched on later
+  without a code change.
 
 ### Dashboard steps (you)
 

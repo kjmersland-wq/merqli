@@ -135,9 +135,14 @@ test("freshness UI strings exist in both languages", () => {
   }
 });
 
-test("the scan API is same-origin on merqli.com and separate on workers.dev", async () => {
+test("the scan API base: workers.dev API by default, dev is local, an explicit value wins", async () => {
   const { apiBase } = await import("../start/api.ts");
-  assert.equal(apiBase("merqli.com"), "");
-  assert.equal(apiBase("www.merqli.com"), "");
-  assert.equal(apiBase("merqli.kjmersland.workers.dev"), "https://merqli-api.kjmersland.workers.dev");
+  const api = "https://merqli-api.kjmersland.workers.dev";
+  // Built site (merqli.com, www or workers.dev): VITE_API_BASE unset.
+  assert.equal(apiBase(undefined, false), api);
+  // Local dev is unchanged: same origin, the mock answers.
+  assert.equal(apiBase(undefined, true), "");
+  // An explicit value always wins, including the empty (same-origin) one.
+  assert.equal(apiBase("", false), "");
+  assert.equal(apiBase("https://api.example.test", false), "https://api.example.test");
 });
