@@ -61,6 +61,7 @@ sdk/merqli/          # installable package (CLI included)
   scan/              # site readiness scanner (SSRF-safe fetch, 18 checks)
   compliance/        # pl_unregistered watcher
   establish/         # YAML loader + renderer
+  connect/           # plan() (pure), ConnectOps protocol + registry, keys, engine, doctor, fake_ops
   entitlements.py    # SQLite entitlement store (idempotent, out-of-order safe)
   init/              # `merqli init`: framework detection, templates (init/templates), planner
   simulate.py        # `merqli simulate` scenarios; listen.py: local verified-event receiver

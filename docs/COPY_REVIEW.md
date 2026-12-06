@@ -16,3 +16,4 @@ delete the row. See [`VOICE.md`](VOICE.md).
 | `start.keep_line` | On a {price} sale you keep {keep} | På et salg på {price} sitter du igjen med {keep} | "sitter du igjen med" is idiomatic but informal. |
 | `start.hero.line` | {status}, {ready} of {total} ready | {status}, {ready} av {total} klare | Agreement of "klare" with the status word. |
 | `start.entity.*.hint_example` | ... for example {example} | ... for eksempel {example} | Local legal-form names are not translated. |
+| `cli.*`, `connect.*`, `golive.*`, `doctor.*` (all of them) | see `messages.en.json` | see `messages.nb.json` | Written natively but not yet read by a Norwegian speaker. Most unsure: `connect.line.manual_done` ("Gjort av deg"), `connect.step.verify_event.title`, `doctor.webhook.title`, `golive.remaining`, and "sandkassekasse" for a sandbox checkout. |

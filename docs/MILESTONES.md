@@ -30,7 +30,7 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | 2 | Webhook crypto + testing provider (Stripe, Standard Webhooks, Freemius, Paddle) | done |
 | 2.5a | **Match & Ready** + provider `connect:` data + voice rules and copy lint | done (Worker run unverified) |
 | 2.5b | `merqli init`, `simulate`, `listen`, MCP tool functions ([`INIT.md`](INIT.md)) | done |
-| 2.5c | Connect engine: `connect`, `test-purchase`, `golive`, `doctor` | |
+| 2.5c | Connect engine: `connect`, `test-purchase`, `golive`, `doctor` ([`CONNECT.md`](CONNECT.md)); provider operations land with the adapters | done (engine + fake provider; no real provider operations yet) |
 | 2.5d | Website guide `/{lang}/guide[/provider]` | |
 | 3 | Dodo adapter | |
 | 4 | Stripe adapter (restricted keys + OAuth Connect) | |
