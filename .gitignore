@@ -15,3 +15,7 @@ node_modules/
 web/dist/
 .wrangler/
 .DS_Store
+worker/**/src/vendor/
+worker/**/python_modules/
+worker/**/node_modules/
+worker/**/.venv-workers/

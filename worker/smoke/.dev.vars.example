@@ -1,0 +1,6 @@
+# Copy to .dev.vars (gitignored) for local runs. Values are throwaway test secrets.
+STRIPE_WEBHOOK_SECRET=whsec_local_stripe_test_secret
+STANDARD_WEBHOOK_SECRET=whsec_bG9jYWwtc3RhbmRhcmQtdGVzdC1zZWNyZXQ=
+PADDLE_WEBHOOK_SECRET=pdl_ntfset_local_paddle_test_secret
+FREEMIUS_SECRET=sk_local_freemius_test_secret
+SELFTEST=1

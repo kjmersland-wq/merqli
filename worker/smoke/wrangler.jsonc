@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "merqli-smoke",
+  "main": "src/main.py",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["python_workers"],
+  // Secrets are never listed here. Local: .dev.vars (gitignored). Deployed: `wrangler secret put`.
+  "vars": { "SELFTEST": "0" }
+}

@@ -1,0 +1,17 @@
+[project]
+name = "merqli-worker-smoke"
+version = "0.0.1"
+description = "Go/no-go smoke test: FastAPI + pydantic + merqli webhooks on Cloudflare Python Workers"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi",
+  "pydantic",
+  "httpx",
+  "merqli",
+]
+
+[tool.uv.sources]
+merqli = { path = "../..", editable = false }
+
+[dependency-groups]
+dev = ["workers-py", "workers-runtime-sdk", "httpx"]

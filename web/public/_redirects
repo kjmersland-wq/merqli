@@ -1,1 +1,4 @@
-/*  /index.html  200
+# Cloudflare Pages falls back to /index.html for unknown paths on its own (as long as there is no
+# top-level 404.html), so no catch-all SPA rule is needed here. Only the bare root is redirected;
+# the app then picks /en or /nb.
+/  /en  302

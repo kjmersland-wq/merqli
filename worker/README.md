@@ -1,3 +1,5 @@
 # worker
 
-Cloudflare Python Worker (API + webhooks). Intentionally empty until Milestone 10; the auth/D1 schema arrives in Milestone 9.
+Cloudflare Python Worker (API + webhooks). The hosted backend (auth, D1, webhooks) arrives in
+Milestones 13-14. Today this directory only holds `smoke/`, the go/no-go smoke test. See
+[`docs/DEPLOY.md`](../docs/DEPLOY.md).
