@@ -29,7 +29,7 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | 1 | SDK types | done |
 | 2 | Webhook crypto + testing provider (Stripe, Standard Webhooks, Freemius, Paddle) | done |
 | 2.5a | **Match & Ready** + provider `connect:` data + voice rules and copy lint | done (Worker run unverified) |
-| 2.5b | `merqli init`, `simulate`, `listen`, MCP tools | |
+| 2.5b | `merqli init`, `simulate`, `listen`, MCP tool functions ([`INIT.md`](INIT.md)) | done |
 | 2.5c | Connect engine: `connect`, `test-purchase`, `golive`, `doctor` | |
 | 2.5d | Website guide `/{lang}/guide[/provider]` | |
 | 3 | Dodo adapter | |

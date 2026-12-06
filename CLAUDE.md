@@ -61,6 +61,10 @@ sdk/merqli/          # installable package (CLI included)
   scan/              # site readiness scanner (SSRF-safe fetch, 18 checks)
   compliance/        # pl_unregistered watcher
   establish/         # YAML loader + renderer
+  entitlements.py    # SQLite entitlement store (idempotent, out-of-order safe)
+  init/              # `merqli init`: framework detection, templates (init/templates), planner
+  simulate.py        # `merqli simulate` scenarios; listen.py: local verified-event receiver
+  testing_events.py  # neutral event format + mapper used until provider adapters land
   core/              # shared functions: connect, create product/price, register webhook,
                      #   generate handler, status, switch provider, revenue limit
   cli/               # typer front end over core: init, connect, limits, establish, check
