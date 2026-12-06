@@ -1,0 +1,6298 @@
+[
+ {
+  "id": "pl_individual_saas",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "PL",
+    "currency": "usd",
+    "entity": "individual",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "saas"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 86,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 85,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": 71,
+     "main_reason": null,
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:160:usd",
+        "keep": "money:2740:usd"
+       },
+       "points": 29,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://freemius.com/pricing/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    }
+   ],
+   "not_available": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "entity_no",
+      "message_key": "match.reason.entity_no",
+      "params": {
+       "entity": "t:match.entity.individual"
+      },
+      "points": null,
+      "source_url": "https://stripe.com/en-pl/legal/ssa/pl"
+     },
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "entity_no",
+       "message_key": "match.reason.entity_no",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/en-pl/legal/ssa/pl"
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://stripe.com/en-pl/legal/ssa/pl"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "entity_no",
+      "message_key": "match.reason.entity_no",
+      "params": {
+       "entity": "t:match.entity.individual"
+      },
+      "points": null,
+      "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+     },
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "entity_no",
+       "message_key": "match.reason.entity_no",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "self_vat": [],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "no_enk_wordpress_plugin",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "NO",
+    "currency": "usd",
+    "entity": "sole_trader",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "wordpress_plugin_theme"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 86,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": 71,
+     "main_reason": null,
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "NO"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:160:usd",
+        "keep": "money:2740:usd"
+       },
+       "points": 29,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://freemius.com/pricing/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 70,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "NO"
+       },
+       "points": null,
+       "source_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.wordpress_plugin_theme"
+       },
+       "points": null,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "NO"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "NO"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "NO"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:145:usd",
+        "keep": "money:2755:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "not_available": [],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "NO"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "uk_ltd_physical_goods",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "GB",
+    "currency": "usd",
+    "entity": "company",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "physical_goods"
+    ],
+    "wants_mor": true
+   },
+   "best": null,
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [],
+   "not_available": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.physical_goods"
+      },
+      "points": null,
+      "source_url": "https://www.creem.io/pricing"
+     },
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://www.creem.io/pricing"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.physical_goods"
+      },
+      "points": null,
+      "source_url": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance"
+     },
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance"
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.physical_goods"
+      },
+      "points": null,
+      "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+     },
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.physical_goods"
+      },
+      "points": null,
+      "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+     },
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://www.paddle.com/seller-guides/seller-handbook"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.physical_goods"
+      },
+      "points": null,
+      "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+     },
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/fees"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.physical_goods"
+      },
+      "points": null,
+      "source_url": "https://stripe.com/managed-payments"
+     },
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.physical_goods"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/managed-payments"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://stripe.com/managed-payments"
+    }
+   ],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "GB"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "us_individual_consulting",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "US",
+    "currency": "usd",
+    "entity": "individual",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "services"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 72,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 30,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    }
+   ],
+   "not_available": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.services"
+      },
+      "points": null,
+      "source_url": "https://www.creem.io/pricing"
+     },
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://www.creem.io/pricing"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.services"
+      },
+      "points": null,
+      "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+     },
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.services"
+      },
+      "points": null,
+      "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+     },
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://www.paddle.com/seller-guides/seller-handbook"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "entity_no",
+      "message_key": "match.reason.entity_no",
+      "params": {
+       "entity": "t:match.entity.individual"
+      },
+      "points": null,
+      "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+     },
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "entity_no",
+       "message_key": "match.reason.entity_no",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/managed-payments"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/en-pl/pricing"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "de_gmbh_ebooks_subscription",
+  "recommendation": {
+   "answers": {
+    "billing": "subscription",
+    "country": "DE",
+    "currency": "usd",
+    "entity": "company",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "digital_content"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 71,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DE"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 70,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DE"
+       },
+       "points": null,
+       "source_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DE"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.digital_content"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DE"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DE"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:145:usd",
+        "keep": "money:2755:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "not_available": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.digital_content"
+      },
+      "points": null,
+      "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+     },
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.digital_content"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+    }
+   ],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DE"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "pl_jdg_ai_app_license_keys",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "PL",
+    "currency": "usd",
+    "entity": "sole_trader",
+    "needs_license_keys": true,
+    "price_minor": 2900,
+    "sells": [
+     "ai_app"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 91,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 90,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 86,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": 76,
+     "main_reason": null,
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:160:usd",
+        "keep": "money:2740:usd"
+       },
+       "points": 29,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": 5,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://freemius.com/pricing/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": 0,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:145:usd",
+        "keep": "money:2755:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": 0,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "not_available": [],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 42,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_no",
+       "message_key": "match.score.feature_no",
+       "params": {
+        "feature": "t:match.feature.license_keys"
+       },
+       "points": -15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "se_individual_downloadable",
+  "recommendation": {
+   "answers": {
+    "billing": "one_time",
+    "country": "SE",
+    "currency": "usd",
+    "entity": "individual",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "downloadable_software"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "SE"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "SE"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:160:usd",
+        "keep": "money:2740:usd"
+       },
+       "points": 29,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://freemius.com/pricing/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 65,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "SE"
+       },
+       "points": null,
+       "source_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 61,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "SE"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 61,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "SE"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    }
+   ],
+   "not_available": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "entity_no",
+      "message_key": "match.reason.entity_no",
+      "params": {
+       "entity": "t:match.entity.individual"
+      },
+      "points": null,
+      "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+     },
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "entity_no",
+       "message_key": "match.reason.entity_no",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 52,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "SE"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/en-pl/pricing"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "us_llc_marketplace",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "US",
+    "currency": "usd",
+    "entity": "company",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "marketplace"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 72,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 30,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    }
+   ],
+   "not_available": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.marketplace"
+      },
+      "points": null,
+      "source_url": "https://www.creem.io/pricing"
+     },
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://www.creem.io/pricing"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.marketplace"
+      },
+      "points": null,
+      "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+     },
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.marketplace"
+      },
+      "points": null,
+      "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+     },
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://www.paddle.com/seller-guides/seller-handbook"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.marketplace"
+      },
+      "points": null,
+      "source_url": "https://stripe.com/managed-payments"
+     },
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/managed-payments"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://stripe.com/managed-payments"
+    }
+   ],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "US"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.marketplace"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "pl_company_saas_handles_vat",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "PL",
+    "currency": "usd",
+    "entity": "company",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "saas"
+    ],
+    "wants_mor": false
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 86,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 85,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 81,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": 71,
+     "main_reason": null,
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:160:usd",
+        "keep": "money:2740:usd"
+       },
+       "points": 29,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://freemius.com/pricing/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:145:usd",
+        "keep": "money:2755:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "not_available": [],
+   "self_vat": [],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "dk_sole_trader_saas_and_services",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "DK",
+    "currency": "usd",
+    "entity": "sole_trader",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "saas",
+     "services"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 72,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DK"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 30,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DK"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    }
+   ],
+   "not_available": [
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.services"
+      },
+      "points": null,
+      "source_url": "https://www.creem.io/pricing"
+     },
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://www.creem.io/pricing"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.services"
+      },
+      "points": null,
+      "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+     },
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.services"
+      },
+      "points": null,
+      "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+     },
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://www.paddle.com/seller-guides/seller-handbook"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.services"
+      },
+      "points": null,
+      "source_url": "https://stripe.com/managed-payments"
+     },
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.services"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/managed-payments"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://stripe.com/managed-payments"
+    }
+   ],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "DK"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "skipped_everything",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": null,
+    "currency": "usd",
+    "entity": null,
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 71,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/verification-process"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.dodopayments.com/miscellaneous/verification-process"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": 71,
+     "main_reason": null,
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://freemius.com/help/faq/all/"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:160:usd",
+        "keep": "money:2740:usd"
+       },
+       "points": 29,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://freemius.com/help/faq/all/"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 70,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.creem.io/pricing"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://www.paddle.com/help/start/account-verification/what-is-account-verification"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help/start/account-verification/what-is-account-verification"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:145:usd",
+        "keep": "money:2755:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "not_available": [],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "entity_unknown",
+       "message_key": "match.reason.entity_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "country_unknown",
+       "message_key": "match.reason.country_unknown",
+       "params": {},
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/en-pl/pricing"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "fr_company_content_and_saas_one_time",
+  "recommendation": {
+   "answers": {
+    "billing": "one_time",
+    "country": "FR",
+    "currency": "usd",
+    "entity": "company",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "digital_content",
+     "saas"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "FR"
+       },
+       "points": null,
+       "source_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 65,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "FR"
+       },
+       "points": null,
+       "source_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.creem.io/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 61,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "FR"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "product_check",
+       "message_key": "match.reason.product_check",
+       "params": {
+        "product": "t:match.product.digital_content"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/seller-guides/seller-handbook"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 61,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "FR"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "FR"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:145:usd",
+        "keep": "money:2755:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "not_available": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "product_no",
+      "message_key": "match.reason.product_no",
+      "params": {
+       "product": "t:match.product.digital_content"
+      },
+      "points": null,
+      "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+     },
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "product_no",
+       "message_key": "match.reason.product_no",
+       "params": {
+        "product": "t:match.product.digital_content"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/"
+    }
+   ],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": 52,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "FR"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:44:usd",
+        "keep": "money:2856:usd"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ },
+ {
+  "id": "pl_sole_trader_saas_eur_price",
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "PL",
+    "currency": "eur",
+    "entity": "sole_trader",
+    "needs_license_keys": false,
+    "price_minor": 4900,
+    "sells": [
+     "saas"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_other_currency",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 196,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4704,
+       "currency": "eur"
+      }
+     },
+     "fit": 72,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:196:eur",
+        "keep": "money:4704:eur"
+       },
+       "points": 15,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_other_currency",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 245,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4655,
+       "currency": "eur"
+      }
+     },
+     "fit": 72,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:245:eur",
+        "keep": "money:4655:eur"
+       },
+       "points": 15,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_other_currency",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 191,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4709,
+       "currency": "eur"
+      }
+     },
+     "fit": 70,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:191:eur",
+        "keep": "money:4709:eur"
+       },
+       "points": 15,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_other_currency",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 186,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4714,
+       "currency": "eur"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:186:eur",
+        "keep": "money:4714:eur"
+       },
+       "points": 15,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://freemius.com/pricing/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_other_currency",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 245,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4655,
+       "currency": "eur"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:245:eur",
+        "keep": "money:4655:eur"
+       },
+       "points": 15,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 245,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4655,
+       "currency": "eur"
+      }
+     },
+     "fit": 50,
+     "main_reason": null,
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:245:eur",
+        "keep": "money:4655:eur"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "feature_check",
+       "message_key": "match.score.feature_check",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 0,
+       "source_url": "https://stripe.com/managed-payments"
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "not_available": [],
+   "self_vat": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 4900,
+       "currency": "eur"
+      },
+      "provider_fee": {
+       "amount": 74,
+       "currency": "eur"
+      },
+      "you_keep": {
+       "amount": 4826,
+       "currency": "eur"
+      }
+     },
+     "fit": 57,
+     "main_reason": null,
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "self_vat",
+       "message_key": "match.reason.self_vat",
+       "params": {},
+       "points": null,
+       "source_url": null
+      },
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/global"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee_approx",
+       "params": {
+        "fee": "money:74:eur",
+        "keep": "money:4826:eur"
+       },
+       "points": 15,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://stripe.com/en-pl/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "self_vat",
+     "status": "needs_check",
+     "verify_url": "https://stripe.com/global"
+    }
+   ],
+   "verified_at": "2026-12-06"
+  }
+ }
+]

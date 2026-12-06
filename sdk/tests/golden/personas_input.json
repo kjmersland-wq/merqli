@@ -1,0 +1,365 @@
+[
+  {
+    "id": "pl_individual_saas",
+    "answers": {
+      "country": "PL",
+      "entity": "individual",
+      "sells": [
+        "saas"
+      ]
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "creem",
+        "freemius",
+        "paddle",
+        "polar"
+      ],
+      "self_vat": [],
+      "not_available": {
+        "stripe": "entity_no",
+        "stripe_managed_payments": "entity_no"
+      },
+      "eligible": [
+        "dodo",
+        "creem"
+      ]
+    }
+  },
+  {
+    "id": "no_enk_wordpress_plugin",
+    "answers": {
+      "country": "NO",
+      "entity": "sole_trader",
+      "sells": [
+        "wordpress_plugin_theme"
+      ]
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "freemius",
+        "creem",
+        "paddle",
+        "polar",
+        "stripe_managed_payments"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {},
+      "eligible": [
+        "dodo"
+      ]
+    }
+  },
+  {
+    "id": "uk_ltd_physical_goods",
+    "answers": {
+      "country": "GB",
+      "entity": "company",
+      "sells": [
+        "physical_goods"
+      ]
+    },
+    "expect": {
+      "best": null,
+      "main": [],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {
+        "creem": "product_no",
+        "dodo": "product_no",
+        "freemius": "product_no",
+        "paddle": "product_no",
+        "polar": "product_no",
+        "stripe_managed_payments": "product_no"
+      },
+      "eligible": []
+    }
+  },
+  {
+    "id": "us_individual_consulting",
+    "answers": {
+      "country": "US",
+      "entity": "individual",
+      "sells": [
+        "services"
+      ]
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "polar"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {
+        "creem": "product_no",
+        "freemius": "product_no",
+        "paddle": "product_no",
+        "stripe_managed_payments": "entity_no"
+      },
+      "eligible": []
+    }
+  },
+  {
+    "id": "de_gmbh_ebooks_subscription",
+    "answers": {
+      "country": "DE",
+      "entity": "company",
+      "sells": [
+        "digital_content"
+      ],
+      "billing": "subscription"
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "creem",
+        "paddle",
+        "polar",
+        "stripe_managed_payments"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {
+        "freemius": "product_no"
+      },
+      "eligible": []
+    }
+  },
+  {
+    "id": "pl_jdg_ai_app_license_keys",
+    "answers": {
+      "country": "PL",
+      "entity": "sole_trader",
+      "sells": [
+        "ai_app"
+      ],
+      "needs_license_keys": true
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "creem",
+        "polar",
+        "freemius",
+        "paddle",
+        "stripe_managed_payments"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {},
+      "eligible": [
+        "dodo",
+        "creem",
+        "polar"
+      ]
+    }
+  },
+  {
+    "id": "se_individual_downloadable",
+    "answers": {
+      "country": "SE",
+      "entity": "individual",
+      "sells": [
+        "downloadable_software"
+      ],
+      "billing": "one_time"
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "freemius",
+        "creem",
+        "paddle",
+        "polar"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {
+        "stripe_managed_payments": "entity_no"
+      },
+      "eligible": []
+    }
+  },
+  {
+    "id": "us_llc_marketplace",
+    "answers": {
+      "country": "US",
+      "entity": "company",
+      "sells": [
+        "marketplace"
+      ]
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "polar"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {
+        "creem": "product_no",
+        "freemius": "product_no",
+        "paddle": "product_no",
+        "stripe_managed_payments": "product_no"
+      },
+      "eligible": []
+    }
+  },
+  {
+    "id": "pl_company_saas_handles_vat",
+    "answers": {
+      "country": "PL",
+      "entity": "company",
+      "sells": [
+        "saas"
+      ],
+      "wants_mor": false
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "creem",
+        "polar",
+        "freemius",
+        "paddle",
+        "stripe",
+        "stripe_managed_payments"
+      ],
+      "self_vat": [],
+      "not_available": {},
+      "eligible": [
+        "dodo",
+        "creem",
+        "polar"
+      ]
+    }
+  },
+  {
+    "id": "dk_sole_trader_saas_and_services",
+    "answers": {
+      "country": "DK",
+      "entity": "sole_trader",
+      "sells": [
+        "saas",
+        "services"
+      ]
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "polar"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {
+        "creem": "product_no",
+        "freemius": "product_no",
+        "paddle": "product_no",
+        "stripe_managed_payments": "product_no"
+      },
+      "eligible": []
+    }
+  },
+  {
+    "id": "skipped_everything",
+    "answers": {},
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "freemius",
+        "creem",
+        "paddle",
+        "polar",
+        "stripe_managed_payments"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {},
+      "eligible": []
+    }
+  },
+  {
+    "id": "fr_company_content_and_saas_one_time",
+    "answers": {
+      "country": "FR",
+      "entity": "company",
+      "sells": [
+        "digital_content",
+        "saas"
+      ],
+      "billing": "one_time"
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "creem",
+        "paddle",
+        "polar",
+        "stripe_managed_payments"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {
+        "freemius": "product_no"
+      },
+      "eligible": []
+    }
+  },
+  {
+    "id": "pl_sole_trader_saas_eur_price",
+    "answers": {
+      "country": "PL",
+      "entity": "sole_trader",
+      "sells": [
+        "saas"
+      ],
+      "price_minor": 4900,
+      "currency": "eur"
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "polar",
+        "creem",
+        "freemius",
+        "paddle",
+        "stripe_managed_payments"
+      ],
+      "self_vat": [
+        "stripe"
+      ],
+      "not_available": {},
+      "eligible": [
+        "dodo",
+        "polar",
+        "creem"
+      ]
+    }
+  }
+]
