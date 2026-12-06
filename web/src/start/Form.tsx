@@ -5,9 +5,13 @@ import {
   PRODUCT_CATEGORIES,
   type AnswersInput,
   type Billing,
+  type Buyers,
   type EntityType,
+  type MonthlySales,
   type ProductCategory,
+  type TaxHandling,
 } from "../match";
+import { TaxExplainer } from "./TaxExplainer";
 import { countryOptions } from "./countries";
 import { COMPANY, SOLE_TRADER, suggestCountry } from "./examples";
 
@@ -20,7 +24,9 @@ export interface FormState {
   currency: string;
   billing: Billing;
   licenseKeys: boolean;
-  wantsMor: boolean;
+  tax: TaxHandling;
+  monthlySales: MonthlySales | "";
+  buyers: Buyers;
 }
 
 export const initialForm = (): FormState => ({
@@ -32,11 +38,16 @@ export const initialForm = (): FormState => ({
   currency: "usd",
   billing: "both",
   licenseKeys: false,
-  wantsMor: true,
+  tax: "unsure",
+  monthlySales: "",
+  buyers: "worldwide",
 });
 
 const CURRENCIES = ["usd", "eur", "gbp", "nok", "pln", "sek", "dkk"];
 const BILLINGS: Billing[] = ["one_time", "subscription", "both"];
+const TAX_CHOICES: TaxHandling[] = ["mor", "self", "unsure"];
+const MONTHLY_SALES: MonthlySales[] = ["under_20", "20_to_200", "over_200"];
+const BUYERS: Buyers[] = ["mostly_home_country", "eu", "worldwide"];
 
 /** "29" or "29.50" to minor units without floating point. Returns null when invalid. */
 export function priceToMinor(text: string): number | null {
@@ -63,7 +74,9 @@ export function toAnswers(form: FormState): AnswersInput {
     currency: form.currency,
     billing: form.billing,
     needs_license_keys: form.licenseKeys,
-    wants_mor: form.wantsMor,
+    tax_handling: form.tax,
+    monthly_sales: form.monthlySales || null,
+    buyers: form.buyers,
   };
 }
 
@@ -169,6 +182,29 @@ export function Form({ form, onChange, onSubmit, busy, urlError }: Props) {
         </div>
       </fieldset>
 
+      <fieldset className="tap-group">
+        <legend>{t("start.q.tax")}</legend>
+        <div className="tap-grid tap-grid-3">
+          {TAX_CHOICES.map((choice) => (
+            <label key={choice} className="tap-card">
+              <input
+                type="radio"
+                name="tax"
+                value={choice}
+                checked={form.tax === choice}
+                onChange={() => set("tax", choice)}
+              />
+              <span className="tap-title">{t(`start.tax.${choice}`)}</span>
+              <span className="tap-hint">{t(`start.tax.${choice}.hint`)}</span>
+            </label>
+          ))}
+        </div>
+        <details className="tax-explainer-toggle">
+          <summary>{t("start.tax.explain.link")}</summary>
+          <TaxExplainer />
+        </details>
+      </fieldset>
+
       <details className="finetune">
         <summary>{t("start.finetune")}</summary>
         <div className="finetune-grid">
@@ -213,6 +249,36 @@ export function Form({ form, onChange, onSubmit, busy, urlError }: Props) {
             ))}
           </fieldset>
           <div className="field">
+            <label htmlFor="start-monthly-sales">{t("start.monthly_sales")}</label>
+            <select
+              id="start-monthly-sales"
+              className="input"
+              value={form.monthlySales}
+              onChange={(e) => set("monthlySales", e.target.value as MonthlySales | "")}
+            >
+              <option value="">{t("start.monthly_sales.unknown")}</option>
+              {MONTHLY_SALES.map((m) => (
+                <option key={m} value={m}>
+                  {t(`start.monthly_sales.${m}`)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <fieldset className="field inline-group">
+            <legend>{t("start.buyers")}</legend>
+            {BUYERS.map((b) => (
+              <label key={b} className="inline-choice">
+                <input
+                  type="radio"
+                  name="buyers"
+                  checked={form.buyers === b}
+                  onChange={() => set("buyers", b)}
+                />
+                {t(`start.buyers.${b}`)}
+              </label>
+            ))}
+          </fieldset>
+          <div className="field">
             <label className="inline-choice">
               <input
                 type="checkbox"
@@ -220,14 +286,6 @@ export function Form({ form, onChange, onSubmit, busy, urlError }: Props) {
                 onChange={(e) => set("licenseKeys", e.target.checked)}
               />
               {t("start.license_keys")}
-            </label>
-            <label className="inline-choice">
-              <input
-                type="checkbox"
-                checked={form.wantsMor}
-                onChange={(e) => set("wantsMor", e.target.checked)}
-              />
-              {t("start.wants_mor")}
             </label>
           </div>
         </div>

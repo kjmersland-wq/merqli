@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/I18nProvider";
-import type { ProviderMatch, Recommendation } from "../match";
+import type { ProviderMatch, Recommendation, TaxHandling } from "../match";
 import { ConnectPanel } from "./ConnectPanel";
+import { TaxSuggestion } from "./TaxSuggestion";
 import { formatDate, formatMoney, renderMessage } from "./format";
 import type { CheckReport, CheckResult, ItemStatus, Readiness, ReadinessItem, ScanResult } from "./types";
 
@@ -81,6 +82,14 @@ function ProviderReasons({ match }: { match: ProviderMatch }) {
       )}
     </ul>
   );
+}
+
+function RoleBadge({ rec, match }: { rec: Recommendation; match: ProviderMatch }) {
+  const { t } = useI18n();
+  const handling = rec.answers.tax_handling;
+  const show = handling === "unsure" || (handling === "self" && match.role === "merchant_of_record");
+  if (!show) return null;
+  return <span className="badge badge-neutral">{t(`start.role.${match.role}`)}</span>;
 }
 
 function StatusBadge({ match }: { match: ProviderMatch }) {
@@ -192,16 +201,17 @@ interface ResultsProps {
   hasUrl: boolean;
   onAgain: () => void;
   onRestart: () => void;
+  onTaxChange: (handling: TaxHandling) => void;
   onCopy: () => Promise<boolean>;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   improved: string[] | null;
 }
 
-export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, headingRef, improved }: ResultsProps) {
+export function Results({ rec, scan, hasUrl, onAgain, onRestart, onTaxChange, onCopy, headingRef, improved }: ResultsProps) {
   const { lang, t } = useI18n();
   const [copied, setCopied] = useState(false);
   const best = rec.main.find((m) => m.provider_id === rec.best);
-  const others = [...rec.main.filter((m) => m.provider_id !== rec.best), ...rec.self_vat];
+  const others = [...rec.main.filter((m) => m.provider_id !== rec.best), ...rec.other_model];
   const report = scan.report;
   const readiness = (id: string) => report?.readiness.find((r) => r.provider_id === id);
 
@@ -221,12 +231,15 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
         {t("report.rules_checked", { date: formatDate(lang, rec.verified_at) })}
       </p>
 
+      <TaxSuggestion rec={rec} onTaxChange={onTaxChange} />
+
       {best ? (
         <article className="card best-card" aria-labelledby="best-name">
           <span className="eyebrow">{t("start.best")}</span>
           <h3 id="best-name">{best.name}</h3>
           <p className="best-meta">
             <StatusBadge match={best} />
+            <RoleBadge rec={rec} match={best} />
             {readiness(best.provider_id)?.items.length ? (
               <span>
                 {t("start.hero.line", {
@@ -346,8 +359,11 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
                   <div className="provider-head">
                     <strong>{m.name}</strong>
                     <StatusBadge match={m} />
+                    <RoleBadge rec={rec} match={m} />
                     <span className="fit muted">{t("start.fit", { fit: m.fit ?? 0 })}</span>
-                    {m.section === "self_vat" && <span className="badge badge-neutral">{t("start.selfvat")}</span>}
+                    {m.section === "other_model" && (
+                      <span className="badge badge-neutral">{t(`start.other_model.${m.role}`)}</span>
+                    )}
                   </div>
                   <p className="small">
                     {isQuoteOnly(m.fee) ? (

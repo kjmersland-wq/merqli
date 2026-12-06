@@ -1366,7 +1366,9 @@
     "sells": [
      "saas"
     ],
-    "wants_mor": true
+    "tax_handling": "mor",
+    "monthly_sales": null,
+    "buyers": "worldwide"
    },
    "best": "dodo",
    "excluded": [
@@ -1796,7 +1798,7 @@
      "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
     }
    ],
-   "self_vat": [],
+   "other_model": [],
    "verified_at": "2026-12-06"
   },
   "scan": {

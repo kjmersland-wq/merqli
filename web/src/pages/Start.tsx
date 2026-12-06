@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nProvider";
-import { recommend, type Recommendation } from "../match";
+import { recommend, type Recommendation, type TaxHandling } from "../match";
 import { streamScan, ScanUnavailable } from "../start/api";
 import { Form, initialForm, normalizeUrl, priceToMinor, toAnswers, type FormState } from "../start/Form";
 import { reportMarkdown } from "../start/report";
@@ -84,6 +84,14 @@ export function Start() {
     else setScan(IDLE);
   };
 
+  // Switching the tax model re-ranks locally. The scan is repeated so readiness follows the list.
+  const changeTax = (handling: TaxHandling) => {
+    if (!rec) return;
+    const result = recommend({ ...rec.answers, tax_handling: handling });
+    setRec(result);
+    if (scanUrl) void runScan(scanUrl, result.answers);
+  };
+
   const restart = () => {
     abort.current?.abort();
     setRec(null);
@@ -125,6 +133,7 @@ export function Start() {
             onAgain={() => scanUrl && void runScan(scanUrl, rec.answers, true)}
             improved={improved}
             onRestart={restart}
+            onTaxChange={changeTax}
             onCopy={copy}
             headingRef={heading}
           />

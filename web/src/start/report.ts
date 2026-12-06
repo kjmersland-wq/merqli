@@ -12,6 +12,18 @@ export function reportMarkdown(lang: Lang, rec: Recommendation, report: CheckRep
   out.push(`_${t("report.rules_checked", { date: formatDate(lang, rec.verified_at) })}_`, "");
 
   const best = rec.main.find((m) => m.provider_id === rec.best);
+  out.push(t("report.tax_choice", { choice: t(`match.tax.choice.${rec.answers.tax_handling}`) }), "");
+  const advice = rec.tax_advice;
+  if (advice) {
+    out.push(
+      t("report.tax_suggestion", {
+        model: t(`match.tax.model.${advice.recommended}`),
+        confidence: t(`match.tax.confidence.${advice.confidence}`),
+      }),
+    );
+    for (const r of advice.reasons) out.push(`- ${t(r.message_key, r.params)}`);
+    out.push("");
+  }
   if (!best) {
     out.push(`**${t("report.no_best")}**`, "");
   } else {
@@ -21,7 +33,7 @@ export function reportMarkdown(lang: Lang, rec: Recommendation, report: CheckRep
     }
     out.push("");
   }
-  const others = [...rec.main, ...rec.self_vat].filter((m) => m.provider_id !== rec.best);
+  const others = [...rec.main, ...rec.other_model].filter((m) => m.provider_id !== rec.best);
   if (others.length) {
     out.push(`## ${t("report.others")}`, "");
     for (const m of others) {
