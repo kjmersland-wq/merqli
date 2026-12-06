@@ -1,0 +1,100 @@
+"""Provider data: schema, sources, freshness, and the YAML boolean traps."""
+
+import warnings
+from datetime import date, timedelta
+from decimal import Decimal
+
+import pytest
+
+from merqli.match.data import (
+    ENTITY_TYPES,
+    PRODUCT_CATEGORIES,
+    load_provider_data,
+    parse_provider_data,
+)
+
+DATA = load_provider_data()
+GROUPS = ("fees", "entity", "countries", "products", "features")
+
+
+def test_expected_providers_and_exclusion() -> None:
+    ids = {p.id for p in DATA.providers}
+    assert ids == {
+        "dodo", "paddle", "polar", "creem", "freemius", "stripe", "stripe_managed_payments",
+    }  # fmt: skip
+    assert "lemon_squeezy" not in ids
+    assert [x.id for x in DATA.excluded] == ["lemon_squeezy"]
+
+
+def test_every_group_has_a_resolvable_source() -> None:
+    inherited: list[str] = []
+    for provider in DATA.providers:
+        groups = list(GROUPS) + (["site"] if provider.site_requirements else [])
+        for group in groups:
+            url, was_inherited = provider.source_for(group)
+            assert url and url.startswith("https://"), f"{provider.id}.{group} has no source"
+            if was_inherited:
+                inherited.append(f"{provider.id}.{group}")
+    if inherited:  # visible in CI output, not a failure: these groups need their own source
+        warnings.warn(
+            f"rule groups using an inherited source: {', '.join(inherited)}", stacklevel=1
+        )
+
+
+def test_site_requirements_sources_and_ids_unique() -> None:
+    for provider in DATA.providers:
+        ids = [r.id for r in provider.site_requirements]
+        assert len(ids) == len(set(ids)), provider.id
+        if provider.site_requirements:
+            assert provider.site_source, provider.id
+    for excluded in DATA.excluded:
+        assert excluded.source.startswith("https://")
+
+
+def test_every_rule_has_verified_at_and_staleness_is_only_a_warning() -> None:
+    today = date.today()
+    for provider in DATA.providers:
+        assert isinstance(provider.verified_at, date)
+        if today - provider.verified_at > timedelta(days=120):
+            warnings.warn(f"{provider.id} rules last verified {provider.verified_at}", stacklevel=1)
+
+
+def test_all_entities_and_products_are_covered_by_valid_values() -> None:
+    for provider in DATA.providers:
+        assert set(provider.entity) == set(ENTITY_TYPES), provider.id
+        assert set(provider.products) <= set(PRODUCT_CATEGORIES), provider.id
+        if provider.id != "stripe_managed_payments" or provider.products:
+            assert set(provider.products) == set(PRODUCT_CATEGORIES), provider.id
+
+
+def test_norway_is_not_boolean_false() -> None:
+    assert "NO" in DATA.get("dodo").countries.known_yes
+    for provider in DATA.providers:
+        for code in provider.countries.known_yes + provider.countries.known_no:
+            assert len(code) == 2 and code.isupper()
+
+
+def test_loader_rejects_unquoted_norway() -> None:
+    bad = "verified_at_default: '2026-12-06'\nproviders:\n  x:\n    name: X\n"
+    bad += "    role: processor\n    adapter_status: none\n    fees: {}\n    entity: {}\n"
+    bad += "    countries: { mode: list, known_yes: [PL, NO], default: check }\n"
+    with pytest.raises(ValueError, match="quoted"):
+        parse_provider_data(bad)
+
+
+def test_yes_no_booleans_become_strings() -> None:
+    dodo = DATA.get("dodo")
+    assert dodo.entity["individual"] == "yes"
+    assert dodo.products["physical_goods"] == "no"
+    assert dodo.products["services"] == "check"
+
+
+def test_seed_values_are_exactly_as_supplied() -> None:
+    dodo, paddle, stripe = DATA.get("dodo"), DATA.get("paddle"), DATA.get("stripe")
+    assert (dodo.fees.percent, dodo.fees.fixed_usd) == (Decimal("4"), Decimal("0.4"))
+    assert (paddle.fees.percent, paddle.fees.fixed_usd) == (Decimal("5"), Decimal("0.5"))
+    assert stripe.entity_overrides["PL"].individual == "no"
+    assert DATA.get("stripe_managed_payments").fees.builds_on == "stripe"
+    mor = paddle.requirement("mor_clause")
+    assert mor is not None and mor.copy_text and mor.copy_text.startswith("Our order process")
+    assert DATA.get("freemius").site_requirements == ()

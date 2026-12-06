@@ -1,0 +1,157 @@
+# Single source of truth for provider rules. Every group of rules needs a source URL; a group
+# without its own source inherits the provider's primary source (see match/data.py).
+# NOTE: country code NO (Norway) MUST be quoted ("NO"): YAML 1.1 reads bare NO as boolean false.
+# NOTE: unquoted yes/no are parsed as booleans by YAML 1.1 (PyYAML); the loader maps them to
+# "yes"/"no" and the web build maps the same way. Do not rely on the YAML type.
+# Structural additions to the seed (not facts): fees.builds_on, requirement copy_text and
+# user_agent, so no provider-specific logic is needed in code.
+verified_at_default: "2026-12-06"
+providers:
+  dodo:
+    name: Dodo Payments
+    role: merchant_of_record
+    adapter_status: planned   # milestone 3
+    fees: { percent: 4.0, fixed_usd: 0.40, note: "Plus possible surcharges; see pricing page." }
+    fees_source: https://dodopayments.com/pricing
+    entity: { individual: yes, sole_trader: yes, company: yes }
+    entity_source: https://docs.dodopayments.com/miscellaneous/verification-process
+    countries: { mode: list, source: https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories, known_yes: [PL, "NO"], default: check }
+    products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: yes, ai_app: yes, services: check, physical_goods: no, marketplace: check }
+    products_source: https://docs.dodopayments.com/miscellaneous/merchant-acceptance
+    features: { subscriptions: yes, license_keys: yes, python_sdk: yes }
+    review_time: "1-3 business days"
+    site_requirements:   # all must be reachable logged-out, ideally linked from footer
+      - { id: live_public, level: required }
+      - { id: price_visible, level: required, note: "Include billing interval for subscriptions" }
+      - { id: terms, level: required }
+      - { id: privacy, level: required }
+      - { id: refund_cancellation, level: required }
+      - { id: contact, level: required, note: "Monitored support email or contact form" }
+      - { id: not_login_wall, level: required }
+      - { id: matches_application, level: manual, note: "Description, price and delivery on site must match your application form" }
+    site_source: https://docs.dodopayments.com/miscellaneous/verification-process
+
+  paddle:
+    name: Paddle
+    role: merchant_of_record
+    adapter_status: planned
+    fees: { percent: 5.0, fixed_usd: 0.50, note: "Custom pricing may apply for products under $10." }
+    fees_source: https://www.paddle.com/pricing
+    entity: { individual: yes, sole_trader: yes, company: yes }
+    entity_source: https://www.paddle.com/help/start/account-verification/what-is-account-verification
+    countries: { mode: check, source: https://www.paddle.com/help, default: check }
+    products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: check, ai_app: yes, services: no, physical_goods: no, marketplace: no }
+    products_source: https://www.paddle.com/seller-guides/seller-handbook
+    features: { subscriptions: yes, license_keys: check, python_sdk: yes }
+    strictness: high
+    site_requirements:
+      - { id: live_public, level: required }
+      - { id: https, level: recommended }
+      - { id: product_description, level: required }
+      - { id: price_visible, level: required, note: "Must match your Paddle catalog" }
+      - { id: terms, level: required }
+      - { id: privacy, level: required }
+      - { id: refund_cancellation, level: required, note: "Refund window 14-90 days; 'all sales are final' is typically rejected; 30 days recommended" }
+      - { id: contact, level: required, note: "Reachable within 2 clicks from homepage; email and phone recommended" }
+      - { id: mor_clause, level: required, note: "Terms must name Paddle.com as Merchant of Record", copy_text: "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns." }
+      - { id: legal_name_in_terms, level: required }
+      - { id: domain_approval, level: manual, note: "Paddle approves each checkout domain" }
+    site_source: https://developer.paddle.com/build/go-live-checklist
+    extra_sources: [https://www.paddle.com/seller-guides/seller-handbook]
+
+  polar:
+    name: Polar
+    role: merchant_of_record
+    adapter_status: planned
+    fees: { percent: 5.0, fixed_usd: 0.50, note: "Starter plan. Pro $20/mo: 3.8% + $0.40. +1.5% for non-US cards. Fee is on amount incl. tax." }
+    fees_source: https://polar.sh/docs/merchant-of-record/fees
+    entity: { individual: check, sole_trader: yes, company: yes }
+    entity_note: "Individuals allowed where Stripe Connect Express supports individuals in your country"
+    entity_source: https://polar.sh/docs/merchant-of-record/supported-countries
+    countries: { mode: list, source: https://polar.sh/docs/merchant-of-record/supported-countries, known_yes: [PL], default: check }
+    products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: yes, ai_app: yes, services: check, physical_goods: no, marketplace: check }
+    features: { subscriptions: yes, license_keys: yes, python_sdk: yes }
+    review_time: "Automatic review usually 1-2 minutes"
+    site_requirements:
+      - { id: https, level: required }
+      - { id: loads_fast, level: required, note: "Polar must load the page within 5 seconds" }
+      - { id: not_bot_blocked, level: required, note: "Cloudflare/Vercel bot challenges cause 'could not reach this URL'. Allow user agent 'Polar/1.0 (+https://polar.sh)'", user_agent: "Polar/1.0 (+https://polar.sh)" }
+      - { id: not_login_wall, level: required, note: "No login, password, coming-soon or IP allowlist" }
+      - { id: product_description, level: required, note: "At least 30 characters" }
+      - { id: support_email_same_domain, level: recommended }
+    site_source: https://polar.sh/docs/merchant-of-record/review-checklist
+
+  creem:
+    name: Creem
+    role: merchant_of_record
+    adapter_status: none
+    fees: { percent: 3.9, fixed_usd: 0.40 }
+    fees_source: https://www.creem.io/pricing
+    entity: { individual: yes, sole_trader: yes, company: yes }
+    countries: { mode: list, source: https://docs.creem.io/merchant-of-record/supported-countries, known_yes: [PL], default: check }
+    products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: check, digital_content: yes, ai_app: yes, services: no, physical_goods: no, marketplace: no }
+    features: { subscriptions: yes, license_keys: yes, python_sdk: check }
+    review_time: "1-2 business days"
+    site_requirements:
+      - { id: live_public, level: required }
+      - { id: own_domain, level: required, note: "Rejected: *.vercel.app, *.netlify.app, *.github.io, *.pages.dev, *.workers.dev, Notion, Google Sites, social profiles, Gumroad/Payhip/Whop pages, GitHub repos" }
+      - { id: terms, level: required }
+      - { id: privacy, level: required }
+      - { id: price_visible, level: required }
+      - { id: product_description, level: required }
+      - { id: support_email_same_domain, level: required, note: "Email in your Creem business details must match the site" }
+      - { id: no_fake_social_proof, level: manual }
+    site_source: https://docs.creem.io/merchant-of-record/account-reviews/account-reviews
+
+  freemius:
+    name: Freemius
+    role: merchant_of_record
+    adapter_status: planned
+    fees: { percent: 3.8, fixed_usd: 0.50, note: "Plus gateway fees (not quantified on pricing page). WordPress offering +2.3%." }
+    fees_source: https://freemius.com/pricing/
+    entity: { individual: yes, sole_trader: yes, company: yes }
+    entity_source: https://freemius.com/help/faq/all/
+    countries: { mode: check, default: check }
+    products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: no, ai_app: yes, services: no, physical_goods: no, marketplace: no }
+    products_source: https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/
+    features: { subscriptions: yes, license_keys: yes, python_sdk: no }
+    site_requirements: []   # no public website checklist found; show "Freemius verifies via a form; no published website checklist"
+    site_source: https://freemius.com/help/documentation/selling-with-freemius/verification/
+
+  stripe:
+    name: Stripe
+    role: processor          # you are the seller of record and handle VAT/sales tax yourself
+    adapter_status: planned
+    fees: { percent: 1.5, fixed_local: "1.00 PLN", note: "Example: Poland, EEA cards. Varies by country; international cards cost more. Stripe Tax only calculates tax; you register and file yourself." }
+    fees_source: https://stripe.com/en-pl/pricing
+    entity: { individual: check, sole_trader: yes, company: yes }
+    entity_overrides:
+      PL: { individual: no, source: https://stripe.com/en-pl/legal/ssa/pl, note: "Only businesses (including sole proprietors) located in Poland" }
+    countries: { mode: list, source: https://stripe.com/global, default: check }
+    products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: yes, ai_app: yes, services: yes, physical_goods: yes, marketplace: check }
+    features: { subscriptions: yes, license_keys: no, python_sdk: yes }
+    site_requirements:
+      - { id: product_description, level: required }
+      - { id: currency_clear, level: recommended }
+      - { id: contact, level: required, note: "More than a contact form: email, phone or chat" }
+      - { id: refund_cancellation, level: required }
+      - { id: privacy, level: required }
+      - { id: https, level: required }
+    site_source: https://docs.stripe.com/get-started/checklist/website
+
+  stripe_managed_payments:
+    name: Stripe Managed Payments
+    role: merchant_of_record
+    adapter_status: none
+    fees: { percent_on_top: 3.5, builds_on: stripe, note: "+3.5% on top of standard Stripe fees, on the amount incl. tax" }
+    fees_source: https://stripe.com/managed-payments
+    entity: { individual: no, sole_trader: yes, company: yes }
+    entity_source: https://docs.stripe.com/payments/managed-payments/eligibility
+    products: { saas: yes, downloadable_software: yes, wordpress_plugin_theme: yes, digital_content: yes, ai_app: yes, services: no, physical_goods: no, marketplace: no }
+    countries: { mode: list, source: https://docs.stripe.com/payments/managed-payments/eligibility, default: check }
+
+excluded:
+  lemon_squeezy:
+    name: Lemon Squeezy
+    reason: "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027."
+    source: https://docs.lemonsqueezy.com/migration
