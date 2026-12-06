@@ -111,7 +111,7 @@ export function ConnectPanel({
         </ul>
       )}
       <p className="small muted">{t("start.connect.install")}</p>
-      <pre className="copy-text">pip install merqli</pre>
+      <pre className="copy-text">pip install merqli</pre> {/* i18n-ignore: a shell command */}
       {guideId && (
         <p>
           <CopyButton

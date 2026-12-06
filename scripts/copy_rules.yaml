@@ -40,7 +40,7 @@ banned:
     - effortless
     - effortlessly
     - please
-  nb:
+  "no":
     - sømløs
     - sømløst
     - "utnytte potensialet"
@@ -60,6 +60,44 @@ banned:
     - adressere
     - booste
     - vennligst
+  pl:
+    - bezproblemowy
+    - bezproblemowo
+    - "wykorzystaj potencjał"
+    - odblokuj
+    - rewolucyjny
+    - przełomowy
+    - innowacyjny
+    - "kompleksowe rozwiązanie"
+    - "w dzisiejszym cyfrowym świecie"
+    - "podnieś na wyższy poziom"
+    - proszę
+    - holistyczny
+  sv:
+    - sömlös
+    - sömlöst
+    - "utnyttja potentialen"
+    - "i dagens digitala landskap"
+    - revolutionerande
+    - banbrytande
+    - "skräddarsydd lösning"
+    - "lås upp"
+    - holistisk
+    - innovativ
+    - "digital resa"
+    - vänligen
+  de:
+    - nahtlos
+    - nahtlose
+    - "potenzial nutzen"
+    - "in der heutigen digitalen welt"
+    - revolutionär
+    - bahnbrechend
+    - "maßgeschneiderte lösung"
+    - ganzheitlich
+    - innovativ
+    - "digitale reise"
+    - bitte
 
 style:
   max_exclamations: 1
@@ -73,14 +111,19 @@ style:
   caps_allowlist: [API, CLI, MCP, VAT, MVA, ENK, AS, PL, NO, SDK, USD, EUR, GBP, NOK, PLN, SEK, DKK,
     URL, HTTP, HTTPS, DNS, AI, MOR, HTML, UK, US, DE, SE, DK, JDG, LLC, ISO, CDN, WAF, JSON, MIT,
     CSS, FAQ, ID, PDF, SSE, TLS, SSL, IP, UTM, OAuth, GO, LIVE, SMS, EEA, EU, OSS, KYC, NB, EN, OK,
-    SPA, JS, DOM, XML, YAML, SaaS, GDPR, DOCS, CSV, CORS, CSP, TODO, UODO, README, SVG, COMPLIANCE]
+    SPA, JS, DOM, XML, YAML, SaaS, GDPR, DOCS, CSV, CORS, CSP, TODO, UODO, README, SVG, COMPLIANCE, KI, UE, AB, GMBH, RODO, DSGVO, SV, CHF]
 
 identical:
-  # An nb value may equal its en value only for these (brand names, code, shared tech words).
+  # A translated value may equal its en value only for these (brand names, code, shared tech words).
   allow_values: ["SaaS", "API", "CLI", "SDK", "Merqli", "Dodo Payments", "Paddle", "Polar", "Creem",
     "Freemius", "Stripe", "Stripe Managed Payments", "WordPress", "AI", "MCP", "webhook", "Webhook", "Monitor", "Pro", "System"]
   allow_key_patterns:
     - "^start\\.url\\.placeholder$"
+    - "^start\\.tax\\.payout_example$"
+    - "^meta\\.guide\\.title$"
+    # Words that are the same in English and in the target language ("Hosting", "Menu", "Guide").
+    - "^(legal\\.operator|privacy\\.hosting)\\.heading$"
+    - "^(nav\\.menu|nav\\.guide|guide\\.title|start\\.sells\\.marketplace)$"
     - "^app\\.name$"
     - "^lang\\."
     - "^contact\\.email\\.body$"
@@ -95,5 +138,11 @@ identical:
 quoted_ui_names: []
 
 scan:
-  - [locales/en.json, locales/nb.json]
-  - [sdk/merqli/data/messages.en.json, sdk/merqli/data/messages.nb.json]
+  - [locales/en.json, locales/no.json]
+  - [locales/en.json, locales/pl.json]
+  - [locales/en.json, locales/sv.json]
+  - [locales/en.json, locales/de.json]
+  - [sdk/merqli/data/messages.en.json, sdk/merqli/data/messages.no.json]
+  - [sdk/merqli/data/messages.en.json, sdk/merqli/data/messages.pl.json]
+  - [sdk/merqli/data/messages.en.json, sdk/merqli/data/messages.sv.json]
+  - [sdk/merqli/data/messages.en.json, sdk/merqli/data/messages.de.json]

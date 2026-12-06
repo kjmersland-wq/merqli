@@ -38,12 +38,14 @@ _ZERO_DECIMAL = frozenset(
 )
 _THREE_DECIMAL = frozenset(["bhd", "iqd", "jod", "kwd", "lyd", "omr", "tnd"])
 
-# (thousands separator, decimal separator). Polish (`pl`) is ready for the later locale.
+# (thousands separator, decimal separator). `nb` is an alias of `no`.
 _SEPARATORS: dict[str, tuple[str, str]] = {
     "en": (",", "."),
     "nb": ("\u00a0", ","),
     "no": ("\u00a0", ","),
     "pl": ("\u00a0", ","),
+    "sv": ("\u00a0", ","),
+    "de": (".", ","),
 }
 
 

@@ -16,7 +16,7 @@ export const LANG_META: Record<
 export const isLang = (v: string | undefined): v is Lang =>
   v !== undefined && (LANG_IDS as readonly string[]).includes(v);
 /** "" for English, "/no" for Norwegian. */
-export const langPrefix = (lang: Lang): string => (lang === DEFAULT_LANG ? "" : `/${lang}`);
+export const langPrefix = (lang: Lang): string => (lang === DEFAULT_LANG ? "" : `/${lang}`); // i18n-ignore: the helper itself
 /** localePath("pl", "/pricing") -> "/pl/pricing"; localePath("en", "/") -> "/"; localePath("pl", "/") -> "/pl". */
 export function localePath(lang: Lang, path = "/"): string {
   const p = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;

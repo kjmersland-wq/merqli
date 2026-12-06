@@ -63,7 +63,7 @@ def test_head_tags() -> None:
     html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
     assert 'property="og:image" content="https://merqli.com/og-image.png"' in html
     assert 'name="theme-color" content="#0F766E"' in html
-    # A single site-wide canonical would make /nb look like a duplicate of the root. The template
+    # A single site-wide canonical would make /no look like a duplicate of the root. The template
     # only has a marked block; the prerender writes title, canonical, hreflang and og:url per page
     # (web/src/seo.ts).
     assert 'rel="canonical"' not in html

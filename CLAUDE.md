@@ -10,7 +10,7 @@ This file is the project constitution. Follow it over conversational convenience
 - **Business model is hybrid** (see Pricing): Free (open-source SDK + CLI, MIT), Pro (one-time purchase per project), Monitor (optional subscription for ongoing value). Merqli itself is sold through **Dodo Payments** (Merchant of Record).
 - **Providers, in build order:** Dodo, Stripe, Freemius, Paddle, Polar. Paddle is a first-class adapter, not an afterthought.
 - **MCP server** exposes the same core functions as the CLI so the tool works inside Claude Code, Cursor, Windsurf and Codex.
-- Languages: English (source) and Norwegian (`nb`) from day one. Polish later is a new locale, not a fork.
+- Languages: English (source, at the site root), Norwegian Bokmål (`no`), Polish (`pl`), Swedish (`sv`) and German (`de`). A new language is a new locale, not a fork; see `docs/I18N.md` for the checklist.
 - Brand placeholder: **Merqli**. Rename in one dedicated change if the domain choice differs.
 - We are not a tax advisor, law firm, or payment processor. Tax and formation UIs always show a short disclaimer, `as_of`, and source URLs.
 
@@ -74,7 +74,7 @@ web/                 # Vite + React + TS, Cloudflare Pages
 worker/              # Python Worker / FastAPI ASGI: auth, API, webhooks
 config/pricing.json  # single source of truth for prices
 data/establishments/ # one YAML file per country+entity
-locales/en.json locales/nb.json
+locales/{en,no,pl,sv,de}.json
 ```
 
 ### Glossary
@@ -146,7 +146,7 @@ Audience: solo founders. The UI must feel **calm, premium, and clear** — close
 
 **Accessibility:** WCAG 2.2 AA contrast, visible focus, keyboard-complete navigation, form labels (not only placeholders), `lang` on the document, skip link. Test with a screen-reader pass before Milestone 12 (marketing site) is called done.
 
-**i18n:** every user-visible string from `locales/en.json` and `locales/nb.json`. Routes `/en/...` and `/nb/...`. Dates and money formatted per locale, but provider amounts stay in their currency with an explicit code (do not silently convert except in the PLN watcher, which uses an injected rate).
+**i18n:** every user-visible string from `locales/<lang>.json` (and the shared `sdk/merqli/data/messages.<lang>.json`). English has no prefix (`/`, `/pricing`); the others are `/no/...`, `/pl/...`, `/sv/...`, `/de/...`. `/en/...` and `/nb/...` answer 301. The locale id for Norwegian is `no` (URL slug); `<html lang>`, hreflang and `og:locale` say `nb`. The registry is `web/src/i18n/locales.ts`. Adding a language: add it to `locales.ts`, drop the two catalogs, add one line in `i18n/config.ts`, extend `scripts/copy_rules.yaml` (`_redirects` and the prerender need no change); `validate_locales.py` and `lint_copy.py` must pass. Dates and money formatted per locale, but provider amounts stay in their currency with an explicit code (do not silently convert except in the PLN watcher, which uses an injected rate).
 
 **App chrome:** left nav (Overview, Providers, Events, Entitlements, Limits, Establish, Settings). Empty states explain the next action in one sentence. Tables for events and entitlements. Language switch in the header. Footer disclaimer on tax/formation pages.
 

@@ -10,6 +10,7 @@ Heuristics, tuned for this repo (React + t("key")):
 Allowlist: lines containing `i18n-ignore`, code blocks (<pre>/<code>), test files, pages/Design.tsx (dev only).
 Usage:  python tools/find_hardcoded.py [web]
 """
+
 from __future__ import annotations
 
 import re
@@ -18,16 +19,31 @@ from pathlib import Path
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "web")
 JSX_TEXT = re.compile(r">\s*([A-Za-zÀ-ž][^<>{}=;]{2,}?)\s*<")
-ATTR = re.compile(r"""\b(aria-label|aria-description|title|alt|placeholder)=("([^"{}]+)"|'([^'{}]+)')""")
-LOCALE_LITERAL = re.compile(r"""(?:toLocale\w*|Intl\.\w+)\(\s*["'](en|nb|no)\b|lang\s*[!=]==?\s*["'](en|nb|no)["']""")
-LANG_PATH = re.compile(r"[`'\"]/\$\{lang\}|`/\$\{code\}|\$\{SITE\}/\$\{lang\}|merqli\.com/\$\{lang\}")
+ATTR = re.compile(
+    r"""\b(aria-label|aria-description|title|alt|placeholder)=("([^"{}]+)"|'([^'{}]+)')"""
+)
+LOCALE_LITERAL = re.compile(
+    r"""(?:toLocale\w*|Intl\.\w+)\(\s*["'](en|nb|no)\b|lang\s*[!=]==?\s*["'](en|nb|no)["']"""
+)
+LANG_PATH = re.compile(
+    r"[`'\"]/\$\{lang\}|`/\$\{code\}|\$\{SITE\}/\$\{lang\}|merqli\.com/\$\{lang\}"
+)
 CODEISH = re.compile(r"^[\w./:@#%&?=+-]+$")
 
 hits: list[tuple[str, int, str, str]] = []
 for path in sorted(root.rglob("*")):
-    if path.suffix not in {".ts", ".tsx", ".html"} or "node_modules" in path.parts or "generated" in path.parts:
+    if path.suffix not in {".ts", ".tsx", ".html"} or {
+        "node_modules",
+        "dist",
+        "dist-ssr",
+        "generated",
+    } & set(path.parts):
         continue
-    if path.name.endswith(".test.ts") or path.name == "Design.tsx" or path.parts[-2:] == ("dev", "mockApi.ts"):
+    if (
+        path.name.endswith(".test.ts")
+        or path.name == "Design.tsx"
+        or path.parts[-2:] == ("dev", "mockApi.ts")
+    ):
         continue
     text = path.read_text(encoding="utf-8")
     if path.name == "index.html":
@@ -36,7 +52,10 @@ for path in sorted(root.rglob("*")):
         if "i18n-ignore" in line or line.strip().startswith(("//", "*", "/*", "import ")):
             continue
         if path.suffix == ".html":
-            for m in re.finditer(r'(?:property="og:(?:title|description|image:alt)"|name="(?:description|twitter:(?:title|description|image:alt))"|\balt)\s[^>]*?content="([^"]*[A-Za-z]{3,}[^"]*)"|\balt="([^"]*[A-Za-z]{3,}[^"]*)"', line):
+            for m in re.finditer(
+                r'(?:property="og:(?:title|description|image:alt)"|name="(?:description|twitter:(?:title|description|image:alt))"|\balt)\s[^>]*?content="([^"]*[A-Za-z]{3,}[^"]*)"|\balt="([^"]*[A-Za-z]{3,}[^"]*)"',
+                line,
+            ):
                 hits.append((str(path), n, "html-literal", line.strip()[:110]))
             continue
         for m in JSX_TEXT.finditer(line):

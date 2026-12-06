@@ -150,12 +150,12 @@ def test_connect_links_and_test_cards_follow_the_check_rule() -> None:
     assert d.get("polar").connect.golive_verified == "no"  # type: ignore[union-attr]
 
 
-def test_every_user_facing_provider_string_has_en_and_nb() -> None:
+def test_every_user_facing_provider_string_has_every_language() -> None:
     from merqli.match.data import load_provider_data
 
     for provider in load_provider_data().providers:
         if provider.review_time is not None:
-            assert set(provider.review_time) == {"en", "nb"}, provider.id
+            assert set(provider.review_time) == {"en", "no", "pl", "sv", "de"}, provider.id
             assert all(v.strip() for v in provider.review_time.values()), provider.id
 
 
@@ -181,12 +181,12 @@ def test_new_providers_follow_the_data_rules() -> None:
     assert "services" not in DATA.get("paypal").products
 
 
-def test_payout_summaries_have_both_languages_and_a_source() -> None:
+def test_payout_summaries_have_every_language_and_a_source() -> None:
     filled = [p for p in DATA.providers if p.payout is not None]
     assert {p.id for p in filled} == {"gumroad", "mollie"}
     for p in filled:
         assert p.payout is not None
-        assert set(p.payout.summary) == {"en", "nb"}
+        assert set(p.payout.summary) == {"en", "no", "pl", "sv", "de"}
         assert p.payout.source.startswith("https://")
 
 

@@ -10,7 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "web"
-LANGS = ("en", "nb")
+LANGS = ("en", "no", "pl", "sv", "de")
 PAGES = ("home", "start", "pricing", "docs", "legal", "privacy", "terms", "refund", "contact")
 
 
@@ -93,13 +93,12 @@ def test_pricing_shows_acceptance_with_both_links(lang: str) -> None:
 def test_footer_links_in_the_agreed_order() -> None:
     layout = (WEB / "src/components/Layout.tsx").read_text()
     order = [
-        layout.index(f"`/${{lang}}/{p}`")
-        for p in ("legal", "privacy", "terms", "refund", "contact")
+        layout.index(f'path("/{p}")') for p in ("legal", "privacy", "terms", "refund", "contact")
     ]
     assert order == sorted(order)
     assert locale("en")["footer.legal"] == "Legal notice"
     assert [
-        locale("nb")[f"footer.{k}"] for k in ("legal", "privacy", "terms", "refund", "contact")
+        locale("no")[f"footer.{k}"] for k in ("legal", "privacy", "terms", "refund", "contact")
     ] == [
         "Juridisk informasjon",
         "Personvern",
@@ -158,6 +157,13 @@ BANNED_ON_PUBLIC_PAGES = (
     "kommer snart",
     "on their way",
     "på vei",
+    "wersja robocza",
+    "wkrótce",
+    "tillfälligt",
+    "kommer snart",
+    "entwurf",
+    "platzhalter",
+    "demnächst",
 )
 
 

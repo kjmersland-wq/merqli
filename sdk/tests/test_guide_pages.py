@@ -37,8 +37,8 @@ def test_ops_rule_the_guide_uses_matches_the_registry() -> None:
         assert has_ops(pid) == (data.get(pid).adapter_status == "available"), pid
 
 
-@pytest.mark.parametrize("lang", ["en", "nb"])
-def test_guide_strings_exist_in_both_languages_with_the_same_placeholders(lang: str) -> None:
+@pytest.mark.parametrize("lang", ["en", "no", "pl", "sv", "de"])
+def test_guide_strings_exist_in_every_language_with_the_same_placeholders(lang: str) -> None:
     en = json.loads((ROOT / "locales/en.json").read_text(encoding="utf-8"))
     other = json.loads((ROOT / "locales" / f"{lang}.json").read_text(encoding="utf-8"))
     keys = [
@@ -53,16 +53,17 @@ def test_guide_strings_exist_in_both_languages_with_the_same_placeholders(lang: 
 
 
 def test_nav_and_report_link_to_the_guide() -> None:
-    en = json.loads((ROOT / "locales/en.json").read_text(encoding="utf-8"))
-    nb = json.loads((ROOT / "locales/nb.json").read_text(encoding="utf-8"))
-    assert (en["nav.guide"], nb["nav.guide"]) == ("Guide", "Veiviser")
+    pinned = {"en": "Guide", "no": "Veiviser", "pl": "Przewodnik", "sv": "Guide", "de": "Anleitung"}
+    for code, word in pinned.items():
+        data = json.loads((ROOT / "locales" / f"{code}.json").read_text(encoding="utf-8"))
+        assert data["nav.guide"] == word, code
     layout = (WEB / "src/components/Layout.tsx").read_text(encoding="utf-8")
     assert layout.index("nav.docs") < layout.index("nav.guide") < layout.index("footer")
     for place in ("src/start/ConnectPanel.tsx", "src/start/report.ts"):
         assert "guide" in (WEB / place).read_text(encoding="utf-8").lower(), place
 
 
-@pytest.mark.parametrize("lang", ["en", "nb"])
+@pytest.mark.parametrize("lang", ["en", "no", "pl", "sv", "de"])
 def test_cli_report_names_the_guide_for_the_best_provider(lang: str) -> None:
     from merqli.core.check import build_report, report_markdown
     from merqli.match import Answers
@@ -71,4 +72,5 @@ def test_cli_report_names_the_guide_for_the_best_provider(lang: str) -> None:
     best = report.recommendation.best
     assert best in GUIDE_PROVIDERS
     text = report_markdown(report, lang)
-    assert f"https://merqli.com/{lang}/guide/{best}" in text
+    prefix = "" if lang == "en" else f"/{lang}"
+    assert f"https://merqli.com{prefix}/guide/{best}" in text

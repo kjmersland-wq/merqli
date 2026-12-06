@@ -38,7 +38,7 @@ providers:
       test_cards: check
       golive_manual: [ "Complete business verification (identity, bank account, product)", "Create live-mode API key and webhook (Merqli can do the webhook; keys are always created by you)" ]
       sources: [ "https://docs.dodopayments.com/api-reference/introduction", "https://docs.dodopayments.com/api-reference/webhooks/create-webhook", "https://docs.dodopayments.com/api-reference/webhooks/get-webhook-signing-key", "https://docs.dodopayments.com/api-reference/products/post-products", "https://docs.dodopayments.com/api-reference/checkout-sessions/create", "https://docs.dodopayments.com/miscellaneous/test-mode-vs-live-mode", "https://docs.dodopayments.com/developer-resources/webhooks", "https://docs.dodopayments.com/features/connected-apps" ]
-    review_time: { en: "1-3 business days", nb: "1-3 virkedager" }
+    review_time: { en: "1-3 business days", "no": "1-3 virkedager", pl: "1-3 dni robocze", sv: "1-3 arbetsdagar", de: "1-3 Werktage" }
     site_requirements:   # all must be reachable logged-out, ideally linked from footer
       - { id: live_public, level: required }
       - { id: price_visible, level: required, note: "Include billing interval for subscriptions" }
@@ -130,7 +130,7 @@ providers:
       golive_verified: false   # generic steps, not confirmed in official docs; UI must say 'check the provider's go-live docs'
       golive_manual: [ "Finish organization review / payout setup in production", "Create production access token and webhook" ]
       sources: [ "https://polar.sh/docs/api-reference/2026-10/webhooks/create-webhook-endpoint", "https://polar.sh/docs/integrate/webhooks/endpoints", "https://polar.sh/docs/integrate/sandbox", "https://polar.sh/docs/integrate/oauth2/introduction", "https://polar.sh/docs/integrate/oauth2/setup", "https://polar.sh/docs/integrate/oat", "https://polar.sh/docs/api-reference/introduction" ]
-    review_time: { en: "Automatic review, usually 1-2 minutes", nb: "Automatisk vurdering, vanligvis 1-2 minutter" }
+    review_time: { en: "Automatic review, usually 1-2 minutes", "no": "Automatisk vurdering, vanligvis 1-2 minutter", pl: "Automatyczna weryfikacja, zwykle 1-2 minuty", sv: "Automatisk granskning, vanligtvis 1-2 minuter", de: "Automatische Prüfung, meist 1-2 Minuten" }
     site_requirements:
       - { id: https, level: required }
       - { id: loads_fast, level: required, note: "Polar must load the page within 5 seconds" }
@@ -170,7 +170,7 @@ providers:
       test_cards: [ { number: "4111 1111 1111 1111", note: "success" }, { number: "4507 9900 0000 0028", note: "declined" } ]
       golive_manual: [ "Verify your business in the dashboard", "Use your own domain (free-hosting subdomains are rejected)", "Create live key and live webhook" ]
       sources: [ "https://docs.creem.io/llms.txt", "https://docs.creem.io/ai/for-agents/sandbox", "https://docs.creem.io/code/webhooks", "https://docs.creem.io/api-reference/introduction", "https://docs.creem.io/api-reference/endpoint/create-product", "https://docs.creem.io/ai/for-agents/hosted-mcp" ]
-    review_time: { en: "1-2 business days", nb: "1-2 virkedager" }
+    review_time: { en: "1-2 business days", "no": "1-2 virkedager", pl: "1-2 dni robocze", sv: "1-2 arbetsdagar", de: "1-2 Werktage" }
     site_requirements:
       - { id: live_public, level: required }
       - { id: own_domain, level: required, note: "Rejected: *.vercel.app, *.netlify.app, *.github.io, *.pages.dev, *.workers.dev, Notion, Google Sites, social profiles, Gumroad/Payhip/Whop pages, GitHub repos" }
@@ -305,7 +305,7 @@ providers:
     products: { digital_content: yes, physical_goods: yes }
     products_source: https://gumroad.com/help/article/121-sales-tax-on-gumroad
     features: { subscriptions: check, license_keys: yes, python_sdk: no }
-    payout: { summary: { en: "Bank payout or PayPal; standard minimum payout $100.", nb: "Utbetaling til bank eller PayPal; vanlig minstegrense $100." }, source: https://gumroad.com/help/article/13-getting-paid }
+    payout: { summary: { en: "Bank payout or PayPal; standard minimum payout $100.", "no": "Utbetaling til bank eller PayPal; vanlig minstegrense $100.", pl: "Wypłata na konto bankowe lub PayPal; standardowa minimalna kwota wypłaty to $100.", sv: "Utbetalning till bank eller PayPal; vanlig lägsta utbetalning är $100.", de: "Auszahlung aufs Bankkonto oder per PayPal; übliche Mindestauszahlung $100." }, source: https://gumroad.com/help/article/13-getting-paid }
     connect:
       capabilities: { webhook_create: check, webhook_secret: none_unsigned, product_create: check, price_create: check, checkout_create: link_builder, test_event_api: no, oauth_third_party: check, granular_keys: check }
       test_env: { kind: none_documented, note: "No sandbox or test mode found in the docs." }
@@ -347,7 +347,7 @@ providers:
     entity_note: "Registered businesses. Whether a private individual can sign up: check. Registered sole traders can sign up; in Germany and the UK unregistered freelancers can use tax documents."
     countries: { mode: list, source: https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country, known_yes: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IT, LV, LI, LT, LU, MT, NL, "NO", PL, PT, RO, SK, SI, ES, SE, CH, GB], default: no }
     features: { subscriptions: yes, license_keys: no, python_sdk: yes }
-    payout: { summary: { en: "You choose: every business day, weekly, or monthly.", nb: "Du velger: hver virkedag, ukentlig eller månedlig." }, source: https://www.mollie.com/pl/pricing }
+    payout: { summary: { en: "You choose: every business day, weekly, or monthly.", "no": "Du velger: hver virkedag, ukentlig eller månedlig.", pl: "Ty wybierasz: w każdy dzień roboczy, co tydzień albo co miesiąc.", sv: "Du väljer: varje arbetsdag, varje vecka eller varje månad.", de: "Du entscheidest: an jedem Werktag, wöchentlich oder monatlich." }, source: https://www.mollie.com/pl/pricing }
     connect:
       capabilities: { webhook_create: yes, webhook_secret: check, product_create: no, price_create: no, checkout_create: yes, test_event_api: check, oauth_third_party: yes, granular_keys: yes }
       test_env: { kind: key_pair, test_base: "https://api.mollie.com", live_base: "https://api.mollie.com", note: "Same host. API keys come in test/live pairs; OAuth requests pass `testmode`. Key prefixes not verified." }
@@ -369,19 +369,28 @@ tax_context:
   eu_oss:
     summary:
       en: "The EU One Stop Shop lets a seller established in the EU declare cross-border sales to private buyers in other member states in one return, filed in their home member state."
-      nb: "EUs One Stop Shop lar en selger etablert i EU levere mva for grenseoverskridende salg til privatpersoner i andre medlemsland i én melding, levert i hjemlandet."
+      "no": "EUs One Stop Shop lar en selger etablert i EU levere mva for grenseoverskridende salg til privatpersoner i andre medlemsland i én melding, levert i hjemlandet."
+      pl: "EU One Stop Shop pozwala sprzedawcy mającemu siedzibę w UE rozliczyć sprzedaż transgraniczną na rzecz osób prywatnych w innych państwach członkowskich w jednej deklaracji, składanej w jego państwie siedziby."
+      sv: "EU:s One Stop Shop låter en säljare som är etablerad i EU deklarera gränsöverskridande försäljning till privatpersoner i andra medlemsländer i en enda deklaration, som lämnas i hemlandet."
+      de: "Mit dem EU-One-Stop-Shop kann ein in der EU ansässiger Verkäufer grenzüberschreitende Verkäufe an Privatkunden in anderen Mitgliedstaaten in einer einzigen Meldung angeben, die im Heimatland abgegeben wird."
     source: https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en
   eu_distance_threshold:
     summary:
       en: "The EUR 10,000 cross-border threshold applies only to sellers established in one EU member state. Above it, the buyer's country VAT rules apply."
-      nb: "Grensen på 10 000 euro for grenseoverskridende salg gjelder bare selgere etablert i ett EU-land. Over grensen gjelder mva-reglene i kjøperens land."
+      "no": "Grensen på 10 000 euro for grenseoverskridende salg gjelder bare selgere etablert i ett EU-land. Over grensen gjelder mva-reglene i kjøperens land."
+      pl: "Próg 10 000 EUR dla sprzedaży transgranicznej dotyczy tylko sprzedawców mających siedzibę w jednym państwie członkowskim UE. Powyżej niego obowiązują przepisy VAT kraju nabywcy."
+      sv: "Gränsen på 10 000 euro för gränsöverskridande försäljning gäller bara säljare som är etablerade i ett EU-land. Över gränsen gäller momsreglerna i köparens land."
+      de: "Die Schwelle von 10.000 Euro für grenzüberschreitende Verkäufe gilt nur für Verkäufer, die in einem EU-Mitgliedstaat ansässig sind. Darüber gelten die Umsatzsteuerregeln des Käuferlandes."
     amount: 10000
     currency: eur
     source: https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en
   pl_vat_exemption:
     summary:
       en: "Poland's VAT exemption for small sellers is PLN 240,000 in annual sales, raised from PLN 200,000. Confirm the date it applies from with a księgowa."
-      nb: "Polens mva-fritak for små selgere er 240 000 PLN i årlig omsetning, opp fra 200 000 PLN. Bekreft fra hvilken dato det gjelder med en księgowa."
+      "no": "Polens mva-fritak for små selgere er 240 000 PLN i årlig omsetning, opp fra 200 000 PLN. Bekreft fra hvilken dato det gjelder med en księgowa."
+      pl: "Polskie zwolnienie z VAT dla małych sprzedawców wynosi 240 000 PLN rocznej sprzedaży, po podwyżce z 200 000 PLN. Datę, od której obowiązuje, potwierdź u księgowej."
+      sv: "Polens momsundantag för små säljare är 240 000 PLN i årlig försäljning, upp från 200 000 PLN. Bekräfta från vilket datum det gäller hos en księgowa."
+      de: "Die polnische Umsatzsteuerbefreiung für Kleinunternehmer liegt bei 240.000 PLN Jahresumsatz, angehoben von 200.000 PLN. Lass dir von einer księgowa bestätigen, ab wann das gilt."
     amount: 240000
     currency: pln
     confidence: secondary   # the English podatki.gov.pl page still lists PLN 200,000 (checked 2026-12-06)

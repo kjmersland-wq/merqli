@@ -71,3 +71,5 @@ Expose as MCP tools: connect provider, create product/price, register webhook, g
 ### Entitlement note for Milestone 16
 
 Pro is per project: the entitlement is keyed to a project, not a workspace. Dodo one-time payment webhooks grant it; Monitor follows `subscription.*` webhooks. The open-source SDK/CLI is never gated by a license key.
+
+- i18n (branch `feat/i18n-5-languages`): English at the site root, `/no`, `/pl`, `/sv`, `/de`, language dropdown, hreflang for five languages, Python SDK/CLI languages; see [`I18N.md`](I18N.md).

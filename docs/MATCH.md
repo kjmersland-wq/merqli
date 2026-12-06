@@ -19,7 +19,7 @@ Two scores, never mixed:
 | Scanner | `sdk/merqli/scan/` |
 | Shared orchestration and Markdown report | `sdk/merqli/core/check.py` |
 | CLI | `merqli check URL` |
-| Texts (EN, NB), shared with the web app | `sdk/merqli/data/messages.{en,nb}.json` |
+| Texts (en, no, pl, sv, de), shared with the web app | `sdk/merqli/data/messages.{en,no,pl,sv,de}.json` |
 | Browser matcher (TypeScript port) | `web/src/match/` |
 | Page | `web/src/pages/Start.tsx`, `web/src/start/` |
 | API Worker | `worker/api/` (see `docs/DEPLOY.md`, Part C) |
@@ -76,7 +76,7 @@ adviser." Poland's threshold is `confidence: secondary`: gov.pl's deregulation p
 240,000, while the English podatki.gov.pl page still lists PLN 200,000 (checked 2026-12-06).
 
 Provider fields added in 2.5e: `role_source` (an official page stating the role, or `check`;
-required for every Merchant of Record) and `payout` (a sourced `{summary: {en, nb}}`, filled only
+required for every Merchant of Record) and `payout` (a sourced `{summary: {en, no, pl, sv, de}}`, filled only
 where verified).
 
 ### Cross-language contract
@@ -90,7 +90,7 @@ YAML by `python scripts/export_web_data.py`; a test fails when it is stale.
 
 Async httpx, stdlib `html.parser`, UA `Merqli-ReadinessCheck/1.0 (+https://merqli.com/bot)`, at most
 5 redirects, 8 s in total, 2 MB per page, up to 8 candidate pages (linked first, then common paths
-in en, nb, pl, de).
+in en, no, pl, de).
 
 - **SSRF**: http/https only, ports 80/443, no credentials, every redirect hop re-validated, every
   resolved address must be public (IPv4-mapped, NAT64, 6to4, Teredo, CGNAT, link-local and

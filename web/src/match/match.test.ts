@@ -153,3 +153,16 @@ test("the scan API base: workers.dev API by default, dev is local, an explicit v
   assert.equal(apiBase("", false), "");
   assert.equal(apiBase("https://api.example.test", false), "https://api.example.test");
 });
+
+test("money and dates are formatted exactly like Python (golden file)", async () => {
+  const { formatDate, formatMoney } = await import("../start/format-core.ts");
+  const cases = read("format_cases.json") as {
+    money: { lang: "en" | "no" | "pl" | "sv" | "de"; amount: number; currency: string; text: string }[];
+    dates: { lang: "en" | "no" | "pl" | "sv" | "de"; iso: string; text: string }[];
+  };
+  assert.equal(cases.money.length, 5 * 8 * 4);
+  for (const c of cases.money) {
+    assert.equal(formatMoney(c.lang, { amount: c.amount, currency: c.currency }), c.text, JSON.stringify(c));
+  }
+  for (const c of cases.dates) assert.equal(formatDate(c.lang, c.iso), c.text, JSON.stringify(c));
+});

@@ -178,7 +178,11 @@ def test_exponents() -> None:
 
 def test_formatting_keeps_the_currency_code_and_respects_locale() -> None:
     assert usd(123456).format() == "1,234.56 USD"
-    assert usd(123456).format("nb") == "1\u00a0234,56 USD"
+    assert usd(123456).format("nb") == "1\u00a0234,56 USD"  # nb is an alias of no
+    assert usd(123456).format("no") == "1\u00a0234,56 USD"
+    assert usd(123456).format("pl") == "1\u00a0234,56 USD"
+    assert usd(123456).format("sv") == "1\u00a0234,56 USD"
+    assert usd(123456).format("de") == "1.234,56 USD"
     assert usd(123456).format("nb-NO", with_code=False) == "1\u00a0234,56"
     assert Money(amount=-5, currency="nok").format() == "-0.05 NOK"
     assert Money(amount=1500, currency="jpy").format() == "1,500 JPY"
@@ -190,5 +194,5 @@ def test_formatting_keeps_the_currency_code_and_respects_locale() -> None:
 
 @given(MONEY)
 def test_format_never_raises_and_always_has_code(m: Money) -> None:
-    for loc in ("en", "nb", "pl"):
+    for loc in ("en", "nb", "no", "pl", "sv", "de"):
         assert m.format(loc).endswith(m.currency.upper())

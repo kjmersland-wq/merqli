@@ -50,6 +50,9 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
 "brand/build.py" = ["E501"]  # inline HTML/SVG strings in a build tool
+"scripts/check_dist.py" = ["E501", "E741", "B007"]  # delivered check tools, terse by design
+"scripts/find_hardcoded.py" = ["E501", "B007"]
+"scripts/validate_locales.py" = ["E501", "E701", "E702"]
 
 [tool.mypy]
 python_version = "3.11"

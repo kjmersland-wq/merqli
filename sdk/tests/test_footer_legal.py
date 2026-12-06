@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+LANGS = ("en", "no", "pl", "sv", "de")
 
 
 def locale(code: str) -> dict[str, str]:
@@ -12,7 +13,7 @@ def locale(code: str) -> dict[str, str]:
 
 
 def test_footer_copy_matches_spec_and_year_is_a_placeholder() -> None:
-    en, nb = locale("en"), locale("nb")
+    en, nb = locale("en"), locale("no")
     assert en["footer.copyright"] == (
         "© {year} Merqli · Developed and operated by Kjell Mersland, Gąbin, Poland"
     )
@@ -30,12 +31,12 @@ def test_footer_copy_matches_spec_and_year_is_a_placeholder() -> None:
     ]
     layout = (ROOT / "web/src/components/Layout.tsx").read_text(encoding="utf-8")
     assert "new Date().getFullYear()" in layout
-    for code in ("en", "nb"):
+    for code in LANGS:
         assert not re.search(r"\b20\d\d\b", locale(code)["footer.copyright"])
 
 
 def test_street_address_only_on_legal_page() -> None:
-    for code in ("en", "nb"):
+    for code in LANGS:
         for key, value in locale(code).items():
             if key.startswith("footer."):
                 assert "Kościuszki" not in value
@@ -44,18 +45,18 @@ def test_street_address_only_on_legal_page() -> None:
 
 
 def test_legal_notice_content_and_draft_marker() -> None:
-    for code in ("en", "nb"):
+    for code in LANGS:
         data = locale(code)
         assert "Kościuszki 2 m. 6, 09-530 Gąbin" in data["legal.operator.body"]
         assert "mailto:{hello}" in data["legal.contact.body"]
         assert "Dodo Payments" in data["legal.payments.body"]
         assert "legal.draft" not in data
     assert "private individual" in locale("en")["legal.status.body"]
-    assert "privatperson" in locale("nb")["legal.status.body"]
+    assert "privatperson" in locale("no")["legal.status.body"]
 
 
 def test_privacy_and_terms_are_real_drafts() -> None:
-    for code in ("en", "nb"):
+    for code in LANGS:
         data = locale(code)
         for name in ("privacy", "terms"):
             assert f"{name}.stub" not in data

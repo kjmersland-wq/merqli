@@ -11,7 +11,7 @@ from hypothesis import strategies as st
 from merqli.match import Answers, compute_fee, load_provider_data, recommend
 from merqli.match.data import ENTITY_TYPES, PRODUCT_CATEGORIES
 from merqli.match.engine import BASE_SCORE
-from merqli.messages import catalog, render
+from merqli.messages import LANGS, catalog, render
 from merqli.money import Money
 
 GOLDEN = Path(__file__).parent / "golden"
@@ -193,12 +193,13 @@ def test_property_a_hard_no_never_ranks_as_eligible(answers: Answers) -> None:
 
 
 def test_every_message_key_exists_in_both_languages_and_renders() -> None:
-    en, nb = catalog("en"), catalog("nb")
-    assert set(en) == set(nb), sorted(set(en) ^ set(nb))
+    en = catalog("en")
+    for lang in LANGS:
+        assert set(en) == set(catalog(lang)), (lang, sorted(set(en) ^ set(catalog(lang))))
     for persona in PERSONAS:
         for match in run(persona["answers"]).ranked:
             for reason in match.reasons:
-                for lang in ("en", "nb"):
+                for lang in LANGS:
                     text = render(lang, reason.message_key, reason.params)
                     assert text != reason.message_key and "{" not in text, reason.message_key
 

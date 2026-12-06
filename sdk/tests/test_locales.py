@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 LOCALES = Path(__file__).resolve().parents[2] / "locales"
 
 
@@ -12,15 +14,19 @@ def load(code: str) -> dict[str, str]:
     return data
 
 
-def test_nb_has_same_keys_as_en() -> None:
-    en, nb = load("en"), load("nb")
-    assert set(en) == set(nb), {
-        "missing_in_nb": sorted(set(en) - set(nb)),
-        "extra_in_nb": sorted(set(nb) - set(en)),
+OTHERS = ("no", "pl", "sv", "de")
+
+
+@pytest.mark.parametrize("code", OTHERS)
+def test_locale_has_same_keys_as_en(code: str) -> None:
+    en, other = load("en"), load(code)
+    assert set(en) == set(other), {
+        f"missing_in_{code}": sorted(set(en) - set(other)),
+        f"extra_in_{code}": sorted(set(other) - set(en)),
     }
 
 
 def test_no_empty_strings() -> None:
-    for code in ("en", "nb"):
+    for code in ("en", *OTHERS):
         empty = [k for k, v in load(code).items() if not v.strip()]
         assert not empty, f"{code}: empty values for {empty}"

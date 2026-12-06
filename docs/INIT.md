@@ -90,7 +90,7 @@ effect (computed in memory, nothing is stored). It never prints bodies, secrets 
 
 ## Language
 
-CLI help and messages follow `LANG` (`nb`, `no`, `nn` give Norwegian) and fall back to English.
+CLI help and messages follow `LANG` (`en`, `no`/`nb`/`nn`, `pl`, `sv`, `de`) and fall back to English.
 
 ## MCP
 

@@ -77,8 +77,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -129,8 +132,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -394,8 +400,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -819,8 +828,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -968,8 +980,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -1115,8 +1130,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -1762,8 +1780,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -1812,8 +1833,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -1956,8 +1980,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -2353,8 +2380,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -2446,8 +2476,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -2634,8 +2667,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -3213,8 +3249,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -3281,8 +3320,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -3437,8 +3479,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -3885,8 +3930,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -3946,8 +3994,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -4014,8 +4065,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -4801,8 +4855,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -4923,8 +4980,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -5061,8 +5121,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -5516,8 +5579,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -5600,8 +5666,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -5788,8 +5857,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -6459,8 +6531,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "other_model",
@@ -6518,8 +6593,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "other_model",
@@ -6584,8 +6662,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "other_model",
@@ -7056,8 +7137,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -7140,8 +7224,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -7337,8 +7424,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -7849,8 +7939,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -7999,8 +8092,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -8156,8 +8252,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -8740,8 +8839,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -8799,8 +8901,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -8937,8 +9042,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -9423,8 +9531,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -9482,8 +9593,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -9580,8 +9694,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -10198,8 +10315,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -10259,8 +10379,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -10560,8 +10683,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -11272,8 +11398,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "other_model",
@@ -11479,8 +11608,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "other_model",
@@ -11640,8 +11772,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "other_model",
@@ -11909,8 +12044,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -12002,8 +12140,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -12354,8 +12495,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -12750,8 +12894,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -12890,8 +13037,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -13037,8 +13187,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -13623,8 +13776,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -13763,8 +13919,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -13919,8 +14078,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "main",
@@ -14669,8 +14831,11 @@
       }
      ],
      "review_time": {
+      "de": "1-2 Werktage",
       "en": "1-2 business days",
-      "nb": "1-2 virkedager"
+      "no": "1-2 virkedager",
+      "pl": "1-2 dni robocze",
+      "sv": "1-2 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -14719,8 +14884,11 @@
       }
      ],
      "review_time": {
+      "de": "1-3 Werktage",
       "en": "1-3 business days",
-      "nb": "1-3 virkedager"
+      "no": "1-3 virkedager",
+      "pl": "1-3 dni robocze",
+      "sv": "1-3 arbetsdagar"
      },
      "role": "merchant_of_record",
      "section": "not_available",
@@ -14910,8 +15078,11 @@
       }
      ],
      "review_time": {
+      "de": "Automatische Prüfung, meist 1-2 Minuten",
       "en": "Automatic review, usually 1-2 minutes",
-      "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+      "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+      "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+      "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
      },
      "role": "merchant_of_record",
      "section": "not_available",

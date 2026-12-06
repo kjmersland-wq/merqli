@@ -16,11 +16,20 @@ from typing import Any
 
 from merqli.money import Money
 
-LANGS = ("en", "nb")
+LANGS = ("en", "no", "pl", "sv", "de")
+
+
+def normalize_lang(code: str | None) -> str:
+    """``de_DE.UTF-8`` -> ``de``; ``nb``/``nn``/``no`` -> ``no``; anything unknown -> ``en``."""
+    primary = (code or "").lower().replace("_", "-").split(".")[0].split("-")[0]
+    if primary in ("nb", "nn", "no"):
+        return "no"
+    return primary if primary in LANGS else "en"
 
 
 @lru_cache(maxsize=len(LANGS))
 def catalog(lang: str) -> MappingProxyType[str, str]:
+    lang = normalize_lang(lang)
     text = (resources.files("merqli") / "data" / f"messages.{lang}.json").read_text("utf-8")
     data: dict[str, str] = json.loads(text)
     return MappingProxyType(data)
@@ -40,7 +49,7 @@ def _format_param(lang: str, value: str) -> str:
 
 
 def render(lang: str, key: str, params: dict[str, Any] | None = None) -> str:
-    lang = lang if lang in LANGS else "en"
+    lang = normalize_lang(lang)
     text = catalog(lang).get(key) or catalog("en").get(key) or key
     for name, value in (params or {}).items():
         text = text.replace("{" + name + "}", _format_param(lang, str(value)))

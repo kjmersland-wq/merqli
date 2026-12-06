@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test src/match/match.test.ts src/seo.test.ts src/guide/guide.test.ts",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test src/match/match.test.ts src/seo.test.ts src/i18n/locales.test.ts src/guide/guide.test.ts",
     "lint:copy": "python3 ../scripts/lint_copy.py",
     "a11y": "node scripts/a11y.mjs"
   },

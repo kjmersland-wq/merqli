@@ -9,7 +9,7 @@ import httpx
 from merqli.match import Answers, Readiness, Recommendation, fix_list, readiness, recommend
 from merqli.match.fixes import Fix
 from merqli.match.types import ProviderMatch
-from merqli.messages import render
+from merqli.messages import normalize_lang, render
 from merqli.scan import check as scan_check
 from merqli.scan.models import ScanResult
 from merqli.scan.ssrf import Resolver
@@ -21,7 +21,7 @@ GUIDE_PROVIDERS = ("dodo", "paddle", "polar", "creem", "freemius", "stripe")
 
 _MONTHS = {
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "nb": [
+    "no": [
         "jan.",
         "feb.",
         "mars",
@@ -35,7 +35,38 @@ _MONTHS = {
         "nov.",
         "des.",
     ],
+    "pl": ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"],
+    "sv": [
+        "jan.",
+        "feb.",
+        "mars",
+        "apr.",
+        "maj",
+        "juni",
+        "juli",
+        "aug.",
+        "sep.",
+        "okt.",
+        "nov.",
+        "dec.",
+    ],
+    "de": [
+        "Jan.",
+        "Feb.",
+        "März",
+        "Apr.",
+        "Mai",
+        "Juni",
+        "Juli",
+        "Aug.",
+        "Sept.",
+        "Okt.",
+        "Nov.",
+        "Dez.",
+    ],
 }
+# Languages that write the day with a trailing dot ("6. des. 2026"); mirrors the web format.ts.
+_DAY_DOT = frozenset({"no", "de"})
 
 
 class CheckReport(MerqliModel):
@@ -46,12 +77,10 @@ class CheckReport(MerqliModel):
 
 
 def format_date(lang: str, value: date) -> str:
-    months = _MONTHS.get(lang, _MONTHS["en"])
-    return (
-        f"{value.day}. {months[value.month - 1]} {value.year}"
-        if lang == "nb"
-        else (f"{value.day} {months[value.month - 1]} {value.year}")
-    )
+    lang = normalize_lang(lang)
+    month = _MONTHS[lang][value.month - 1]
+    dot = "." if lang in _DAY_DOT else ""
+    return f"{value.day}{dot} {month} {value.year}"
 
 
 def build_report(answers: Answers, scan: ScanResult | None) -> CheckReport:
@@ -192,7 +221,7 @@ def report_markdown(report: CheckReport, lang: str = "en") -> str:
     if best is not None:
         out += [f"## {render(lang, 'report.next')}", "", f"`merqli connect {best.provider_id}`", ""]
         if best.provider_id in GUIDE_PROVIDERS:
-            url = f"{SITE}/{lang}/guide/{best.provider_id}"
+            url = f"{SITE}{'' if lang == 'en' else f'/{lang}'}/guide/{best.provider_id}"
             out += [render(lang, "report.guide", {"url": url}), ""]
     out += ["---", render(lang, "report.disclaimer"), ""]
     return "\n".join(out)

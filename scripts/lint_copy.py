@@ -1,7 +1,9 @@
-"""Copy lint: banned phrases, style limits and en/nb key parity (stdlib + PyYAML).
+"""Copy lint: banned phrases, style limits and key parity of en against no, pl, sv and de.
 
     python scripts/lint_copy.py            # lint the files listed in scripts/copy_rules.yaml
-    python scripts/lint_copy.py FILE...    # file pairs: en.json nb.json [en2.json nb2.json ...]
+    python scripts/lint_copy.py FILE...    # file pairs: en.json no.json [en2.json pl.json ...]
+
+The language of the second file of a pair comes from its name (``pl.json``, ``messages.de.json``).
 
 Prints ``file:key: reason`` for each violation and exits 1 if there is any.
 """
@@ -88,22 +90,32 @@ def _identical_ok(key: str, value: str, rules: dict[str, Any]) -> bool:
     return not re.search(r"[A-Za-zÆØÅæøå]{3,}", PLACEHOLDER.sub("", value))
 
 
+def lang_of(path: Path) -> str:
+    """``locales/pl.json`` and ``messages.pl.json`` give ``pl``; ``nb`` is an alias of ``no``."""
+    code = path.stem.split(".")[-1].lower()
+    return "no" if code == "nb" else code
+
+
 def lint_pair(
-    en: dict[str, str], nb: dict[str, str], rules: dict[str, Any], names: tuple[str, str]
+    en: dict[str, str],
+    other: dict[str, str],
+    rules: dict[str, Any],
+    names: tuple[str, str],
+    lang: str = "no",
 ) -> list[str]:
     banned = compile_banned(rules)
     out: list[str] = []
-    for key in sorted(set(en) - set(nb)):
-        out.append(f"{names[1]}:{key}: missing in nb")
-    for key in sorted(set(nb) - set(en)):
+    for key in sorted(set(en) - set(other)):
+        out.append(f"{names[1]}:{key}: missing in {lang}")
+    for key in sorted(set(other) - set(en)):
         out.append(f"{names[0]}:{key}: missing in en")
-    for lang, data, name in (("en", en, names[0]), ("nb", nb, names[1])):
+    for code, data, name in (("en", en, names[0]), (lang, other, names[1])):
         for key, value in data.items():
-            for problem in lint_value(key, str(value), lang, rules, banned):
+            for problem in lint_value(key, str(value), code, rules, banned):
                 out.append(f"{name}:{key}: {problem}")
-    for key in sorted(set(en) & set(nb)):
-        if en[key] == nb[key] and not _identical_ok(key, en[key], rules):
-            out.append(f"{names[1]}:{key}: nb text is identical to en (write it natively)")
+    for key in sorted(set(en) & set(other)):
+        if en[key] == other[key] and not _identical_ok(key, en[key], rules):
+            out.append(f"{names[1]}:{key}: {lang} text is identical to en (write it natively)")
     return out
 
 
@@ -114,8 +126,14 @@ def _load(path: Path) -> dict[str, str]:
 
 def run(pairs: Iterable[tuple[Path, Path]], rules: dict[str, Any]) -> list[str]:
     problems: list[str] = []
-    for en_path, nb_path in pairs:
-        problems += lint_pair(_load(en_path), _load(nb_path), rules, (en_path.name, nb_path.name))
+    for en_path, other_path in pairs:
+        problems += lint_pair(
+            _load(en_path),
+            _load(other_path),
+            rules,
+            (en_path.name, other_path.name),
+            lang_of(other_path),
+        )
     return problems
 
 
@@ -123,7 +141,7 @@ def main(argv: list[str]) -> int:
     rules = load_rules()
     if argv:
         if len(argv) % 2:
-            print("usage: lint_copy.py [EN.json NB.json]...", file=sys.stderr)
+            print("usage: lint_copy.py [EN.json OTHER.json]...", file=sys.stderr)
             return 2
         pairs = [(Path(a), Path(b)) for a, b in zip(argv[::2], argv[1::2], strict=True)]
     else:

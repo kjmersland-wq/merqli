@@ -111,8 +111,11 @@
    },
    "products_source": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance",
    "review_time": {
+    "de": "1-3 Werktage",
     "en": "1-3 business days",
-    "nb": "1-3 virkedager"
+    "no": "1-3 virkedager",
+    "pl": "1-3 dni robocze",
+    "sv": "1-3 arbetsdagar"
    },
    "role": "merchant_of_record",
    "role_source": "https://docs.dodopayments.com/miscellaneous/merchant-acceptance",
@@ -492,8 +495,11 @@
    },
    "products_source": null,
    "review_time": {
+    "de": "Automatische Prüfung, meist 1-2 Minuten",
     "en": "Automatic review, usually 1-2 minutes",
-    "nb": "Automatisk vurdering, vanligvis 1-2 minutter"
+    "no": "Automatisk vurdering, vanligvis 1-2 minutter",
+    "pl": "Automatyczna weryfikacja, zwykle 1-2 minuty",
+    "sv": "Automatisk granskning, vanligtvis 1-2 minuter"
    },
    "role": "merchant_of_record",
    "role_source": "https://polar.sh/docs/merchant-of-record/introduction",
@@ -659,8 +665,11 @@
    },
    "products_source": null,
    "review_time": {
+    "de": "1-2 Werktage",
     "en": "1-2 business days",
-    "nb": "1-2 virkedager"
+    "no": "1-2 virkedager",
+    "pl": "1-2 dni robocze",
+    "sv": "1-2 arbetsdagar"
    },
    "role": "merchant_of_record",
    "role_source": "https://www.creem.io/pricing",
@@ -1228,8 +1237,11 @@
    "payout": {
     "source": "https://gumroad.com/help/article/13-getting-paid",
     "summary": {
+     "de": "Auszahlung aufs Bankkonto oder per PayPal; übliche Mindestauszahlung $100.",
      "en": "Bank payout or PayPal; standard minimum payout $100.",
-     "nb": "Utbetaling til bank eller PayPal; vanlig minstegrense $100."
+     "no": "Utbetaling til bank eller PayPal; vanlig minstegrense $100.",
+     "pl": "Wypłata na konto bankowe lub PayPal; standardowa minimalna kwota wypłaty to $100.",
+     "sv": "Utbetalning till bank eller PayPal; vanlig lägsta utbetalning är $100."
     }
    },
    "products": {
@@ -1442,8 +1454,11 @@
    "payout": {
     "source": "https://www.mollie.com/pl/pricing",
     "summary": {
+     "de": "Du entscheidest: an jedem Werktag, wöchentlich oder monatlich.",
      "en": "You choose: every business day, weekly, or monthly.",
-     "nb": "Du velger: hver virkedag, ukentlig eller månedlig."
+     "no": "Du velger: hver virkedag, ukentlig eller månedlig.",
+     "pl": "Ty wybierasz: w każdy dzień roboczy, co tydzień albo co miesiąc.",
+     "sv": "Du väljer: varje arbetsdag, varje vecka eller varje månad."
     }
    },
    "products": {},
@@ -1464,8 +1479,11 @@
    "currency": "eur",
    "source": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
    "summary": {
+    "de": "Die Schwelle von 10.000 Euro für grenzüberschreitende Verkäufe gilt nur für Verkäufer, die in einem EU-Mitgliedstaat ansässig sind. Darüber gelten die Umsatzsteuerregeln des Käuferlandes.",
     "en": "The EUR 10,000 cross-border threshold applies only to sellers established in one EU member state. Above it, the buyer's country VAT rules apply.",
-    "nb": "Grensen på 10 000 euro for grenseoverskridende salg gjelder bare selgere etablert i ett EU-land. Over grensen gjelder mva-reglene i kjøperens land."
+    "no": "Grensen på 10 000 euro for grenseoverskridende salg gjelder bare selgere etablert i ett EU-land. Over grensen gjelder mva-reglene i kjøperens land.",
+    "pl": "Próg 10 000 EUR dla sprzedaży transgranicznej dotyczy tylko sprzedawców mających siedzibę w jednym państwie członkowskim UE. Powyżej niego obowiązują przepisy VAT kraju nabywcy.",
+    "sv": "Gränsen på 10 000 euro för gränsöverskridande försäljning gäller bara säljare som är etablerade i ett EU-land. Över gränsen gäller momsreglerna i köparens land."
    }
   },
   "eu_oss": {
@@ -1474,8 +1492,11 @@
    "currency": null,
    "source": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
    "summary": {
+    "de": "Mit dem EU-One-Stop-Shop kann ein in der EU ansässiger Verkäufer grenzüberschreitende Verkäufe an Privatkunden in anderen Mitgliedstaaten in einer einzigen Meldung angeben, die im Heimatland abgegeben wird.",
     "en": "The EU One Stop Shop lets a seller established in the EU declare cross-border sales to private buyers in other member states in one return, filed in their home member state.",
-    "nb": "EUs One Stop Shop lar en selger etablert i EU levere mva for grenseoverskridende salg til privatpersoner i andre medlemsland i én melding, levert i hjemlandet."
+    "no": "EUs One Stop Shop lar en selger etablert i EU levere mva for grenseoverskridende salg til privatpersoner i andre medlemsland i én melding, levert i hjemlandet.",
+    "pl": "EU One Stop Shop pozwala sprzedawcy mającemu siedzibę w UE rozliczyć sprzedaż transgraniczną na rzecz osób prywatnych w innych państwach członkowskich w jednej deklaracji, składanej w jego państwie siedziby.",
+    "sv": "EU:s One Stop Shop låter en säljare som är etablerad i EU deklarera gränsöverskridande försäljning till privatpersoner i andra medlemsländer i en enda deklaration, som lämnas i hemlandet."
    }
   },
   "pl_vat_exemption": {
@@ -1484,8 +1505,11 @@
    "currency": "pln",
    "source": "https://www.gov.pl/web/deregulation/raising-public-procurement-and-vat-thresholds",
    "summary": {
+    "de": "Die polnische Umsatzsteuerbefreiung für Kleinunternehmer liegt bei 240.000 PLN Jahresumsatz, angehoben von 200.000 PLN. Lass dir von einer księgowa bestätigen, ab wann das gilt.",
     "en": "Poland's VAT exemption for small sellers is PLN 240,000 in annual sales, raised from PLN 200,000. Confirm the date it applies from with a księgowa.",
-    "nb": "Polens mva-fritak for små selgere er 240 000 PLN i årlig omsetning, opp fra 200 000 PLN. Bekreft fra hvilken dato det gjelder med en księgowa."
+    "no": "Polens mva-fritak for små selgere er 240 000 PLN i årlig omsetning, opp fra 200 000 PLN. Bekreft fra hvilken dato det gjelder med en księgowa.",
+    "pl": "Polskie zwolnienie z VAT dla małych sprzedawców wynosi 240 000 PLN rocznej sprzedaży, po podwyżce z 200 000 PLN. Datę, od której obowiązuje, potwierdź u księgowej.",
+    "sv": "Polens momsundantag för små säljare är 240 000 PLN i årlig försäljning, upp från 200 000 PLN. Bekräfta från vilket datum det gäller hos en księgowa."
    }
   }
  },

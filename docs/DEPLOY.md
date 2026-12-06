@@ -16,13 +16,13 @@ which serves the unbuilt `index.html` (it loads `/src/main.tsx`) and gives a bla
 | File | Purpose |
 |---|---|
 | `web/wrangler.jsonc` | `name: "merqli"`, `compatibility_date`, `assets.directory: "./dist"`, `assets.not_found_handling: "404-page"`, `assets.html_handling: "drop-trailing-slash"` and the `merqli.com` Custom Domains (`routes`). No `main`: no Worker script is needed for a static site. |
-| `web/public/_redirects` | Copied to `dist/` by Vite. `/` goes to `/en` (302). Redirects are applied before headers and before the SPA fallback. |
+| `web/public/_redirects` | Copied to `dist/` by Vite. `/en` and `/en/*` go to `/` (301), `/nb` and `/nb/*` go to `/no` (301). English is served at the root. Redirects are applied before headers and before the SPA fallback. |
 | `web/public/_headers` | Copied to `dist/` by Vite. CSP (inline theme script allowed by hash), HSTS, nosniff, frame denial, immutable caching of `/assets/*`, and `X-Robots-Tag: noindex` on `*.workers.dev` and `*.pages.dev`. |
 | `web/.node-version`, `.node-version` | Node `22.23.4` (preinstalled in the Workers Builds image). |
 | `wrangler` 4.171.0 | Pinned as a dev dependency so the build uses a fixed version. |
 
 How pages are served (since Milestone 2.7): `npm run build` prerenders every public page to a static
-HTML file (`dist/en/pricing.html` and so on, see Part D), so scanners and reviewers without
+HTML file (`dist/pricing.html`, `dist/pl/pricing.html` and so on, see Part D), so scanners and reviewers without
 JavaScript see the full text. The React app still takes over in the browser. A path that is not a
 file gets `dist/404.html` with a real 404 status (`404-page`), not the old SPA fallback that
 answered 200 for everything.
@@ -49,8 +49,8 @@ Dependencies are installed automatically from `web/package-lock.json`. The Worke
 with a name mismatch. Then push to `main` (or click **Retry build** on the latest build under
 Deployments > Builds). 
 
-Checked locally with `npm run build` then `npx wrangler dev` in `web/`: `/` redirects to `/en`;
-`/en`, `/nb/pricing` and `/en/legal` return 200 and render; the favicon files load; security
+Checked locally with `npm run build` then `npx wrangler dev` in `web/`: `/`, `/pricing`,
+`/no/pricing` and `/de/legal` return 200 and render; `/en/pricing` redirects (301) to `/pricing`; the favicon files load; security
 headers and the immutable cache header are present; no console errors or 4xx/5xx in Chromium. The
 `noindex` rule is host-specific; a request with `Host: merqli.kjmersland.workers.dev` received it.
 
@@ -291,8 +291,10 @@ that may call the API from a browser; any other `Origin` gets 403.
 ### Checks after the first deploy
 
 ```bash
-curl -sI https://www.merqli.com/en/pricing | grep -i -E "^HTTP|^location"   # 301 to https://merqli.com/en/pricing
-curl -sI https://merqli.com/en/nope        | head -1                       # HTTP/2 404
-curl -s  https://merqli.com/en/refund      | grep -c "14 days"             # text without JavaScript
+curl -sI https://merqli.com/en/pricing    | grep -i -E "^HTTP|^location"   # 301, location: /pricing
+curl -sI https://www.merqli.com/pricing   | grep -i -E "^HTTP|^location"   # 301 to https://merqli.com/pricing
+curl -sI https://merqli.com/nb/pricing    | grep -i -E "^HTTP|^location"   # 301, location: /no/pricing
+curl -sI https://merqli.com/pl/nope       | head -1                       # HTTP/2 404
+curl -s  https://merqli.com/refund        | grep -c "14 days"             # text without JavaScript
 curl -s  https://merqli.com/robots.txt     # Sitemap: https://merqli.com/sitemap.xml
 ```

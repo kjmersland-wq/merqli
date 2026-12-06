@@ -26,10 +26,14 @@ def test_every_check_outcome_has_a_message(lang: str) -> None:
 
 
 def test_languages_have_identical_keys_and_placeholders() -> None:
-    en, nb = catalog("en"), catalog("nb")
-    assert set(en) == set(nb)
-    for key in en:
-        assert set(re.findall(r"\{(\w+)\}", en[key])) == set(re.findall(r"\{(\w+)\}", nb[key])), key
+    en = catalog("en")
+    for lang in LANGS:
+        other = catalog(lang)
+        assert set(en) == set(other), lang
+        for key in en:
+            assert set(re.findall(r"\{(\w+)\}", en[key])) == set(
+                re.findall(r"\{(\w+)\}", other[key])
+            ), (lang, key)
 
 
 @pytest.mark.parametrize("lang", LANGS)

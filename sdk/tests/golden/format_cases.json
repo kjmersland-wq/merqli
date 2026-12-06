@@ -1,0 +1,1091 @@
+{
+ "money": [
+  {
+   "lang": "en",
+   "amount": 0,
+   "currency": "usd",
+   "text": "0.00 USD"
+  },
+  {
+   "lang": "en",
+   "amount": 0,
+   "currency": "eur",
+   "text": "0.00 EUR"
+  },
+  {
+   "lang": "en",
+   "amount": 0,
+   "currency": "nok",
+   "text": "0.00 NOK"
+  },
+  {
+   "lang": "en",
+   "amount": 0,
+   "currency": "pln",
+   "text": "0.00 PLN"
+  },
+  {
+   "lang": "en",
+   "amount": 5,
+   "currency": "usd",
+   "text": "0.05 USD"
+  },
+  {
+   "lang": "en",
+   "amount": 5,
+   "currency": "eur",
+   "text": "0.05 EUR"
+  },
+  {
+   "lang": "en",
+   "amount": 5,
+   "currency": "nok",
+   "text": "0.05 NOK"
+  },
+  {
+   "lang": "en",
+   "amount": 5,
+   "currency": "pln",
+   "text": "0.05 PLN"
+  },
+  {
+   "lang": "en",
+   "amount": -5,
+   "currency": "usd",
+   "text": "-0.05 USD"
+  },
+  {
+   "lang": "en",
+   "amount": -5,
+   "currency": "eur",
+   "text": "-0.05 EUR"
+  },
+  {
+   "lang": "en",
+   "amount": -5,
+   "currency": "nok",
+   "text": "-0.05 NOK"
+  },
+  {
+   "lang": "en",
+   "amount": -5,
+   "currency": "pln",
+   "text": "-0.05 PLN"
+  },
+  {
+   "lang": "en",
+   "amount": 99,
+   "currency": "usd",
+   "text": "0.99 USD"
+  },
+  {
+   "lang": "en",
+   "amount": 99,
+   "currency": "eur",
+   "text": "0.99 EUR"
+  },
+  {
+   "lang": "en",
+   "amount": 99,
+   "currency": "nok",
+   "text": "0.99 NOK"
+  },
+  {
+   "lang": "en",
+   "amount": 99,
+   "currency": "pln",
+   "text": "0.99 PLN"
+  },
+  {
+   "lang": "en",
+   "amount": 100,
+   "currency": "usd",
+   "text": "1.00 USD"
+  },
+  {
+   "lang": "en",
+   "amount": 100,
+   "currency": "eur",
+   "text": "1.00 EUR"
+  },
+  {
+   "lang": "en",
+   "amount": 100,
+   "currency": "nok",
+   "text": "1.00 NOK"
+  },
+  {
+   "lang": "en",
+   "amount": 100,
+   "currency": "pln",
+   "text": "1.00 PLN"
+  },
+  {
+   "lang": "en",
+   "amount": 123456,
+   "currency": "usd",
+   "text": "1,234.56 USD"
+  },
+  {
+   "lang": "en",
+   "amount": 123456,
+   "currency": "eur",
+   "text": "1,234.56 EUR"
+  },
+  {
+   "lang": "en",
+   "amount": 123456,
+   "currency": "nok",
+   "text": "1,234.56 NOK"
+  },
+  {
+   "lang": "en",
+   "amount": 123456,
+   "currency": "pln",
+   "text": "1,234.56 PLN"
+  },
+  {
+   "lang": "en",
+   "amount": 100000000,
+   "currency": "usd",
+   "text": "1,000,000.00 USD"
+  },
+  {
+   "lang": "en",
+   "amount": 100000000,
+   "currency": "eur",
+   "text": "1,000,000.00 EUR"
+  },
+  {
+   "lang": "en",
+   "amount": 100000000,
+   "currency": "nok",
+   "text": "1,000,000.00 NOK"
+  },
+  {
+   "lang": "en",
+   "amount": 100000000,
+   "currency": "pln",
+   "text": "1,000,000.00 PLN"
+  },
+  {
+   "lang": "en",
+   "amount": -123456,
+   "currency": "usd",
+   "text": "-1,234.56 USD"
+  },
+  {
+   "lang": "en",
+   "amount": -123456,
+   "currency": "eur",
+   "text": "-1,234.56 EUR"
+  },
+  {
+   "lang": "en",
+   "amount": -123456,
+   "currency": "nok",
+   "text": "-1,234.56 NOK"
+  },
+  {
+   "lang": "en",
+   "amount": -123456,
+   "currency": "pln",
+   "text": "-1,234.56 PLN"
+  },
+  {
+   "lang": "no",
+   "amount": 0,
+   "currency": "usd",
+   "text": "0,00 USD"
+  },
+  {
+   "lang": "no",
+   "amount": 0,
+   "currency": "eur",
+   "text": "0,00 EUR"
+  },
+  {
+   "lang": "no",
+   "amount": 0,
+   "currency": "nok",
+   "text": "0,00 NOK"
+  },
+  {
+   "lang": "no",
+   "amount": 0,
+   "currency": "pln",
+   "text": "0,00 PLN"
+  },
+  {
+   "lang": "no",
+   "amount": 5,
+   "currency": "usd",
+   "text": "0,05 USD"
+  },
+  {
+   "lang": "no",
+   "amount": 5,
+   "currency": "eur",
+   "text": "0,05 EUR"
+  },
+  {
+   "lang": "no",
+   "amount": 5,
+   "currency": "nok",
+   "text": "0,05 NOK"
+  },
+  {
+   "lang": "no",
+   "amount": 5,
+   "currency": "pln",
+   "text": "0,05 PLN"
+  },
+  {
+   "lang": "no",
+   "amount": -5,
+   "currency": "usd",
+   "text": "-0,05 USD"
+  },
+  {
+   "lang": "no",
+   "amount": -5,
+   "currency": "eur",
+   "text": "-0,05 EUR"
+  },
+  {
+   "lang": "no",
+   "amount": -5,
+   "currency": "nok",
+   "text": "-0,05 NOK"
+  },
+  {
+   "lang": "no",
+   "amount": -5,
+   "currency": "pln",
+   "text": "-0,05 PLN"
+  },
+  {
+   "lang": "no",
+   "amount": 99,
+   "currency": "usd",
+   "text": "0,99 USD"
+  },
+  {
+   "lang": "no",
+   "amount": 99,
+   "currency": "eur",
+   "text": "0,99 EUR"
+  },
+  {
+   "lang": "no",
+   "amount": 99,
+   "currency": "nok",
+   "text": "0,99 NOK"
+  },
+  {
+   "lang": "no",
+   "amount": 99,
+   "currency": "pln",
+   "text": "0,99 PLN"
+  },
+  {
+   "lang": "no",
+   "amount": 100,
+   "currency": "usd",
+   "text": "1,00 USD"
+  },
+  {
+   "lang": "no",
+   "amount": 100,
+   "currency": "eur",
+   "text": "1,00 EUR"
+  },
+  {
+   "lang": "no",
+   "amount": 100,
+   "currency": "nok",
+   "text": "1,00 NOK"
+  },
+  {
+   "lang": "no",
+   "amount": 100,
+   "currency": "pln",
+   "text": "1,00 PLN"
+  },
+  {
+   "lang": "no",
+   "amount": 123456,
+   "currency": "usd",
+   "text": "1 234,56 USD"
+  },
+  {
+   "lang": "no",
+   "amount": 123456,
+   "currency": "eur",
+   "text": "1 234,56 EUR"
+  },
+  {
+   "lang": "no",
+   "amount": 123456,
+   "currency": "nok",
+   "text": "1 234,56 NOK"
+  },
+  {
+   "lang": "no",
+   "amount": 123456,
+   "currency": "pln",
+   "text": "1 234,56 PLN"
+  },
+  {
+   "lang": "no",
+   "amount": 100000000,
+   "currency": "usd",
+   "text": "1 000 000,00 USD"
+  },
+  {
+   "lang": "no",
+   "amount": 100000000,
+   "currency": "eur",
+   "text": "1 000 000,00 EUR"
+  },
+  {
+   "lang": "no",
+   "amount": 100000000,
+   "currency": "nok",
+   "text": "1 000 000,00 NOK"
+  },
+  {
+   "lang": "no",
+   "amount": 100000000,
+   "currency": "pln",
+   "text": "1 000 000,00 PLN"
+  },
+  {
+   "lang": "no",
+   "amount": -123456,
+   "currency": "usd",
+   "text": "-1 234,56 USD"
+  },
+  {
+   "lang": "no",
+   "amount": -123456,
+   "currency": "eur",
+   "text": "-1 234,56 EUR"
+  },
+  {
+   "lang": "no",
+   "amount": -123456,
+   "currency": "nok",
+   "text": "-1 234,56 NOK"
+  },
+  {
+   "lang": "no",
+   "amount": -123456,
+   "currency": "pln",
+   "text": "-1 234,56 PLN"
+  },
+  {
+   "lang": "pl",
+   "amount": 0,
+   "currency": "usd",
+   "text": "0,00 USD"
+  },
+  {
+   "lang": "pl",
+   "amount": 0,
+   "currency": "eur",
+   "text": "0,00 EUR"
+  },
+  {
+   "lang": "pl",
+   "amount": 0,
+   "currency": "nok",
+   "text": "0,00 NOK"
+  },
+  {
+   "lang": "pl",
+   "amount": 0,
+   "currency": "pln",
+   "text": "0,00 PLN"
+  },
+  {
+   "lang": "pl",
+   "amount": 5,
+   "currency": "usd",
+   "text": "0,05 USD"
+  },
+  {
+   "lang": "pl",
+   "amount": 5,
+   "currency": "eur",
+   "text": "0,05 EUR"
+  },
+  {
+   "lang": "pl",
+   "amount": 5,
+   "currency": "nok",
+   "text": "0,05 NOK"
+  },
+  {
+   "lang": "pl",
+   "amount": 5,
+   "currency": "pln",
+   "text": "0,05 PLN"
+  },
+  {
+   "lang": "pl",
+   "amount": -5,
+   "currency": "usd",
+   "text": "-0,05 USD"
+  },
+  {
+   "lang": "pl",
+   "amount": -5,
+   "currency": "eur",
+   "text": "-0,05 EUR"
+  },
+  {
+   "lang": "pl",
+   "amount": -5,
+   "currency": "nok",
+   "text": "-0,05 NOK"
+  },
+  {
+   "lang": "pl",
+   "amount": -5,
+   "currency": "pln",
+   "text": "-0,05 PLN"
+  },
+  {
+   "lang": "pl",
+   "amount": 99,
+   "currency": "usd",
+   "text": "0,99 USD"
+  },
+  {
+   "lang": "pl",
+   "amount": 99,
+   "currency": "eur",
+   "text": "0,99 EUR"
+  },
+  {
+   "lang": "pl",
+   "amount": 99,
+   "currency": "nok",
+   "text": "0,99 NOK"
+  },
+  {
+   "lang": "pl",
+   "amount": 99,
+   "currency": "pln",
+   "text": "0,99 PLN"
+  },
+  {
+   "lang": "pl",
+   "amount": 100,
+   "currency": "usd",
+   "text": "1,00 USD"
+  },
+  {
+   "lang": "pl",
+   "amount": 100,
+   "currency": "eur",
+   "text": "1,00 EUR"
+  },
+  {
+   "lang": "pl",
+   "amount": 100,
+   "currency": "nok",
+   "text": "1,00 NOK"
+  },
+  {
+   "lang": "pl",
+   "amount": 100,
+   "currency": "pln",
+   "text": "1,00 PLN"
+  },
+  {
+   "lang": "pl",
+   "amount": 123456,
+   "currency": "usd",
+   "text": "1 234,56 USD"
+  },
+  {
+   "lang": "pl",
+   "amount": 123456,
+   "currency": "eur",
+   "text": "1 234,56 EUR"
+  },
+  {
+   "lang": "pl",
+   "amount": 123456,
+   "currency": "nok",
+   "text": "1 234,56 NOK"
+  },
+  {
+   "lang": "pl",
+   "amount": 123456,
+   "currency": "pln",
+   "text": "1 234,56 PLN"
+  },
+  {
+   "lang": "pl",
+   "amount": 100000000,
+   "currency": "usd",
+   "text": "1 000 000,00 USD"
+  },
+  {
+   "lang": "pl",
+   "amount": 100000000,
+   "currency": "eur",
+   "text": "1 000 000,00 EUR"
+  },
+  {
+   "lang": "pl",
+   "amount": 100000000,
+   "currency": "nok",
+   "text": "1 000 000,00 NOK"
+  },
+  {
+   "lang": "pl",
+   "amount": 100000000,
+   "currency": "pln",
+   "text": "1 000 000,00 PLN"
+  },
+  {
+   "lang": "pl",
+   "amount": -123456,
+   "currency": "usd",
+   "text": "-1 234,56 USD"
+  },
+  {
+   "lang": "pl",
+   "amount": -123456,
+   "currency": "eur",
+   "text": "-1 234,56 EUR"
+  },
+  {
+   "lang": "pl",
+   "amount": -123456,
+   "currency": "nok",
+   "text": "-1 234,56 NOK"
+  },
+  {
+   "lang": "pl",
+   "amount": -123456,
+   "currency": "pln",
+   "text": "-1 234,56 PLN"
+  },
+  {
+   "lang": "sv",
+   "amount": 0,
+   "currency": "usd",
+   "text": "0,00 USD"
+  },
+  {
+   "lang": "sv",
+   "amount": 0,
+   "currency": "eur",
+   "text": "0,00 EUR"
+  },
+  {
+   "lang": "sv",
+   "amount": 0,
+   "currency": "nok",
+   "text": "0,00 NOK"
+  },
+  {
+   "lang": "sv",
+   "amount": 0,
+   "currency": "pln",
+   "text": "0,00 PLN"
+  },
+  {
+   "lang": "sv",
+   "amount": 5,
+   "currency": "usd",
+   "text": "0,05 USD"
+  },
+  {
+   "lang": "sv",
+   "amount": 5,
+   "currency": "eur",
+   "text": "0,05 EUR"
+  },
+  {
+   "lang": "sv",
+   "amount": 5,
+   "currency": "nok",
+   "text": "0,05 NOK"
+  },
+  {
+   "lang": "sv",
+   "amount": 5,
+   "currency": "pln",
+   "text": "0,05 PLN"
+  },
+  {
+   "lang": "sv",
+   "amount": -5,
+   "currency": "usd",
+   "text": "-0,05 USD"
+  },
+  {
+   "lang": "sv",
+   "amount": -5,
+   "currency": "eur",
+   "text": "-0,05 EUR"
+  },
+  {
+   "lang": "sv",
+   "amount": -5,
+   "currency": "nok",
+   "text": "-0,05 NOK"
+  },
+  {
+   "lang": "sv",
+   "amount": -5,
+   "currency": "pln",
+   "text": "-0,05 PLN"
+  },
+  {
+   "lang": "sv",
+   "amount": 99,
+   "currency": "usd",
+   "text": "0,99 USD"
+  },
+  {
+   "lang": "sv",
+   "amount": 99,
+   "currency": "eur",
+   "text": "0,99 EUR"
+  },
+  {
+   "lang": "sv",
+   "amount": 99,
+   "currency": "nok",
+   "text": "0,99 NOK"
+  },
+  {
+   "lang": "sv",
+   "amount": 99,
+   "currency": "pln",
+   "text": "0,99 PLN"
+  },
+  {
+   "lang": "sv",
+   "amount": 100,
+   "currency": "usd",
+   "text": "1,00 USD"
+  },
+  {
+   "lang": "sv",
+   "amount": 100,
+   "currency": "eur",
+   "text": "1,00 EUR"
+  },
+  {
+   "lang": "sv",
+   "amount": 100,
+   "currency": "nok",
+   "text": "1,00 NOK"
+  },
+  {
+   "lang": "sv",
+   "amount": 100,
+   "currency": "pln",
+   "text": "1,00 PLN"
+  },
+  {
+   "lang": "sv",
+   "amount": 123456,
+   "currency": "usd",
+   "text": "1 234,56 USD"
+  },
+  {
+   "lang": "sv",
+   "amount": 123456,
+   "currency": "eur",
+   "text": "1 234,56 EUR"
+  },
+  {
+   "lang": "sv",
+   "amount": 123456,
+   "currency": "nok",
+   "text": "1 234,56 NOK"
+  },
+  {
+   "lang": "sv",
+   "amount": 123456,
+   "currency": "pln",
+   "text": "1 234,56 PLN"
+  },
+  {
+   "lang": "sv",
+   "amount": 100000000,
+   "currency": "usd",
+   "text": "1 000 000,00 USD"
+  },
+  {
+   "lang": "sv",
+   "amount": 100000000,
+   "currency": "eur",
+   "text": "1 000 000,00 EUR"
+  },
+  {
+   "lang": "sv",
+   "amount": 100000000,
+   "currency": "nok",
+   "text": "1 000 000,00 NOK"
+  },
+  {
+   "lang": "sv",
+   "amount": 100000000,
+   "currency": "pln",
+   "text": "1 000 000,00 PLN"
+  },
+  {
+   "lang": "sv",
+   "amount": -123456,
+   "currency": "usd",
+   "text": "-1 234,56 USD"
+  },
+  {
+   "lang": "sv",
+   "amount": -123456,
+   "currency": "eur",
+   "text": "-1 234,56 EUR"
+  },
+  {
+   "lang": "sv",
+   "amount": -123456,
+   "currency": "nok",
+   "text": "-1 234,56 NOK"
+  },
+  {
+   "lang": "sv",
+   "amount": -123456,
+   "currency": "pln",
+   "text": "-1 234,56 PLN"
+  },
+  {
+   "lang": "de",
+   "amount": 0,
+   "currency": "usd",
+   "text": "0,00 USD"
+  },
+  {
+   "lang": "de",
+   "amount": 0,
+   "currency": "eur",
+   "text": "0,00 EUR"
+  },
+  {
+   "lang": "de",
+   "amount": 0,
+   "currency": "nok",
+   "text": "0,00 NOK"
+  },
+  {
+   "lang": "de",
+   "amount": 0,
+   "currency": "pln",
+   "text": "0,00 PLN"
+  },
+  {
+   "lang": "de",
+   "amount": 5,
+   "currency": "usd",
+   "text": "0,05 USD"
+  },
+  {
+   "lang": "de",
+   "amount": 5,
+   "currency": "eur",
+   "text": "0,05 EUR"
+  },
+  {
+   "lang": "de",
+   "amount": 5,
+   "currency": "nok",
+   "text": "0,05 NOK"
+  },
+  {
+   "lang": "de",
+   "amount": 5,
+   "currency": "pln",
+   "text": "0,05 PLN"
+  },
+  {
+   "lang": "de",
+   "amount": -5,
+   "currency": "usd",
+   "text": "-0,05 USD"
+  },
+  {
+   "lang": "de",
+   "amount": -5,
+   "currency": "eur",
+   "text": "-0,05 EUR"
+  },
+  {
+   "lang": "de",
+   "amount": -5,
+   "currency": "nok",
+   "text": "-0,05 NOK"
+  },
+  {
+   "lang": "de",
+   "amount": -5,
+   "currency": "pln",
+   "text": "-0,05 PLN"
+  },
+  {
+   "lang": "de",
+   "amount": 99,
+   "currency": "usd",
+   "text": "0,99 USD"
+  },
+  {
+   "lang": "de",
+   "amount": 99,
+   "currency": "eur",
+   "text": "0,99 EUR"
+  },
+  {
+   "lang": "de",
+   "amount": 99,
+   "currency": "nok",
+   "text": "0,99 NOK"
+  },
+  {
+   "lang": "de",
+   "amount": 99,
+   "currency": "pln",
+   "text": "0,99 PLN"
+  },
+  {
+   "lang": "de",
+   "amount": 100,
+   "currency": "usd",
+   "text": "1,00 USD"
+  },
+  {
+   "lang": "de",
+   "amount": 100,
+   "currency": "eur",
+   "text": "1,00 EUR"
+  },
+  {
+   "lang": "de",
+   "amount": 100,
+   "currency": "nok",
+   "text": "1,00 NOK"
+  },
+  {
+   "lang": "de",
+   "amount": 100,
+   "currency": "pln",
+   "text": "1,00 PLN"
+  },
+  {
+   "lang": "de",
+   "amount": 123456,
+   "currency": "usd",
+   "text": "1.234,56 USD"
+  },
+  {
+   "lang": "de",
+   "amount": 123456,
+   "currency": "eur",
+   "text": "1.234,56 EUR"
+  },
+  {
+   "lang": "de",
+   "amount": 123456,
+   "currency": "nok",
+   "text": "1.234,56 NOK"
+  },
+  {
+   "lang": "de",
+   "amount": 123456,
+   "currency": "pln",
+   "text": "1.234,56 PLN"
+  },
+  {
+   "lang": "de",
+   "amount": 100000000,
+   "currency": "usd",
+   "text": "1.000.000,00 USD"
+  },
+  {
+   "lang": "de",
+   "amount": 100000000,
+   "currency": "eur",
+   "text": "1.000.000,00 EUR"
+  },
+  {
+   "lang": "de",
+   "amount": 100000000,
+   "currency": "nok",
+   "text": "1.000.000,00 NOK"
+  },
+  {
+   "lang": "de",
+   "amount": 100000000,
+   "currency": "pln",
+   "text": "1.000.000,00 PLN"
+  },
+  {
+   "lang": "de",
+   "amount": -123456,
+   "currency": "usd",
+   "text": "-1.234,56 USD"
+  },
+  {
+   "lang": "de",
+   "amount": -123456,
+   "currency": "eur",
+   "text": "-1.234,56 EUR"
+  },
+  {
+   "lang": "de",
+   "amount": -123456,
+   "currency": "nok",
+   "text": "-1.234,56 NOK"
+  },
+  {
+   "lang": "de",
+   "amount": -123456,
+   "currency": "pln",
+   "text": "-1.234,56 PLN"
+  }
+ ],
+ "dates": [
+  {
+   "lang": "en",
+   "iso": "2026-01-05",
+   "text": "5 Jan 2026"
+  },
+  {
+   "lang": "en",
+   "iso": "2026-02-28",
+   "text": "28 Feb 2026"
+  },
+  {
+   "lang": "en",
+   "iso": "2026-03-01",
+   "text": "1 Mar 2026"
+  },
+  {
+   "lang": "en",
+   "iso": "2026-09-30",
+   "text": "30 Sep 2026"
+  },
+  {
+   "lang": "en",
+   "iso": "2026-12-06",
+   "text": "6 Dec 2026"
+  },
+  {
+   "lang": "no",
+   "iso": "2026-01-05",
+   "text": "5. jan. 2026"
+  },
+  {
+   "lang": "no",
+   "iso": "2026-02-28",
+   "text": "28. feb. 2026"
+  },
+  {
+   "lang": "no",
+   "iso": "2026-03-01",
+   "text": "1. mars 2026"
+  },
+  {
+   "lang": "no",
+   "iso": "2026-09-30",
+   "text": "30. sep. 2026"
+  },
+  {
+   "lang": "no",
+   "iso": "2026-12-06",
+   "text": "6. des. 2026"
+  },
+  {
+   "lang": "pl",
+   "iso": "2026-01-05",
+   "text": "5 sty 2026"
+  },
+  {
+   "lang": "pl",
+   "iso": "2026-02-28",
+   "text": "28 lut 2026"
+  },
+  {
+   "lang": "pl",
+   "iso": "2026-03-01",
+   "text": "1 mar 2026"
+  },
+  {
+   "lang": "pl",
+   "iso": "2026-09-30",
+   "text": "30 wrz 2026"
+  },
+  {
+   "lang": "pl",
+   "iso": "2026-12-06",
+   "text": "6 gru 2026"
+  },
+  {
+   "lang": "sv",
+   "iso": "2026-01-05",
+   "text": "5 jan. 2026"
+  },
+  {
+   "lang": "sv",
+   "iso": "2026-02-28",
+   "text": "28 feb. 2026"
+  },
+  {
+   "lang": "sv",
+   "iso": "2026-03-01",
+   "text": "1 mars 2026"
+  },
+  {
+   "lang": "sv",
+   "iso": "2026-09-30",
+   "text": "30 sep. 2026"
+  },
+  {
+   "lang": "sv",
+   "iso": "2026-12-06",
+   "text": "6 dec. 2026"
+  },
+  {
+   "lang": "de",
+   "iso": "2026-01-05",
+   "text": "5. Jan. 2026"
+  },
+  {
+   "lang": "de",
+   "iso": "2026-02-28",
+   "text": "28. Feb. 2026"
+  },
+  {
+   "lang": "de",
+   "iso": "2026-03-01",
+   "text": "1. März 2026"
+  },
+  {
+   "lang": "de",
+   "iso": "2026-09-30",
+   "text": "30. Sept. 2026"
+  },
+  {
+   "lang": "de",
+   "iso": "2026-12-06",
+   "text": "6. Dez. 2026"
+  }
+ ]
+}

@@ -1,15 +1,14 @@
-"""CLI language: follows ``LANG`` (nb, no, nn give Norwegian), falls back to English."""
+"""CLI language: follows ``LC_ALL``/``LANG`` (en, no/nb/nn, pl, sv, de), falls back to English."""
 
 from __future__ import annotations
 
 import os
 
-from merqli.messages import render
+from merqli.messages import normalize_lang, render
 
 
 def lang() -> str:
-    code = (os.environ.get("LC_ALL") or os.environ.get("LANG") or "en").lower()[:2]
-    return "nb" if code in ("nb", "no", "nn") else "en"
+    return normalize_lang(os.environ.get("LC_ALL") or os.environ.get("LANG") or "en")
 
 
 def t(key: str, **params: object) -> str:

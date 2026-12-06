@@ -18,7 +18,7 @@ from merqli.init import FRAMEWORKS, InitOptions
 from merqli.listen import Listener
 from merqli.match import PRODUCT_CATEGORIES, Answers
 from merqli.match.data import ENTITY_TYPES
-from merqli.messages import LANGS
+from merqli.messages import LANGS, normalize_lang
 from merqli.testing import SIGNING_PROVIDERS
 
 app = typer.Typer(
@@ -111,7 +111,9 @@ def check(
         str, typer.Option(help="mostly_home_country, eu or worldwide.")
     ] = "worldwide",
     processor_ok: Annotated[bool, typer.Option("--processor-ok", hidden=True)] = False,
-    lang: Annotated[str, typer.Option(help="Output language: en or nb.")] = "en",
+    lang: Annotated[
+        str, typer.Option(help="Output language: en, no, pl, sv or de (nb is accepted as no).")
+    ] = "en",
     as_json: Annotated[bool, typer.Option("--json", help="Machine-readable output.")] = False,
     insecure_allow_private_network: Annotated[
         bool, typer.Option("--insecure-allow-private-network", hidden=True)
@@ -121,8 +123,9 @@ def check(
 
     Nothing is stored. Exit code 0 unless the scan itself could not run (2).
     """
-    if lang not in LANGS:
+    if lang.lower() != "nb" and lang not in LANGS:
         raise typer.BadParameter(f"lang must be one of {', '.join(LANGS)}")
+    lang = normalize_lang(lang)
     flat = [p.strip() for chunk in sells or [] for p in chunk.split(",") if p.strip()]
     country, entity, flat = (
         _ask_missing(country, entity, flat) if not as_json else (country, entity, flat)
