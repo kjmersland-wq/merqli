@@ -10,6 +10,8 @@ from merqli.match.data import (
 )
 from merqli.match.engine import recommend
 from merqli.match.fees import compute_fee
+from merqli.match.fixes import Fix, fix_list
+from merqli.match.readiness import Readiness, ReadinessItem, readiness
 from merqli.match.types import (
     Answers,
     FeeBreakdown,
@@ -24,12 +26,17 @@ __all__ = [
     "Answers",
     "EntityType",
     "FeeBreakdown",
+    "Fix",
     "ProductCategory",
     "ProviderData",
     "ProviderMatch",
+    "Readiness",
+    "ReadinessItem",
     "Reason",
     "Recommendation",
     "compute_fee",
+    "fix_list",
     "load_provider_data",
+    "readiness",
     "recommend",
 ]
