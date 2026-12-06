@@ -2,14 +2,16 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { FEATURES } from "../config";
 import { useI18n } from "../i18n/I18nProvider";
 import { LANGS } from "../i18n/config";
+import { useSeo } from "../seo-client";
 import { useTheme, type Theme } from "../theme";
 
 const THEMES: Theme[] = ["light", "system", "dark"];
 
-export function Layout() {
+export function Layout({ unknownLang = false }: { unknownLang?: boolean }) {
   const { lang, t } = useI18n();
   const [theme, setTheme] = useTheme();
   const { pathname, search, hash } = useLocation();
+  useSeo(lang, pathname, unknownLang);
 
   // Swap only the leading language segment so the user stays on the same page.
   const rest = pathname.replace(/^\/[^/]+/, "");
@@ -81,13 +83,17 @@ export function Layout() {
           <p>{t("footer.notpayment")}</p>
           <div className="footer-meta">
             {/* Year comes from the current date, never hard-coded. */}
-            <p>{t("footer.copyright", { year: new Date().getFullYear() })}</p>
+            <p suppressHydrationWarning>{t("footer.copyright", { year: new Date().getFullYear() })}</p>
             <nav aria-label={t("footer.links")}>
               <Link to={`/${lang}/legal`}>{t("footer.legal")}</Link>
               <span aria-hidden="true"> · </span>
               <Link to={`/${lang}/privacy`}>{t("footer.privacy")}</Link>
               <span aria-hidden="true"> · </span>
               <Link to={`/${lang}/terms`}>{t("footer.terms")}</Link>
+              <span aria-hidden="true"> · </span>
+              <Link to={`/${lang}/refund`}>{t("footer.refund")}</Link>
+              <span aria-hidden="true"> · </span>
+              <Link to={`/${lang}/contact`}>{t("footer.contact")}</Link>
             </nav>
           </div>
         </div>

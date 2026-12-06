@@ -22,3 +22,6 @@ delete the row. See [`VOICE.md`](VOICE.md).
 | `start.tax.row.*` | see `locales/en.json` | see `locales/nb.json` | "mva- og OSS-meldinger" for VAT and OSS returns; confirm the usual term. |
 | `start.other_model.merchant_of_record` | Merchant of Record options: ... | Merchant of Record-alternativer: ... | Hyphenated compound with an English term. |
 | `match.approx.quote_only`, `start.pricing_on_request` | Pricing on request | Pris på forespørsel | Fine, but "Pris etter avtale" may be more common. |
+| `refund.*`, `terms.*`, `privacy.*`, `contact.*` (all of them) | see `locales/en.json` | see `locales/nb.json` | Legal-style copy written natively, not read by a Norwegian speaker or a lawyer. Most unsure: "Refusjons- og oppsigelsesvilkår" for "Refund and cancellation policy" (consider "Angrerett og refusjon"), "krever inn skatt og mva", "Polsk rett gjelder" and "ufravikelig forbrukerlovgivning" in the terms, and "personvernforordningen (GDPR)". |
+| `meta.*` | see `locales/en.json` | see `locales/nb.json` | Page titles and descriptions for search results; check length and tone. |
+| `pricing.accept` | By buying you accept the Terms and the Refund policy. | Når du kjøper, godtar du vilkårene og refusjonsreglene. | "refusjonsreglene" vs "refusjonsvilkårene" (the page itself is titled "vilkår"). |

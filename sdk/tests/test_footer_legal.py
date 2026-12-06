@@ -19,15 +19,14 @@ def test_footer_copy_matches_spec_and_year_is_a_placeholder() -> None:
     assert nb["footer.copyright"] == (
         "© {year} Merqli · Utviklet og drevet av Kjell Mersland, Gąbin, Polen"
     )
-    assert [en[k] for k in ("footer.legal", "footer.privacy", "footer.terms")] == [
-        "Legal notice",
-        "Privacy",
-        "Terms",
-    ]
-    assert [nb[k] for k in ("footer.legal", "footer.privacy", "footer.terms")] == [
+    keys = ("footer.legal", "footer.privacy", "footer.terms", "footer.refund", "footer.contact")
+    assert [en[k] for k in keys] == ["Legal notice", "Privacy", "Terms", "Refunds", "Contact"]
+    assert [nb[k] for k in keys] == [
         "Juridisk informasjon",
         "Personvern",
         "Vilkår",
+        "Refusjon",
+        "Kontakt",
     ]
     layout = (ROOT / "web/src/components/Layout.tsx").read_text(encoding="utf-8")
     assert "new Date().getFullYear()" in layout
@@ -48,14 +47,16 @@ def test_legal_notice_content_and_draft_marker() -> None:
     for code in ("en", "nb"):
         data = locale(code)
         assert "Kościuszki 2 m. 6, 09-530 Gąbin" in data["legal.operator.body"]
-        assert "TODO" in data["legal.contact.body"]
+        assert "mailto:hello@merqli.com" in data["legal.contact.body"]
         assert "Dodo Payments" in data["legal.payments.body"]
         assert data["legal.draft"]
     assert "private individual" in locale("en")["legal.status.body"]
     assert "privatperson" in locale("nb")["legal.status.body"]
 
 
-def test_privacy_and_terms_are_stubs_without_legal_text() -> None:
+def test_privacy_and_terms_are_real_drafts() -> None:
     for code in ("en", "nb"):
+        data = locale(code)
         for name in ("privacy", "terms"):
-            assert len(locale(code)[f"{name}.stub"]) < 200
+            assert f"{name}.stub" not in data
+            assert any(k.startswith(f"{name}.") and k.endswith(".body") for k in data)

@@ -1,0 +1,128 @@
+"""The public pages a payment-provider reviewer reads: copy, links, SEO files and build wiring."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+WEB = ROOT / "web"
+LANGS = ("en", "nb")
+PAGES = ("home", "start", "pricing", "docs", "legal", "privacy", "terms", "refund", "contact")
+
+
+def locale(lang: str) -> dict[str, str]:
+    return json.loads((ROOT / "locales" / f"{lang}.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_page_has_title_and_description(lang: str) -> None:
+    msgs = locale(lang)
+    for page in PAGES:
+        title, desc = msgs[f"meta.{page}.title"], msgs[f"meta.{page}.description"]
+        assert 10 <= len(title) <= 70, (page, title)
+        assert 40 <= len(desc) <= 170, (page, desc)
+    assert msgs["meta.notfound.title"]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_no_todo_and_one_contact_address(lang: str) -> None:
+    msgs = locale(lang)
+    for key, value in msgs.items():
+        assert "TODO" not in value, key
+    emails = {e for v in msgs.values() for e in re.findall(r"[\w.+-]+@[\w-]+\.\w+", v)}
+    assert emails == {"hello@merqli.com"}
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_refund_policy_covers_both_plans_and_names_dodo(lang: str) -> None:
+    msgs = locale(lang)
+    text = " ".join(v for k, v in msgs.items() if k.startswith("refund."))
+    assert "14" in msgs["refund.pro.body"] and "14" in msgs["refund.monitor.body"]
+    assert "Dodo Payments" in text and "Merchant of Record" in text
+    assert "hello@merqli.com" in text
+    assert "2" in msgs["refund.how.body"]  # reply within 2 business days
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_terms_name_operator_and_merchant_of_record_and_link_refund(lang: str) -> None:
+    msgs = locale(lang)
+    text = " ".join(v for k, v in msgs.items() if k.startswith("terms."))
+    assert "Kjell Mersland" in msgs["terms.operator.body"]
+    assert "Merchant of Record" in msgs["terms.orders.body"]
+    assert "Dodo Payments" in msgs["terms.orders.body"]
+    assert "](/refund)" in text
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_contact_page_has_operator_city_and_reply_time(lang: str) -> None:
+    msgs = locale(lang)
+    assert "Kjell Mersland" in msgs["contact.operator.body"]
+    assert "Gąbin" in msgs["contact.operator.body"]
+    assert "2" in msgs["contact.reply.body"]
+    assert "mailto:hello@merqli.com" in msgs["contact.email.body"]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_pricing_shows_acceptance_with_both_links(lang: str) -> None:
+    text = locale(lang)["pricing.accept"]
+    assert "](/terms)" in text and "](/refund)" in text
+    assert "pricing.accept" in (WEB / "src/pages/Pricing.tsx").read_text()
+
+
+def test_footer_links_in_the_agreed_order() -> None:
+    layout = (WEB / "src/components/Layout.tsx").read_text()
+    order = [
+        layout.index(f"`/${{lang}}/{p}`")
+        for p in ("legal", "privacy", "terms", "refund", "contact")
+    ]
+    assert order == sorted(order)
+    assert locale("en")["footer.legal"] == "Legal notice"
+    assert [
+        locale("nb")[f"footer.{k}"] for k in ("legal", "privacy", "terms", "refund", "contact")
+    ] == [
+        "Juridisk informasjon",
+        "Personvern",
+        "Vilkår",
+        "Refusjon",
+        "Kontakt",
+    ]
+    assert [locale("en")[f"footer.{k}"] for k in ("privacy", "terms", "refund", "contact")] == [
+        "Privacy",
+        "Terms",
+        "Refunds",
+        "Contact",
+    ]
+
+
+def test_routes_exist_for_every_page() -> None:
+    app = (WEB / "src/App.tsx").read_text()
+    for page in ("start", "pricing", "docs", "legal", "privacy", "terms", "refund", "contact"):
+        assert f'path="{page}"' in app, page
+
+
+def test_seo_files() -> None:
+    robots = (WEB / "public/robots.txt").read_text()
+    assert "Sitemap: https://merqli.com/sitemap.xml" in robots
+    assert "Disallow: /\n" not in robots
+    script = (WEB / "scripts/prerender.mjs").read_text()
+    assert "sitemap.xml" in script and "404.html" in script
+
+
+def test_build_prerenders_and_ssr_output_is_ignored() -> None:
+    build = json.loads((WEB / "package.json").read_text())["scripts"]["build"]
+    assert "--ssr" in build and "scripts/prerender.mjs" in build
+    assert "web/dist-ssr/" in (ROOT / ".gitignore").read_text()
+
+
+def test_pages_use_no_hardcoded_price() -> None:
+    for name in ("Docs.tsx", "Pricing.tsx"):
+        src = (WEB / "src/pages" / name).read_text()
+        assert not re.search(r"\$\s?\d", src), name
+    for lang in LANGS:
+        for key, value in locale(lang).items():
+            if key.startswith(("refund.", "terms.", "privacy.", "contact.")):
+                assert not re.search(r"[$€]\s?\d|\d\s?(USD|EUR|NOK)", value), key

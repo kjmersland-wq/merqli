@@ -1,4 +1,5 @@
 import pricing from "../../../config/pricing.json";
+import { Rich } from "../components/Rich";
 import { useI18n } from "../i18n/I18nProvider";
 
 const PLANS = ["free", "pro", "monitor"] as const;
@@ -36,7 +37,11 @@ export function Pricing() {
           );
         })}
       </div>
-      <p className="muted" style={{ marginTop: "var(--space-5)" }}>
+      {/* Shown with the prices, before anyone buys. Checkout links go next to it when they exist. */}
+      <p style={{ marginTop: "var(--space-5)" }}>
+        <Rich text={t("pricing.accept")} lang={lang} />
+      </p>
+      <p className="muted">
         {t("pricing.note.keys")}
       </p>
       <p className="muted">{t("pricing.note.mor")}</p>

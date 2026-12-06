@@ -73,7 +73,7 @@ style:
   caps_allowlist: [API, CLI, MCP, VAT, MVA, ENK, AS, PL, NO, SDK, USD, EUR, GBP, NOK, PLN, SEK, DKK,
     URL, HTTP, HTTPS, DNS, AI, MOR, HTML, UK, US, DE, SE, DK, JDG, LLC, ISO, CDN, WAF, JSON, MIT,
     CSS, FAQ, ID, PDF, SSE, TLS, SSL, IP, UTM, OAuth, GO, LIVE, SMS, EEA, EU, OSS, KYC, NB, EN, OK,
-    SPA, JS, DOM, XML, YAML, SaaS, GDPR, DOCS, CSV, CORS, CSP, TODO]
+    SPA, JS, DOM, XML, YAML, SaaS, GDPR, DOCS, CSV, CORS, CSP, TODO, UODO]
 
 identical:
   # An nb value may equal its en value only for these (brand names, code, shared tech words).
@@ -83,6 +83,7 @@ identical:
     - "^start\\.url\\.placeholder$"
     - "^app\\.name$"
     - "^lang\\."
+    - "^contact\\.email\\.body$"
     - "^start\\.sells\\.saas$"
     - "^start\\.sells\\.services$"
     - "\\.code$"

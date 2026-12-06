@@ -4,7 +4,7 @@ import { Layout } from "./components/Layout";
 import { DEFAULT_LANG, isLang } from "./i18n/config";
 import { I18nProvider, useI18n } from "./i18n/I18nProvider";
 import { Home } from "./pages/Home";
-import { Legal } from "./pages/Legal";
+import { Contact, Legal, Privacy, Refund, Terms } from "./pages/Docs";
 import { SignIn } from "./pages/SignIn";
 import { Pricing } from "./pages/Pricing";
 import { Start } from "./pages/Start";
@@ -29,7 +29,19 @@ function NotFound() {
 
 function LangRoutes() {
   const { lang } = useParams();
-  if (!isLang(lang)) return <Navigate to={`/${DEFAULT_LANG}`} replace />;
+  if (!isLang(lang)) {
+    // An address that does not start with a language: show the English not-found page (the
+    // server already answered 404 for it, see public/404 handling in wrangler.jsonc).
+    return (
+      <I18nProvider lang={DEFAULT_LANG}>
+        <Routes>
+          <Route element={<Layout unknownLang />}>
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </I18nProvider>
+    );
+  }
   return (
     <I18nProvider lang={lang}>
       <Routes>
@@ -39,8 +51,10 @@ function LangRoutes() {
           <Route path="pricing" element={<Pricing />} />
           <Route path="docs" element={<Stub name="docs" />} />
           <Route path="legal" element={<Legal />} />
-          <Route path="privacy" element={<Stub name="privacy" />} />
-          <Route path="terms" element={<Stub name="terms" />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="terms" element={<Terms />} />
+          <Route path="refund" element={<Refund />} />
+          <Route path="contact" element={<Contact />} />
           {import.meta.env.DEV && <Route path="design" element={<Design />} />}
           <Route path="app/signin" element={<SignIn />} />
           <Route path="*" element={<NotFound />} />
