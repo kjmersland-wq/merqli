@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "merqli"
 version = "0.0.1"
 description = "One Python API for Stripe, Dodo, Freemius, Polar and Paddle billing, plus Merchant-of-Record and compliance helpers."
-readme = "README.md"
+readme = "sdk/README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
@@ -27,22 +27,27 @@ dev = [
 merqli = "merqli.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/merqli"]
+packages = ["sdk/merqli"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["sdk/tests"]
 addopts = "-q"
+markers = ["live: env-gated live provider tests; never run in default CI"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests"]
+src = ["sdk"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 
+[tool.ruff.lint.per-file-ignores]
+"brand/build.py" = ["E501"]  # inline HTML/SVG strings in a build tool
+
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["src"]
+files = ["sdk/merqli"]
+exclude = ["sdk/tests/"]
 plugins = ["pydantic.mypy"]

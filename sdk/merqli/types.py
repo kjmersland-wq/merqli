@@ -32,8 +32,16 @@ from merqli.money import Money
 
 ProviderName = Literal["dodo", "stripe", "freemius", "paddle", "polar", "testing"]
 SellerOfRecord = Literal["provider", "merchant"]
-"""``"provider"``: the provider is the Merchant of Record / reseller and handles VAT.
-``"merchant"``: the founder is the seller (e.g. plain Stripe) and owes VAT/OSS themselves."""
+"""Who legally sells to the customer. Read it as "who is the seller?":
+
+* ``"provider"``: the provider is the Merchant of Record (MoR). It sells to the customer, collects
+  and remits sales tax/VAT, and pays you out. Dodo, Freemius, Paddle and Polar.
+* ``"merchant"``: you sell. The provider is only the payment processor, so you are responsible
+  for VAT/OSS and invoicing. Stripe.
+
+It is a fixed fact of each provider (see ``SELLER_OF_RECORD_BY_PROVIDER``) and drives what tax
+fields mean: provider-collected tax for ``"provider"``, tax only when a tax API is used for
+``"merchant"``."""
 
 SubscriptionStatus = Literal[
     "incomplete", "trialing", "active", "past_due", "unpaid", "paused", "canceled"

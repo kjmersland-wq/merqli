@@ -136,7 +136,7 @@ def mono_svg() -> str:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" '
         'aria-label="Merqli">\n'
-        '  <defs>\n'
+        "  <defs>\n"
         '    <mask id="merqli-m" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">\n'
         '      <rect width="128" height="128" fill="#fff"/>\n'
         f"{knock}\n"
@@ -188,7 +188,9 @@ class Raster:
             'style="display:block"></body></html>'
         )
         page.wait_for_function("document.images[0].complete")
-        png = page.screenshot(omit_background=bg is None, clip={"x": 0, "y": 0, "width": w, "height": h})
+        png = page.screenshot(
+            omit_background=bg is None, clip={"x": 0, "y": 0, "width": w, "height": h}
+        )
         page.close()
         return png
 
@@ -253,7 +255,7 @@ def main() -> None:
         lh = round(lw * 128 / float(vb.group(1)))
         out["og-image.png"] = r.html(
             f'<html><body style="margin:0;width:1200px;height:630px;background:{PAPER};'
-            "display:flex;align-items:center;justify-content:center\">"
+            'display:flex;align-items:center;justify-content:center">'
             f'<img src="{data_url(logo_light)}" width="{lw}" height="{lh}"></body></html>',
             1200,
             630,
@@ -290,7 +292,9 @@ def main() -> None:
         browser.close()
 
     # Files -----------------------------------------------------------------------------------
-    ico = make_ico([(16, out["favicon-16.png"]), (32, out["favicon-32.png"]), (48, out["favicon-48.png"])])
+    ico = make_ico(
+        [(16, out["favicon-16.png"]), (32, out["favicon-32.png"]), (48, out["favicon-48.png"])]
+    )
     out.pop("favicon-48.png")
     manifest = {
         "name": "Merqli",

@@ -47,11 +47,14 @@ This file is the project constitution. Follow it over conversational convenience
 ```
 sdk/merqli/          # installable package (CLI included)
   types.py           # normalized models
+  money.py           # Money (integer minor units)
   capabilities.py
-  client.py          # create_client
+  client.py          # create_client (async)
+  sync.py            # thin blocking facade over client.py (Django/Flask)
   errors.py
   http.py            # httpx wrapper, no leaked secrets
   webhooks/          # verify + parse helpers, shared crypto
+  providers/base.py  # Provider protocol
   providers/<name>/  # adapter + webhook mapping + tests fixtures
   testing.py         # in-memory provider + sign_webhook
   compliance/        # pl_unregistered watcher
@@ -66,6 +69,11 @@ config/pricing.json  # single source of truth for prices
 data/establishments/ # one YAML file per country+entity
 locales/en.json locales/nb.json
 ```
+
+### Glossary
+
+- **`seller_of_record: "provider"`**: the provider is the Merchant of Record. It sells to the customer, collects and remits tax, and pays you out (Dodo, Freemius, Paddle, Polar).
+- **`seller_of_record: "merchant"`**: you sell. The provider is only the payment processor and you owe VAT/OSS yourself (Stripe).
 
 ### Provider interface (conceptual)
 
@@ -99,7 +107,7 @@ Signature schemes (verify against official docs, do not invent):
 | Provider | Header | Signed payload | Key |
 |---|---|---|---|
 | Stripe | `stripe-signature` | `{t}.{body}` | secret verbatim, hex `v1=` |
-| Dodo / Polar | Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature`) | `{id}.{ts}.{body}` | Dodo: strip `whsec_`, base64-decode |
+| Dodo / Polar | Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature`) | `{id}.{ts}.{body}` | Dodo: strip `whsec_`, base64-decode. Polar: same for secrets generated on/after 2026-09-08; older secrets use the UTF-8 bytes of the full `whsec_...` string. The SDK tries both for Polar. |
 | Paddle | `paddle-signature` (`ts=` / `h1=`) | `{ts}:{body}` | secret verbatim, hex |
 | Freemius | `x-signature` | body only | product secret, hex HMAC-SHA256 |
 

@@ -1,7 +1,8 @@
 """Merqli: one Python API for indie-founder billing.
 
-Core types only (Milestone 1): money, normalized models, subscription status, capabilities,
-typed errors and the provider protocol. No network calls and no adapters yet.
+Money, normalized models, subscription status, capabilities, typed errors, the provider protocol,
+webhook verification (``merqli.webhooks``), an in-memory testing provider (``merqli.testing``) and
+``create_client`` (async) / ``merqli.sync.create_client`` (blocking). Real adapters: Milestones 3-7.
 """
 
 from merqli.capabilities import (
@@ -9,6 +10,7 @@ from merqli.capabilities import (
     SELLER_OF_RECORD_BY_PROVIDER,
     Capabilities,
 )
+from merqli.client import Client, create_client
 from merqli.errors import (
     AuthError,
     CurrencyMismatchError,
@@ -18,9 +20,13 @@ from merqli.errors import (
     RateLimitedError,
     UnsupportedError,
     ValidationError,
+    WebhookError,
+    WebhookFormatError,
+    WebhookSignatureError,
+    WebhookTimestampError,
 )
 from merqli.money import Money, currency_exponent
-from merqli.provider import REQUIRED_CAPABILITY, Provider, ensure_supported
+from merqli.providers import REQUIRED_CAPABILITY, Provider, ensure_supported
 from merqli.types import (
     EVENT_TYPES,
     SUBSCRIPTION_STATUSES,
@@ -48,6 +54,13 @@ from merqli.types import (
     can_transition,
     idempotency_key_for,
 )
+from merqli.webhooks import (
+    verify_freemius,
+    verify_paddle,
+    verify_standard_webhook,
+    verify_stripe,
+    verify_webhook,
+)
 
 __version__ = "0.0.1"
 
@@ -62,6 +75,7 @@ __all__ = [
     "Capabilities",
     "Checkout",
     "CheckoutRequest",
+    "Client",
     "CurrencyMismatchError",
     "Customer",
     "Entitlement",
@@ -88,10 +102,20 @@ __all__ = [
     "UnsupportedError",
     "ValidationError",
     "WebhookEndpoint",
+    "WebhookError",
     "WebhookEvent",
+    "WebhookFormatError",
+    "WebhookSignatureError",
+    "WebhookTimestampError",
     "__version__",
     "can_transition",
+    "create_client",
     "currency_exponent",
     "ensure_supported",
     "idempotency_key_for",
+    "verify_freemius",
+    "verify_paddle",
+    "verify_standard_webhook",
+    "verify_stripe",
+    "verify_webhook",
 ]
