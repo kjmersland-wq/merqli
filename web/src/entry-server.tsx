@@ -1,6 +1,7 @@
 // Build-time entry for the prerender (`vite build --ssr`). Never shipped to the browser.
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
+import { CONTACT } from "./contact";
 import { App } from "./App";
 import { LANGS, LOCALES, type Lang } from "./i18n/config";
 import { providerData } from "./match";
@@ -18,7 +19,8 @@ const names = Object.fromEntries(providerData.providers.map((p) => [p.id, p.name
 
 const tFor = (lang: Lang) => (key: string, vars?: Record<string, string | number>) => {
   const text = LOCALES[lang][key] ?? LOCALES.en[key] ?? key;
-  return vars ? text.replace(/\{(\w+)\}/g, (m, n: string) => String(vars[n] ?? m)) : text;
+  const all: Record<string, string | number> = { ...CONTACT, ...vars };
+  return text.replace(/\{(\w+)\}/g, (m, n: string) => String(all[n] ?? m));
 };
 
 export interface Route {

@@ -14,8 +14,21 @@ LANGS = ("en", "nb")
 PAGES = ("home", "start", "pricing", "docs", "legal", "privacy", "terms", "refund", "contact")
 
 
+def contact() -> dict[str, str]:
+    """The addresses from web/src/contact.ts, the one place that holds them."""
+    text = (WEB / "src/contact.ts").read_text(encoding="utf-8")
+    return dict(re.findall(r'(\w+): "([^"]+@[^"]+)"', text))
+
+
 def locale(lang: str) -> dict[str, str]:
-    return json.loads((ROOT / "locales" / f"{lang}.json").read_text(encoding="utf-8"))
+    """Locale strings with `{hello}` and `{support}` filled in, as the site shows them."""
+    raw = json.loads((ROOT / "locales" / f"{lang}.json").read_text(encoding="utf-8"))
+    out = {}
+    for key, value in raw.items():
+        for name, address in contact().items():
+            value = value.replace("{" + name + "}", address)
+        out[key] = value
+    return out
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -34,7 +47,7 @@ def test_no_todo_and_one_contact_address(lang: str) -> None:
     for key, value in msgs.items():
         assert "TODO" not in value, key
     emails = {e for v in msgs.values() for e in re.findall(r"[\w.+-]+@[\w-]+\.\w+", v)}
-    assert emails == {"hello@merqli.com"}
+    assert emails == {"hello@merqli.com", "support@merqli.com"}
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -43,7 +56,10 @@ def test_refund_policy_covers_both_plans_and_names_dodo(lang: str) -> None:
     text = " ".join(v for k, v in msgs.items() if k.startswith("refund."))
     assert "14" in msgs["refund.pro.body"] and "14" in msgs["refund.monitor.body"]
     assert "Dodo Payments" in text and "Merchant of Record" in text
-    assert "hello@merqli.com" in text
+    # Refund and cancellation requests go to support, not to the general address.
+    assert "support@merqli.com" in msgs["refund.pro.body"]
+    assert "support@merqli.com" in msgs["refund.how.body"]
+    assert "hello@merqli.com" not in text
     assert "2" in msgs["refund.how.body"]  # reply within 2 business days
 
 
@@ -63,7 +79,8 @@ def test_contact_page_has_operator_city_and_reply_time(lang: str) -> None:
     assert "Kjell Mersland" in msgs["contact.operator.body"]
     assert "Gąbin" in msgs["contact.operator.body"]
     assert "2" in msgs["contact.reply.body"]
-    assert "mailto:hello@merqli.com" in msgs["contact.email.body"]
+    assert "mailto:hello@merqli.com" in msgs["contact.hello.body"]
+    assert "mailto:support@merqli.com" in msgs["contact.support.body"]
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -160,3 +177,12 @@ def test_api_base_is_one_rule() -> None:
     assert "merqli-api.kjmersland.workers.dev" in api
     assert "OWN_DOMAINS" not in api
     assert "workers_dev" in (ROOT / "worker/api/wrangler.jsonc").read_text()
+
+
+def test_addresses_live_in_one_constant() -> None:
+    assert contact() == {"hello": "hello@merqli.com", "support": "support@merqli.com"}
+    for path in (WEB / "src").rglob("*.ts*"):
+        if path.name != "contact.ts":
+            assert "@merqli.com" not in path.read_text(encoding="utf-8"), path
+    raw = (ROOT / "locales/en.json").read_text(encoding="utf-8")
+    assert "@merqli.com" not in raw  # strings use {hello} and {support}

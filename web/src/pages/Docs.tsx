@@ -47,7 +47,7 @@ export const Refund = () => (
   <TextPage name="refund" sections={["pro", "monitor", "how", "processor", "free"]} lead />
 );
 export const Contact = () => (
-  <TextPage name="contact" sections={["email", "reply", "operator"]} lead />
+  <TextPage name="contact" sections={["hello", "support", "reply", "operator"]} lead />
 );
 
 const INSTALL = `git clone https://github.com/kjmersland-wq/merqli.git
