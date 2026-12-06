@@ -41,6 +41,7 @@ export function Layout({ unknownLang = false }: { unknownLang?: boolean }) {
             </NavLink>
             <NavLink to={`/${lang}/pricing`}>{t("nav.pricing")}</NavLink>
             <NavLink to={`/${lang}/docs`}>{t("nav.docs")}</NavLink>
+            <NavLink to={`/${lang}/guide`}>{t("nav.guide")}</NavLink>
             {FEATURES.auth && <NavLink to={`/${lang}/app/signin`}>{t("nav.signin")}</NavLink>}
           </nav>
           <div className="controls">

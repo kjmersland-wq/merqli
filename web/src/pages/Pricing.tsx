@@ -27,7 +27,7 @@ export function Pricing() {
           const suffix = SUFFIX[id];
           return (
             <article className="card" key={id}>
-              <h3>{t(`pricing.plan.${id}.name`)}</h3>
+              <h2>{t(`pricing.plan.${id}.name`)}</h2>
               <p className="price">
                 <strong>{amount === 0 ? t("pricing.price.free") : money(amount)}</strong>
                 {suffix && <span className="muted"> {t(suffix)}</span>}

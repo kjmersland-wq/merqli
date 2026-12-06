@@ -8,8 +8,9 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test src/match/match.test.ts src/seo.test.ts",
-    "lint:copy": "python3 ../scripts/lint_copy.py"
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test src/match/match.test.ts src/seo.test.ts src/guide/guide.test.ts",
+    "lint:copy": "python3 ../scripts/lint_copy.py",
+    "a11y": "node scripts/a11y.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -21,6 +22,8 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
+    "jsdom": "31.0.1",
     "typescript": "7.0.2",
     "vite": "8.4.1",
     "wrangler": "4.171.0"

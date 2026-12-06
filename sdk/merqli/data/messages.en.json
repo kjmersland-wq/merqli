@@ -351,5 +351,6 @@
   "match.tax.confidence.medium": "medium",
   "match.tax.confidence.low": "low",
   "report.tax_choice": "Who handles VAT and sales tax: {choice}",
-  "report.tax_suggestion": "Our suggestion: {model} (confidence: {confidence})"
+  "report.tax_suggestion": "Our suggestion: {model} (confidence: {confidence})",
+  "report.guide": "Step-by-step guide: {url}"
 }

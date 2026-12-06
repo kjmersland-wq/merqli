@@ -351,5 +351,6 @@
   "match.tax.confidence.medium": "middels",
   "match.tax.confidence.low": "lav",
   "report.tax_choice": "Hvem som tar mva og salgsskatt: {choice}",
-  "report.tax_suggestion": "Vårt forslag: {model} (sikkerhet: {confidence})"
+  "report.tax_suggestion": "Vårt forslag: {model} (sikkerhet: {confidence})",
+  "report.guide": "Veiviser steg for steg: {url}"
 }

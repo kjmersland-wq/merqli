@@ -3,6 +3,7 @@
 
 import type { Lang } from "../i18n/config";
 import type { Recommendation } from "../match";
+import { isGuideProvider } from "../guide/providers";
 import { formatDate, formatMoney, renderMessage } from "./format";
 import type { CheckReport } from "./types";
 
@@ -79,7 +80,12 @@ export function reportMarkdown(lang: Lang, rec: Recommendation, report: CheckRep
     });
     out.push("");
   }
-  if (best) out.push(`## ${t("report.next")}`, "", `\`merqli connect ${best.provider_id}\``, "");
+  if (best) {
+    out.push(`## ${t("report.next")}`, "", `\`merqli connect ${best.provider_id}\``, "");
+    if (isGuideProvider(best.provider_id)) {
+      out.push(t("report.guide", { url: `https://merqli.com/${lang}/guide/${best.provider_id}` }), "");
+    }
+  }
   out.push("---", t("report.disclaimer"), "");
   return out.join("\n");
 }

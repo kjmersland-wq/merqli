@@ -23,7 +23,7 @@ export function Home() {
       <section className="grid-3">
         {FEATURES.map((f) => (
           <article className="card" key={f}>
-            <h3>{t(`home.feature.${f}.title`)}</h3>
+            <h2>{t(`home.feature.${f}.title`)}</h2>
             <p className="muted">{t(`home.feature.${f}.body`)}</p>
           </article>
         ))}

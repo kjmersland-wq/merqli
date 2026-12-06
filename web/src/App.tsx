@@ -1,9 +1,11 @@
 import { lazy } from "react";
-import { Link, Navigate, Route, Routes, useParams } from "react-router-dom";
+import { Navigate, Route, Routes, useParams } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { DEFAULT_LANG, isLang } from "./i18n/config";
-import { I18nProvider, useI18n } from "./i18n/I18nProvider";
+import { I18nProvider } from "./i18n/I18nProvider";
+import { GuideOverview, GuideProviderPage } from "./pages/Guide";
 import { Home } from "./pages/Home";
+import { NotFound } from "./pages/NotFound";
 import { Contact, DocsPage, Legal, Privacy, Refund, Terms } from "./pages/Docs";
 import { SignIn } from "./pages/SignIn";
 import { Pricing } from "./pages/Pricing";
@@ -13,18 +15,6 @@ import { Start } from "./pages/Start";
 const Design = import.meta.env.DEV
   ? lazy(() => import("./pages/Design").then((m) => ({ default: m.Design })))
   : () => null;
-
-function NotFound() {
-  const { lang, t } = useI18n();
-  return (
-    <div className="page-head">
-      <h1>{t("notfound.title")}</h1>
-      <Link className="btn btn-secondary" to={`/${lang}`}>
-        {t("notfound.back")}
-      </Link>
-    </div>
-  );
-}
 
 function LangRoutes() {
   const { lang } = useParams();
@@ -49,6 +39,8 @@ function LangRoutes() {
           <Route path="start" element={<Start />} />
           <Route path="pricing" element={<Pricing />} />
           <Route path="docs" element={<DocsPage />} />
+          <Route path="guide" element={<GuideOverview />} />
+          <Route path="guide/:provider" element={<GuideProviderPage />} />
           <Route path="legal" element={<Legal />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />

@@ -15,6 +15,10 @@ from merqli.scan.models import ScanResult
 from merqli.scan.ssrf import Resolver
 from merqli.types import MerqliModel
 
+SITE = "https://merqli.com"
+# Providers with a guide page. Must equal web/src/guide/providers.ts (a test checks it).
+GUIDE_PROVIDERS = ("dodo", "paddle", "polar", "creem", "freemius", "stripe")
+
 _MONTHS = {
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "nb": [
@@ -187,5 +191,8 @@ def report_markdown(report: CheckReport, lang: str = "en") -> str:
         out.append("")
     if best is not None:
         out += [f"## {render(lang, 'report.next')}", "", f"`merqli connect {best.provider_id}`", ""]
+        if best.provider_id in GUIDE_PROVIDERS:
+            url = f"{SITE}/{lang}/guide/{best.provider_id}"
+            out += [render(lang, "report.guide", {"url": url}), ""]
     out += ["---", render(lang, "report.disclaimer"), ""]
     return "\n".join(out)

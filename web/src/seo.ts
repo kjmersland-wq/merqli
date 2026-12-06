@@ -1,10 +1,12 @@
 // Page metadata shared by the browser (useSeo) and the build-time prerender (scripts/prerender.mjs).
 // Pure functions only: no DOM, no Node APIs.
 
+import { GUIDE_PROVIDERS } from "./guide/providers.ts";
+
 export const SITE = "https://merqli.com";
 
 /** Public pages, as the path after the language ("" is the home page). */
-export const PAGES = [
+export const PAGES: Page[] = [
   "",
   "start",
   "pricing",
@@ -14,8 +16,10 @@ export const PAGES = [
   "terms",
   "refund",
   "contact",
-] as const;
-export type Page = (typeof PAGES)[number];
+  "guide",
+  ...GUIDE_PROVIDERS.map((id) => `guide/${id}`),
+];
+export type Page = string;
 
 const OG_LOCALE: Record<string, string> = { en: "en_US", nb: "nb_NO" };
 export const DEFAULT_SEO_LANG = "en";
@@ -23,7 +27,7 @@ export const DEFAULT_SEO_LANG = "en";
 /** `"/pricing"` or `"/pricing/"` gives `"pricing"`; the home page gives `""`; anything else null. */
 export function pageOf(rest: string): Page | null {
   const name = rest.replace(/^\/+|\/+$/g, "");
-  return (PAGES as readonly string[]).includes(name) ? (name as Page) : null;
+  return PAGES.includes(name) ? name : null;
 }
 
 export function urlFor(lang: string, page: Page): string {
@@ -41,10 +45,16 @@ export interface Head {
   alternates: { hreflang: string; href: string }[];
 }
 
-type T = (key: string) => string;
+type T = (key: string, vars?: Record<string, string | number>) => string;
 
 /** `t` must translate in the page's language. `langs` lists every language the site has. */
-export function headFor(lang: string, page: Page | null, t: T, langs: readonly string[]): Head {
+export function headFor(
+  lang: string,
+  page: Page | null,
+  t: T,
+  langs: readonly string[],
+  names: Record<string, string> = {},
+): Head {
   const locale = OG_LOCALE[lang] ?? lang;
   const otherLocales = langs.filter((l) => l !== lang).map((l) => OG_LOCALE[l] ?? l);
   if (page === null) {
@@ -58,12 +68,15 @@ export function headFor(lang: string, page: Page | null, t: T, langs: readonly s
       alternates: [],
     };
   }
-  const key = page === "" ? "home" : page;
+  // Guide pages per provider share one title and description with the provider name filled in.
+  const guideId = page.startsWith("guide/") ? page.slice("guide/".length) : null;
+  const key = page === "" ? "home" : guideId ? "guide.provider" : page;
+  const vars = { provider: guideId ? (names[guideId] ?? guideId) : "" };
   const alternates = langs.map((l) => ({ hreflang: l, href: urlFor(l, page) }));
   alternates.push({ hreflang: "x-default", href: urlFor(DEFAULT_SEO_LANG, page) });
   return {
-    title: t(`meta.${key}.title`),
-    description: t(`meta.${key}.description`),
+    title: t(`meta.${key}.title`, vars),
+    description: t(`meta.${key}.description`, vars),
     canonical: urlFor(lang, page),
     robots: "index, follow",
     locale,

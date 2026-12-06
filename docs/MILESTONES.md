@@ -33,7 +33,7 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | 2.5c | Connect engine: `connect`, `test-purchase`, `golive`, `doctor` ([`CONNECT.md`](CONNECT.md)); provider operations land with the adapters | done (engine + fake provider; no real provider operations yet) |
 | 2.5e | Who handles tax? (`tax_handling`, advice, explainer), FastSpring/Gumroad/PayPal/Mollie, weekly provider rules watcher, per-provider freshness | done |
 | 2.7 | Site ready for payment-provider review: custom domain, SEO, prerender, refund and contact pages | done |
-| 2.5d | Website guide `/{lang}/guide[/provider]` | |
+| 2.5d | Website guide `/{lang}/guide[/provider]` (six providers, generated from `providers.yaml`; copy as prompt; progress in the browser; axe check in CI) | done |
 | 3 | Dodo adapter | |
 | 4 | Stripe adapter (restricted keys + OAuth Connect) | |
 | 5 | Freemius adapter | |

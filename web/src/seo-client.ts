@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useI18n } from "./i18n/I18nProvider";
 import { LANGS, isLang } from "./i18n/config";
+import { providerData } from "./match";
 import { headFor, pageOf, type Head } from "./seo";
 
 function meta(selector: string, make: () => HTMLElement): HTMLElement {
@@ -50,6 +51,7 @@ export function useSeo(lang: string, pathname: string, unknownLang: boolean) {
   useEffect(() => {
     const rest = pathname.replace(/^\/[^/]*/, "");
     const page = !unknownLang && isLang(lang) ? pageOf(rest) : null;
-    apply(headFor(lang, page, t, LANGS));
+    const names = Object.fromEntries(providerData.providers.map((p) => [p.id, p.name]));
+    apply(headFor(lang, page, t, LANGS, names));
   }, [lang, pathname, unknownLang, t]);
 }

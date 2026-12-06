@@ -138,6 +138,7 @@ export function Start() {
             rec={rec}
             scan={scan}
             hasUrl={scanUrl !== ""}
+            siteUrl={scanUrl}
             onAgain={() => scanUrl && void runScan(scanUrl, rec.answers, true)}
             improved={improved}
             onRestart={restart}

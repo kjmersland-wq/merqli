@@ -5,6 +5,7 @@ import { App } from "./App";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/start.css";
+import "./styles/guide.css";
 
 const root = document.getElementById("root")!;
 const app = (

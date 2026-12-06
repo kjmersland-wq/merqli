@@ -200,6 +200,8 @@ interface ResultsProps {
   rec: Recommendation;
   scan: ScanState;
   hasUrl: boolean;
+  /** The address the person typed, if any. Shared with the prompt only because they typed it. */
+  siteUrl?: string;
   onAgain: () => void;
   onRestart: () => void;
   onTaxChange: (handling: TaxHandling) => void;
@@ -208,7 +210,7 @@ interface ResultsProps {
   improved: string[] | null;
 }
 
-export function Results({ rec, scan, hasUrl, onAgain, onRestart, onTaxChange, onCopy, headingRef, improved }: ResultsProps) {
+export function Results({ rec, scan, hasUrl, siteUrl, onAgain, onRestart, onTaxChange, onCopy, headingRef, improved }: ResultsProps) {
   const { lang, t } = useI18n();
   const [copied, setCopied] = useState(false);
   const best = rec.main.find((m) => m.provider_id === rec.best);
@@ -282,7 +284,7 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onTaxChange, on
               </a>
             </p>
           )}
-          <ConnectPanel match={best} />
+          <ConnectPanel match={best} answers={rec.answers} siteUrl={siteUrl} />
         </article>
       ) : (
         <div className="notice">
@@ -392,7 +394,7 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onTaxChange, on
                       </a>
                     </p>
                   )}
-                  <ConnectPanel match={m} />
+                  <ConnectPanel match={m} answers={rec.answers} siteUrl={siteUrl} />
                 </li>
               );
             })}

@@ -262,8 +262,13 @@ main {
   padding: var(--space-5);
   box-shadow: var(--shadow-1);
 }
+.card h2,
 .card h3 {
   margin-bottom: var(--space-2);
+}
+/* Card titles are h2 for the heading order but keep the h3 size. */
+.grid-3 .card h2 {
+  font-size: var(--fs-18);
 }
 .card p:last-child {
   margin-bottom: 0;
@@ -443,6 +448,8 @@ main {
   }
   .controls {
     margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }
 
