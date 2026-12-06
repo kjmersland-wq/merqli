@@ -14,7 +14,7 @@
   "theme.system": "System",
   "home.eyebrow": "Fakturering for gründere",
   "home.title": "Ett Python-API for alle måter å få betalt på.",
-  "home.lead": "Koble til Stripe, Dodo Payments, Freemius, Polar og Paddle, forstå hvem som er selger, og hold oversikt over grensene som betyr noe. Lim inn nettsiden din og se hvem som tar imot deg.",
+  "home.lead": "Koble til Dodo Payments, Paddle, Polar, Freemius eller Stripe, forstå hvem som er selger, og hold oversikt over grensene som betyr noe. Lim inn nettsiden din og se hvem som tar imot deg.",
   "home.cta.primary": "Finn min betalingsleverandør",
   "home.cta.secondary": "Se priser",
   "home.feature.sdk.title": "Én SDK",
@@ -52,9 +52,9 @@
   "pricing.plan.free.name": "Gratis",
   "pricing.plan.free.desc": "Åpen kildekode SDK og CLI (MIT). Nøklene dine blir på din maskin.",
   "pricing.plan.pro.name": "Pro",
-  "pricing.plan.pro.desc": "Engangskjøp per prosjekt. Låser opp oppsett med flere leverandører, Freemius-adapteren, maler for betaling og lisens, og bytte av leverandør.",
+  "pricing.plan.pro.desc": "Engangskjøp per prosjekt. Koble til en hvilken som helst støttet leverandør, bytt senere uten å skrive om koden, og få ferdige maler for kasse og lisens.",
   "pricing.plan.monitor.name": "Monitor",
-  "pricing.plan.monitor.desc": "Valgfritt abonnement for løpende verdi: overvåking av webhooks, varsler om mislykkede betalinger, overvåker for omsetningsgrense med e-post, og beskjed når leverandørgebyrer eller skatteregler endres.",
+  "pricing.plan.monitor.desc": "For når du er live. Vi følger med på webhookene dine, varsler deg om mislykkede betalinger, holder øye med omsetningsgrensen din og sier fra når leverandørgebyrer eller skatteregler endres.",
   "pricing.price.free": "Gratis",
   "pricing.price.once": "engangsbeløp, per prosjekt",
   "pricing.price.month": "per måned",
@@ -239,7 +239,7 @@
   "footer.contact": "Kontakt",
   "pricing.accept": "Når du kjøper, godtar du [vilkårene](/terms) og [refusjonsreglene](/refund).",
   "meta.home.title": "Merqli: ett Python-API for alle måter å få betalt på",
-  "meta.home.description": "Koble til Stripe, Dodo Payments, Freemius, Paddle og Polar fra én Python-SDK og CLI. Finn leverandøren som passer, sjekk siden din og behold nøklene lokalt.",
+  "meta.home.description": "Koble til Dodo Payments, Paddle, Polar, Freemius eller Stripe fra én Python-SDK og CLI. Finn leverandøren som passer, sjekk siden din og behold nøklene lokalt.",
   "meta.start.title": "Finn betalingsleverandør | Merqli",
   "meta.start.description": "Svar på noen spørsmål og sjekk siden din. Merqli viser hvilke betalingsleverandører som tar imot deg, og hvorfor.",
   "meta.pricing.title": "Priser | Merqli",
@@ -438,5 +438,6 @@
   "contact.hello.heading": "Generelle spørsmål",
   "contact.hello.body": "Spørsmål, samarbeid eller presse? Skriv til [{hello}](mailto:{hello}).",
   "contact.support.heading": "Hjelp med Merqli",
-  "contact.support.body": "Står du fast med verktøyet, lisensen, betalingen eller en refusjon? Skriv til [{support}](mailto:{support})."
+  "contact.support.body": "Står du fast med verktøyet, lisensen, betalingen eller en refusjon? Skriv til [{support}](mailto:{support}).",
+  "pricing.works_with": "Veivisere og sammenligning for {providers} og flere."
 }

@@ -14,7 +14,7 @@
   "theme.system": "System",
   "home.eyebrow": "Billing for indie founders",
   "home.title": "One Python API for every way to get paid.",
-  "home.lead": "Connect Stripe, Dodo Payments, Freemius, Polar and Paddle, understand who the seller of record is, and keep an eye on the limits that matter. Paste your site and see who will take you.",
+  "home.lead": "Connect Dodo Payments, Paddle, Polar, Freemius or Stripe, understand who the seller of record is, and keep an eye on the limits that matter. Paste your site and see who will take you.",
   "home.cta.primary": "Find my payment provider",
   "home.cta.secondary": "See pricing",
   "home.feature.sdk.title": "One SDK",
@@ -52,9 +52,9 @@
   "pricing.plan.free.name": "Free",
   "pricing.plan.free.desc": "Open-source SDK and CLI (MIT). Keys stay on your machine.",
   "pricing.plan.pro.name": "Pro",
-  "pricing.plan.pro.desc": "One-time purchase per project. Unlocks multi-provider setup, the Freemius adapter, checkout and license templates, and provider switching.",
+  "pricing.plan.pro.desc": "One-time purchase per project. Connect any supported provider, switch later without rewriting code, and get ready-made checkout and license templates.",
   "pricing.plan.monitor.name": "Monitor",
-  "pricing.plan.monitor.desc": "Optional subscription for ongoing value: hosted webhook monitoring, failed-payment alerts, the revenue-limit watcher with email, and notices when provider fees or tax rules change.",
+  "pricing.plan.monitor.desc": "For when you're live. We watch your webhooks, warn you about failed payments, keep an eye on your revenue limit and tell you when provider fees or tax rules change.",
   "pricing.price.free": "Free",
   "pricing.price.once": "one-time, per project",
   "pricing.price.month": "per month",
@@ -239,7 +239,7 @@
   "footer.contact": "Contact",
   "pricing.accept": "By buying you accept the [Terms](/terms) and the [Refund policy](/refund).",
   "meta.home.title": "Merqli: one Python API for every way to get paid",
-  "meta.home.description": "Connect Stripe, Dodo Payments, Freemius, Paddle and Polar from one Python SDK and CLI. Find the provider that fits, check your site, keep your keys local.",
+  "meta.home.description": "Connect Dodo Payments, Paddle, Polar, Freemius or Stripe from one Python SDK and CLI. Find the provider that fits, check your site, keep your keys local.",
   "meta.start.title": "Find your payment provider | Merqli",
   "meta.start.description": "Answer a few questions and check your site. Merqli tells you which payment providers will take you, and why.",
   "meta.pricing.title": "Pricing | Merqli",
@@ -438,5 +438,6 @@
   "contact.hello.heading": "General questions",
   "contact.hello.body": "Questions, partnerships or press? Write to [{hello}](mailto:{hello}).",
   "contact.support.heading": "Help with Merqli",
-  "contact.support.body": "Stuck with the tool, your licence, billing or a refund? Write to [{support}](mailto:{support})."
+  "contact.support.body": "Stuck with the tool, your licence, billing or a refund? Write to [{support}](mailto:{support}).",
+  "pricing.works_with": "Guides and matching for {providers}, and more."
 }

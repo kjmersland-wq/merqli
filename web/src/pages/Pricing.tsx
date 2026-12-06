@@ -1,5 +1,7 @@
+import { providerData } from "../match";
 import pricing from "../../../config/pricing.json";
 import { Rich } from "../components/Rich";
+import { GUIDE_PROVIDERS } from "../guide/providers";
 import { useI18n } from "../i18n/I18nProvider";
 
 const PLANS = ["free", "pro", "monitor"] as const;
@@ -14,6 +16,9 @@ export function Pricing() {
       currency: pricing.currency.toUpperCase(),
       minimumFractionDigits: 0,
     }).format(minor / 100);
+
+  // Same order as the provider data file, no favourite.
+  const names = GUIDE_PROVIDERS.map((id) => providerData.providers.find((p) => p.id === id)?.name ?? id).join(", ");
 
   return (
     <>
@@ -37,6 +42,9 @@ export function Pricing() {
           );
         })}
       </div>
+      <p className="muted small">
+        {t("pricing.works_with", { providers: names })}
+      </p>
       {/* Shown with the prices, before anyone buys. Checkout links go next to it when they exist. */}
       <p style={{ marginTop: "var(--space-5)" }}>
         <Rich text={t("pricing.accept")} lang={lang} />

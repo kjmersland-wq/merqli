@@ -1,6 +1,6 @@
 # Merqli
 
-Open-source Python billing SDK and CLI for indie founders, plus a small web app. One Python API over Stripe, Dodo Payments, Freemius, Polar and Paddle; Merchant-of-Record explained; sourced establishment costs; a Polish quarterly revenue-cap watcher.
+Open-source Python billing SDK and CLI for indie founders, plus a small web app. One Python API over Dodo Payments, Paddle, Polar, Freemius and Stripe; Merchant-of-Record explained; sourced establishment costs; a Polish quarterly revenue-cap watcher.
 
 > Status: **Milestone 2** (SDK types, webhook verification, testing provider; no live adapters yet). Merqli is a placeholder brand. Not a payment processor. Not legal, tax or accounting advice. See [`CLAUDE.md`](CLAUDE.md) for the project rules and [`docs/MASTER_PROMPT.md`](docs/MASTER_PROMPT.md) for the roadmap.
 
