@@ -1,0 +1,44 @@
+# Merqli
+
+Open-source Python billing SDK and CLI for indie founders, plus a small web app. One Python API over Stripe, Dodo Payments, Freemius, Polar and Paddle; Merchant-of-Record explained; sourced establishment costs; a Polish quarterly revenue-cap watcher.
+
+> Status: **Milestone 0** (scaffold and design shell). Merqli is a placeholder brand. Not a payment processor. Not legal, tax or accounting advice. See [`CLAUDE.md`](CLAUDE.md) for the project rules and [`docs/MASTER_PROMPT.md`](docs/MASTER_PROMPT.md) for the roadmap.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `sdk/` | Python package and `merqli` CLI |
+| `web/` | Vite + React + TypeScript site (Cloudflare Pages) |
+| `worker/` | Cloudflare Python Worker (later milestone) |
+| `data/establishments/` | Establishment data (later milestone) |
+| `locales/` | UI strings: `en.json`, `nb.json` |
+
+## Develop
+
+Python (3.11+):
+
+```bash
+cd sdk
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+ruff check . && ruff format --check .
+mypy
+pytest
+merqli version
+```
+
+Web (Node 20+):
+
+```bash
+cd web
+npm install
+npm run dev      # http://localhost:5173  (redirects to /en)
+npm run build
+```
+
+Routes: `/en` and `/nb` for Home, Pricing, Docs, Design (living style guide) and `app/signin` (stub).
+
+## Adding a language
+
+Add `locales/<code>.json` with the same keys as `en.json`, then add one line to `web/src/i18n/config.ts`. `pytest` fails if keys differ.

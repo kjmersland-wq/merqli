@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+node_modules/
+web/dist/
+.wrangler/
+.DS_Store

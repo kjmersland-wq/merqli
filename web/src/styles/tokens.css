@@ -1,0 +1,104 @@
+/* Design tokens. Light is the default; dark overrides via [data-theme="dark"]
+   or automatically when the OS prefers dark and no explicit theme is set. */
+:root {
+  color-scheme: light;
+
+  /* Colour roles */
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --surface-2: #f3f1ed;
+  --text: #14161a;
+  --text-muted: #565b66;
+  --border: #e4e1da;
+  --accent: #4338ca;
+  --accent-hover: #372fa8;
+  --accent-contrast: #ffffff;
+  --accent-soft: #eceafc;
+  --success: #166534;
+  --success-soft: #e3f4e8;
+  --warning: #92400e;
+  --warning-soft: #fdf0d8;
+  --danger: #b42318;
+  --danger-soft: #fde8e6;
+  --focus: #4338ca;
+
+  /* Type */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-22: 1.375rem;
+  --fs-28: 1.75rem;
+  --fs-40: 2.5rem;
+  --fs-56: 3.5rem;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Shape and depth */
+  --radius-1: 6px;
+  --radius-2: 10px;
+  --radius-3: 16px;
+  --shadow-1: 0 1px 2px rgb(20 22 26 / 6%);
+  --shadow-2: 0 8px 24px rgb(20 22 26 / 8%);
+  --content-width: 1120px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1014;
+  --surface: #161a20;
+  --surface-2: #1d222a;
+  --text: #eceef2;
+  --text-muted: #a1a8b5;
+  --border: #2a303a;
+  --accent: #8b93ff;
+  --accent-hover: #a5abff;
+  --accent-contrast: #0e1014;
+  --accent-soft: #232650;
+  --success: #6fd392;
+  --success-soft: #15291d;
+  --warning: #f0b45a;
+  --warning-soft: #33260f;
+  --danger: #ff8f84;
+  --danger-soft: #36191a;
+  --focus: #a5abff;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --bg: #0e1014;
+    --surface: #161a20;
+    --surface-2: #1d222a;
+    --text: #eceef2;
+    --text-muted: #a1a8b5;
+    --border: #2a303a;
+    --accent: #8b93ff;
+    --accent-hover: #a5abff;
+    --accent-contrast: #0e1014;
+    --accent-soft: #232650;
+    --success: #6fd392;
+    --success-soft: #15291d;
+    --warning: #f0b45a;
+    --warning-soft: #33260f;
+    --danger: #ff8f84;
+    --danger-soft: #36191a;
+    --focus: #a5abff;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-2: 0 8px 24px rgb(0 0 0 / 40%);
+  }
+}
