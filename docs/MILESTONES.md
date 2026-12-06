@@ -44,6 +44,16 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | 16 | Bill Merqli via Dodo (Pro per project, Monitor subscription, entitlements, portal) | |
 | 17 | CI, security pass, launch checklist | |
 
+### Milestone 12 — Marketing site (SEO detail)
+
+The base template has **no `<link rel="canonical">`** for now: one site-wide canonical would make `/nb` look like a duplicate of the root (`og:url` stays `https://merqli.com`). In this milestone:
+
+- Prerender every public page (`/en/...`, `/nb/...`) so each has its own static HTML head.
+- Per-language canonical URLs: each page's canonical points at itself (e.g. `https://merqli.com/nb/pricing`), never at the root or another language.
+- `hreflang` alternates on every page: `en`, `nb` and `x-default` (default = `/en`), reciprocal across the language pair.
+- Per-page `og:url`, title and description; sitemap listing both languages.
+- Also here: fix the mobile header (nav currently wraps to a second row under 400 px) and run the screen-reader pass from CLAUDE.md.
+
 ### Milestone 9 — MCP server (detail)
 
 Expose as MCP tools: connect provider, create product/price, register webhook, generate handler, check status, switch provider, check revenue limit. Implemented as a thin layer over the same functions the CLI calls (a shared `merqli.core` module); CLI and MCP must not contain separate business logic. Secrets are read from the local environment and never returned in tool output. Ship install instructions for Claude Code (`claude mcp add ...`) and config snippets for Cursor, Windsurf and Codex.

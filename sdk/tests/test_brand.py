@@ -59,8 +59,10 @@ def test_logos_are_outlined_with_no_font_dependency() -> None:
     assert "#F7F4EE" in (PUBLIC / "logo-horizontal-on-dark.svg").read_text(encoding="utf-8")
 
 
-def test_head_tags_point_at_merqli_com() -> None:
+def test_head_tags() -> None:
     html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
-    assert 'rel="canonical" href="https://merqli.com"' in html
     assert 'property="og:url" content="https://merqli.com"' in html
     assert 'name="theme-color" content="#0F766E"' in html
+    # A single site-wide canonical would make /nb look like a duplicate of the root.
+    # Per-language canonicals + hreflang arrive with prerendering (see docs/MILESTONES.md, M12).
+    assert 'rel="canonical"' not in html
