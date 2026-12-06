@@ -26,7 +26,7 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | # | Milestone | Status |
 |---|---|---|
 | 0 | Scaffold and design shell | done |
-| 1 | SDK types | |
+| 1 | SDK types | done |
 | 2 | Webhook crypto + testing provider (Stripe, Standard Webhooks, Freemius, Paddle) | |
 | 3 | Dodo adapter | |
 | 4 | Stripe adapter (restricted keys + OAuth Connect) | |

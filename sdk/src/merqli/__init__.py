@@ -1,5 +1,97 @@
-"""Merqli: one Python API for indie-founder billing."""
+"""Merqli: one Python API for indie-founder billing.
+
+Core types only (Milestone 1): money, normalized models, subscription status, capabilities,
+typed errors and the provider protocol. No network calls and no adapters yet.
+"""
+
+from merqli.capabilities import (
+    FEATURES,
+    SELLER_OF_RECORD_BY_PROVIDER,
+    Capabilities,
+)
+from merqli.errors import (
+    AuthError,
+    CurrencyMismatchError,
+    MerqliError,
+    NotFoundError,
+    ProviderError,
+    RateLimitedError,
+    UnsupportedError,
+    ValidationError,
+)
+from merqli.money import Money, currency_exponent
+from merqli.provider import REQUIRED_CAPABILITY, Provider, ensure_supported
+from merqli.types import (
+    EVENT_TYPES,
+    SUBSCRIPTION_STATUSES,
+    AmountBreakdown,
+    Checkout,
+    CheckoutRequest,
+    Customer,
+    Entitlement,
+    EventType,
+    License,
+    Order,
+    Page,
+    PortalSession,
+    Price,
+    PriceCreate,
+    Product,
+    ProductCreate,
+    ProviderName,
+    Refund,
+    SellerOfRecord,
+    Subscription,
+    SubscriptionStatus,
+    WebhookEndpoint,
+    WebhookEvent,
+    can_transition,
+    idempotency_key_for,
+)
 
 __version__ = "0.0.1"
 
-__all__ = ["__version__"]
+__all__ = [
+    "EVENT_TYPES",
+    "FEATURES",
+    "REQUIRED_CAPABILITY",
+    "SELLER_OF_RECORD_BY_PROVIDER",
+    "SUBSCRIPTION_STATUSES",
+    "AmountBreakdown",
+    "AuthError",
+    "Capabilities",
+    "Checkout",
+    "CheckoutRequest",
+    "CurrencyMismatchError",
+    "Customer",
+    "Entitlement",
+    "EventType",
+    "License",
+    "MerqliError",
+    "Money",
+    "NotFoundError",
+    "Order",
+    "Page",
+    "PortalSession",
+    "Price",
+    "PriceCreate",
+    "Product",
+    "ProductCreate",
+    "Provider",
+    "ProviderError",
+    "ProviderName",
+    "RateLimitedError",
+    "Refund",
+    "SellerOfRecord",
+    "Subscription",
+    "SubscriptionStatus",
+    "UnsupportedError",
+    "ValidationError",
+    "WebhookEndpoint",
+    "WebhookEvent",
+    "__version__",
+    "can_transition",
+    "currency_exponent",
+    "ensure_supported",
+    "idempotency_key_for",
+]
