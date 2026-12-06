@@ -39,11 +39,11 @@ p {
   margin: 0 0 var(--space-4);
 }
 a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-underline-offset: 3px;
 }
 a:hover {
-  color: var(--accent-hover);
+  color: var(--accent-text-hover);
 }
 code {
   font-family: var(--font-mono);
@@ -112,26 +112,49 @@ main {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  font-weight: 700;
-  font-size: var(--fs-18);
-  letter-spacing: -0.02em;
-  color: var(--text);
   text-decoration: none;
 }
-.brand:hover {
-  color: var(--text);
+/* Logo: three <img>s with fixed width/height (no layout shift); CSS picks one.
+   Light theme -> dark ink wordmark; dark theme (explicit or system) -> paper wordmark;
+   under 400px -> icon only. */
+.logo {
+  display: block;
+  flex: none;
+  height: 32px;
 }
-.brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  display: grid;
-  place-items: center;
-  font-size: var(--fs-14);
-  font-weight: 700;
+.logo-light,
+.logo-dark {
+  width: 108px;
+}
+.logo-icon {
+  display: none;
+  width: 32px;
+}
+.logo-dark {
+  display: none;
+}
+[data-theme="dark"] .logo-light {
+  display: none;
+}
+[data-theme="dark"] .logo-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .logo-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .logo-dark {
+    display: block;
+  }
+}
+@media (max-width: 399.98px) {
+  .logo-light,
+  .logo-dark {
+    display: none !important;
+  }
+  .logo-icon {
+    display: block !important;
+  }
 }
 .nav {
   display: flex;
@@ -254,7 +277,7 @@ main {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--space-3);
 }
 .badge {

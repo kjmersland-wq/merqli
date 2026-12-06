@@ -21,11 +21,16 @@ export function Layout() {
       </a>
       <header className="site-header">
         <div className="container">
-          <Link className="brand" to={`/${lang}`}>
-            <span className="brand-mark" aria-hidden="true">
-              M
-            </span>
-            {t("app.name")}
+          <Link className="brand" to={`/${lang}`} aria-label={t("app.name")}>
+            <img className="logo logo-light" src="/logo-horizontal.svg" width="108" height="32" alt="" />
+            <img
+              className="logo logo-dark"
+              src="/logo-horizontal-on-dark.svg"
+              width="108"
+              height="32"
+              alt=""
+            />
+            <img className="logo logo-icon" src="/icon-square.svg" width="32" height="32" alt="" />
           </Link>
           <nav className="nav" aria-label={t("nav.menu")}>
             <NavLink to={`/${lang}`} end>

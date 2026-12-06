@@ -113,13 +113,15 @@ Exposes: connect provider, create product/price, register webhook, generate hand
 
 ## Web app and design system
 
-Audience: solo founders. The UI must feel **calm, premium, and clear** — closer to a well-set document than to a crowded SaaS dashboard. Whitespace is a feature. One accent color. No decorative gradients, no generic indigo-on-white Tailwind default look, no fake testimonials.
+Audience: solo founders. The UI must feel **calm, premium, and clear** — closer to a well-set document than to a crowded SaaS dashboard. Whitespace is a feature. One accent color. No decorative gradients, no generic Tailwind-default look, no fake testimonials.
 
 ### Visual tokens
 
-**Color (light):** page `#F6F1E8`, surface `#FFFDF8`, text `#14110D`, muted `#5C564C`, line `#E3D9C8`, accent `#1F6B5A`, accent-hover `#185548`, warning `#B45309`, danger `#B42318`, focus ring = accent.
+**Brand colours (fixed, exact):** teal `#0F766E`, ink `#14161A`, paper `#F7F4EE`, white `#FFFFFF`. Logo and favicon sources live in `brand/` (never redraw the mark; regenerate derived files with `brand/build.py`). They appear in `web/src/styles/tokens.css` as `--brand-teal`, `--brand-ink`, `--brand-paper`, `--brand-white`.
 
-**Color (dark):** page `#0E0F0C`, surface `#181A16`, text `#F3EEE4`, muted `#A39C90`, line `#2A2C27`, accent `#3D9B84`.
+**Color (light):** page = paper, surface = white, text = ink, accent = teal (accent-hover `#0B5E58`), muted `#565B64`, line `#E2DDD1`, warning `#92400E`, danger `#B42318`, focus ring = teal.
+
+**Color (dark):** page = ink, surface `#1B1E23`, text = paper, muted `#A3A9B3`, line `#2C3138`. Filled accent surfaces keep the exact teal with white text (5.47:1). Teal text on ink is only 3.3:1, so links and small accent text use `--accent-text` `#3DB8AC` (7.5:1) in dark mode.
 
 **Type:** headings — [Fraunces](https://fonts.google.com/specimen/Fraunces) (optical size, not italic everywhere). Body/UI — [Inter](https://rsms.me/inter/) or Geist if we vendor it. Numbers for money: `font-variant-numeric: tabular-nums`. Code and IDs: a monospaced font (Geist Mono or IBM Plex Mono), 13–14px.
 

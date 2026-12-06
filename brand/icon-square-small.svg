@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Merqli">
+  <rect width="128" height="128" rx="28.16" ry="28.16" fill="#0F766E"/>
+  <g stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path stroke-width="16" d="M 24,88 V 60 A 20 20 0 0 1 64,60 A 20 20 0 0 1 104,60 V 88"/>
+    <path stroke-width="16" d="M 64,60 V 88"/>
+  </g>
+</svg>
