@@ -28,7 +28,7 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | 0 | Scaffold and design shell | done |
 | 1 | SDK types | done |
 | 2 | Webhook crypto + testing provider (Stripe, Standard Webhooks, Freemius, Paddle) | done |
-| 2.5 | **Match & Ready**: paste a URL, 3 taps, see which providers accept you, the best fit, site readiness and a fix list (Free tier, no account) | in progress |
+| 2.5 | **Match & Ready**: paste a URL, 3 taps, see which providers accept you, the best fit, site readiness and a fix list (Free tier, no account) | done (Worker run unverified) |
 | 3 | Dodo adapter | |
 | 4 | Stripe adapter (restricted keys + OAuth Connect) | |
 | 5 | Freemius adapter | |

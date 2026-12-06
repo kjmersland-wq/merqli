@@ -117,7 +117,9 @@ def readiness(scan: ScanResult, provider_id: str, data: ProviderData | None = No
     attention = sum(1 for i in counted if i.status == "attention")
     unverified = sum(1 for i in counted if i.status == "unverified")
     verdict: Verdict
-    if blocked:
+    if not counted:
+        verdict = "unverified"
+    elif blocked:
         verdict = "blocked"
     elif attention:
         verdict = "almost"

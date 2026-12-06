@@ -14,6 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
+from merqli.core.check import build_report
 from merqli.match import Answers, Recommendation, recommend
 from merqli.scan import scan_stream
 
@@ -24,6 +25,8 @@ RETRY_AFTER_SECONDS = 10
 
 class ScanRequest(BaseModel):
     url: str = Field(min_length=1, max_length=2048)
+    answers: Answers | None = None
+    """When given, a final ``report`` event carries readiness and fixes for those answers."""
 
 
 def _env(request: Request) -> Any:
@@ -114,6 +117,10 @@ async def scan(body: ScanRequest, request: Request) -> Response:
             allow_private=bool(getattr(state, "allow_private", False)),
         ):
             yield f"event: {event.kind}\ndata: {event.model_dump_json()}\n\n"
+            result = event.result
+            if event.kind == "done" and result is not None and not result.error and body.answers:
+                report = build_report(body.answers, result)
+                yield f"event: report\ndata: {report.model_dump_json()}\n\n"
 
     return StreamingResponse(
         events(),

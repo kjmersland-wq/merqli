@@ -7,6 +7,7 @@ import { Home } from "./pages/Home";
 import { Legal } from "./pages/Legal";
 import { SignIn } from "./pages/SignIn";
 import { Pricing } from "./pages/Pricing";
+import { Start } from "./pages/Start";
 import { Stub } from "./pages/Stub";
 
 // Dev-only style guide. In production builds the route and the module are removed.
@@ -34,6 +35,7 @@ function LangRoutes() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="start" element={<Start />} />
           <Route path="pricing" element={<Pricing />} />
           <Route path="docs" element={<Stub name="docs" />} />
           <Route path="legal" element={<Legal />} />

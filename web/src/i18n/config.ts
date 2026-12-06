@@ -1,12 +1,15 @@
 import en from "../../../locales/en.json";
 import nb from "../../../locales/nb.json";
+// Match, scan, fix and report strings are shared with the Python SDK/CLI (one copy of every text).
+import sdkEn from "../../../sdk/merqli/data/messages.en.json";
+import sdkNb from "../../../sdk/merqli/data/messages.nb.json";
 
 export type Messages = Record<string, string>;
 
 /** To add a language (e.g. Polish): drop locales/pl.json and add one line here. */
 export const LOCALES = {
-  en: en as Messages,
-  nb: nb as Messages,
+  en: { ...sdkEn, ...en } as Messages,
+  nb: { ...sdkNb, ...nb } as Messages,
 } as const;
 
 export type Lang = keyof typeof LOCALES;

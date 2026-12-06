@@ -1,0 +1,2034 @@
+{
+ "events": [
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": null,
+      "url": "https://acme.test/"
+     }
+    ],
+    "id": "live_public",
+    "message_key": "scan.check.live_public.ok",
+    "params": {
+     "status": "200"
+    },
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": null,
+      "url": "https://acme.test/"
+     }
+    ],
+    "id": "https",
+    "message_key": "scan.check.https.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {
+     "load_ms": "0"
+    },
+    "evidence": [],
+    "id": "loads_fast",
+    "message_key": "scan.check.loads_fast.ok",
+    "params": {
+     "ms": "0"
+    },
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [],
+    "id": "not_bot_blocked",
+    "message_key": "scan.check.not_bot_blocked.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [],
+    "id": "own_domain",
+    "message_key": "scan.check.own_domain.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [],
+    "id": "parked_or_coming_soon",
+    "message_key": "scan.check.parked_or_coming_soon.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [],
+    "id": "not_login_wall",
+    "message_key": "scan.check.not_login_wall.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": null,
+      "url": "https://acme.test/terms"
+     }
+    ],
+    "id": "terms",
+    "message_key": "scan.check.terms.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": null,
+      "url": "https://acme.test/privacy"
+     }
+    ],
+    "id": "privacy",
+    "message_key": "scan.check.privacy.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [],
+    "id": "refund_cancellation",
+    "message_key": "scan.check.refund_cancellation.missing",
+    "params": {},
+    "status": "fail"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": "in sync across devices. Plans start at $29 USD per year. support@acme.test",
+      "url": "https://acme.test/"
+     }
+    ],
+    "id": "price_visible",
+    "message_key": "scan.check.price_visible.ok",
+    "params": {
+     "price": "$29"
+    },
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": null,
+      "url": "https://acme.test/"
+     }
+    ],
+    "id": "currency_clear",
+    "message_key": "scan.check.currency_clear.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {
+     "methods": "email"
+    },
+    "evidence": [
+     {
+      "snippet": null,
+      "url": "https://acme.test/"
+     }
+    ],
+    "id": "contact",
+    "message_key": "scan.check.contact.ok",
+    "params": {
+     "methods": "email"
+    },
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": "support@acme.test",
+      "url": "https://acme.test/"
+     }
+    ],
+    "id": "support_email_same_domain",
+    "message_key": "scan.check.support_email_same_domain.ok",
+    "params": {
+     "domain": "acme.test"
+    },
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": "Acme Notes keeps your team's notes in sync across every device you own.",
+      "url": "https://acme.test/"
+     }
+    ],
+    "id": "product_description",
+    "message_key": "scan.check.product_description.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {
+     "providers_named": "paddle"
+    },
+    "evidence": [
+     {
+      "snippet": "r process is conducted by our online reseller and Merchant of Record, Paddle.com Market Limited. This document sets ou",
+      "url": "https://acme.test/terms"
+     }
+    ],
+    "id": "mor_clause",
+    "message_key": "scan.check.mor_clause.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [
+     {
+      "snippet": "These terms are an agreement between you and Acme AS. Our order process is conducted by our online res",
+      "url": "https://acme.test/terms"
+     }
+    ],
+    "id": "legal_name_in_terms",
+    "message_key": "scan.check.legal_name_in_terms.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": {
+    "data": {},
+    "evidence": [],
+    "id": "placeholder_text",
+    "message_key": "scan.check.placeholder_text.ok",
+    "params": {},
+    "status": "pass"
+   },
+   "kind": "check",
+   "result": null
+  },
+  {
+   "check": null,
+   "kind": "done",
+   "result": {
+    "checks": [
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": null,
+        "url": "https://acme.test/"
+       }
+      ],
+      "id": "live_public",
+      "message_key": "scan.check.live_public.ok",
+      "params": {
+       "status": "200"
+      },
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": null,
+        "url": "https://acme.test/"
+       }
+      ],
+      "id": "https",
+      "message_key": "scan.check.https.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {
+       "load_ms": "0"
+      },
+      "evidence": [],
+      "id": "loads_fast",
+      "message_key": "scan.check.loads_fast.ok",
+      "params": {
+       "ms": "0"
+      },
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [],
+      "id": "not_bot_blocked",
+      "message_key": "scan.check.not_bot_blocked.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [],
+      "id": "not_login_wall",
+      "message_key": "scan.check.not_login_wall.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [],
+      "id": "parked_or_coming_soon",
+      "message_key": "scan.check.parked_or_coming_soon.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [],
+      "id": "own_domain",
+      "message_key": "scan.check.own_domain.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": null,
+        "url": "https://acme.test/terms"
+       }
+      ],
+      "id": "terms",
+      "message_key": "scan.check.terms.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": null,
+        "url": "https://acme.test/privacy"
+       }
+      ],
+      "id": "privacy",
+      "message_key": "scan.check.privacy.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [],
+      "id": "refund_cancellation",
+      "message_key": "scan.check.refund_cancellation.missing",
+      "params": {},
+      "status": "fail"
+     },
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": "in sync across devices. Plans start at $29 USD per year. support@acme.test",
+        "url": "https://acme.test/"
+       }
+      ],
+      "id": "price_visible",
+      "message_key": "scan.check.price_visible.ok",
+      "params": {
+       "price": "$29"
+      },
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": null,
+        "url": "https://acme.test/"
+       }
+      ],
+      "id": "currency_clear",
+      "message_key": "scan.check.currency_clear.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {
+       "methods": "email"
+      },
+      "evidence": [
+       {
+        "snippet": null,
+        "url": "https://acme.test/"
+       }
+      ],
+      "id": "contact",
+      "message_key": "scan.check.contact.ok",
+      "params": {
+       "methods": "email"
+      },
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": "support@acme.test",
+        "url": "https://acme.test/"
+       }
+      ],
+      "id": "support_email_same_domain",
+      "message_key": "scan.check.support_email_same_domain.ok",
+      "params": {
+       "domain": "acme.test"
+      },
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": "Acme Notes keeps your team's notes in sync across every device you own.",
+        "url": "https://acme.test/"
+       }
+      ],
+      "id": "product_description",
+      "message_key": "scan.check.product_description.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {
+       "providers_named": "paddle"
+      },
+      "evidence": [
+       {
+        "snippet": "r process is conducted by our online reseller and Merchant of Record, Paddle.com Market Limited. This document sets ou",
+        "url": "https://acme.test/terms"
+       }
+      ],
+      "id": "mor_clause",
+      "message_key": "scan.check.mor_clause.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [
+       {
+        "snippet": "These terms are an agreement between you and Acme AS. Our order process is conducted by our online res",
+        "url": "https://acme.test/terms"
+       }
+      ],
+      "id": "legal_name_in_terms",
+      "message_key": "scan.check.legal_name_in_terms.ok",
+      "params": {},
+      "status": "pass"
+     },
+     {
+      "data": {},
+      "evidence": [],
+      "id": "placeholder_text",
+      "message_key": "scan.check.placeholder_text.ok",
+      "params": {},
+      "status": "pass"
+     }
+    ],
+    "elapsed_ms": 2,
+    "error": null,
+    "final_url": "https://acme.test/",
+    "pages": [
+     "https://acme.test/",
+     "https://acme.test/terms",
+     "https://acme.test/privacy",
+     "https://acme.test/pricing",
+     "https://acme.test/contact"
+    ],
+    "spa_shell": false,
+    "url": "https://acme.test/"
+   }
+  }
+ ],
+ "report": {
+  "fixes": [
+   {
+    "blocks": [
+     "dodo",
+     "paddle"
+    ],
+    "check_id": "refund_cancellation",
+    "checklist_keys": [
+     "fix.checklist.refund_cancellation.window",
+     "fix.checklist.refund_cancellation.how",
+     "fix.checklist.refund_cancellation.subscription",
+     "fix.checklist.refund_cancellation.contact"
+    ],
+    "copy_text": null,
+    "evidence": [],
+    "message_key": "fix.refund_cancellation",
+    "params": {
+     "provider": "Dodo Payments",
+     "user_agent": "Merqli-ReadinessCheck/1.0 (+https://merqli.com/bot)"
+    },
+    "severity": "blocker",
+    "source_url": "https://docs.dodopayments.com/miscellaneous/verification-process",
+    "title_key": "scan.check.refund_cancellation.title"
+   }
+  ],
+  "readiness": [
+   {
+    "blocked": 1,
+    "items": [
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "live_public",
+        "message_key": "scan.check.live_public.ok",
+        "params": {
+         "status": "200"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "live_public",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "in sync across devices. Plans start at $29 USD per year. support@acme.test",
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "price_visible",
+        "message_key": "scan.check.price_visible.ok",
+        "params": {
+         "price": "$29"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Include billing interval for subscriptions",
+      "params": {},
+      "requirement": "price_visible",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/terms"
+         }
+        ],
+        "id": "terms",
+        "message_key": "scan.check.terms.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "terms",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/privacy"
+         }
+        ],
+        "id": "privacy",
+        "message_key": "scan.check.privacy.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "privacy",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [],
+        "id": "refund_cancellation",
+        "message_key": "scan.check.refund_cancellation.missing",
+        "params": {},
+        "status": "fail"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "refund_cancellation",
+      "status": "blocked"
+     },
+     {
+      "checks": [
+       {
+        "data": {
+         "methods": "email"
+        },
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "contact",
+        "message_key": "scan.check.contact.ok",
+        "params": {
+         "methods": "email"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Monitored support email or contact form",
+      "params": {},
+      "requirement": "contact",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [],
+        "id": "not_login_wall",
+        "message_key": "scan.check.not_login_wall.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "not_login_wall",
+      "status": "ready"
+     },
+     {
+      "checks": [],
+      "copy_text": null,
+      "level": "manual",
+      "message_key": "readiness.manual.matches_application",
+      "note": "Description, price and delivery on site must match your application form",
+      "params": {},
+      "requirement": "matches_application",
+      "status": "manual"
+     }
+    ],
+    "provider_id": "dodo",
+    "provider_name": "Dodo Payments",
+    "ready": 6,
+    "source_url": "https://docs.dodopayments.com/miscellaneous/verification-process",
+    "total": 7,
+    "verdict": "blocked",
+    "verified_at": "2026-12-06"
+   },
+   {
+    "blocked": 0,
+    "items": [
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "live_public",
+        "message_key": "scan.check.live_public.ok",
+        "params": {
+         "status": "200"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "live_public",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [],
+        "id": "own_domain",
+        "message_key": "scan.check.own_domain.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Rejected: *.vercel.app, *.netlify.app, *.github.io, *.pages.dev, *.workers.dev, Notion, Google Sites, social profiles, Gumroad/Payhip/Whop pages, GitHub repos",
+      "params": {},
+      "requirement": "own_domain",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/terms"
+         }
+        ],
+        "id": "terms",
+        "message_key": "scan.check.terms.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "terms",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/privacy"
+         }
+        ],
+        "id": "privacy",
+        "message_key": "scan.check.privacy.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "privacy",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "in sync across devices. Plans start at $29 USD per year. support@acme.test",
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "price_visible",
+        "message_key": "scan.check.price_visible.ok",
+        "params": {
+         "price": "$29"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "price_visible",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "Acme Notes keeps your team's notes in sync across every device you own.",
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "product_description",
+        "message_key": "scan.check.product_description.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "product_description",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "support@acme.test",
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "support_email_same_domain",
+        "message_key": "scan.check.support_email_same_domain.ok",
+        "params": {
+         "domain": "acme.test"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Email in your Creem business details must match the site",
+      "params": {},
+      "requirement": "support_email_same_domain",
+      "status": "ready"
+     },
+     {
+      "checks": [],
+      "copy_text": null,
+      "level": "manual",
+      "message_key": "readiness.manual.no_fake_social_proof",
+      "note": null,
+      "params": {},
+      "requirement": "no_fake_social_proof",
+      "status": "manual"
+     }
+    ],
+    "provider_id": "creem",
+    "provider_name": "Creem",
+    "ready": 7,
+    "source_url": "https://docs.creem.io/merchant-of-record/account-reviews/account-reviews",
+    "total": 7,
+    "verdict": "ready",
+    "verified_at": "2026-12-06"
+   },
+   {
+    "blocked": 0,
+    "items": [],
+    "provider_id": "freemius",
+    "provider_name": "Freemius",
+    "ready": 0,
+    "source_url": "https://freemius.com/help/documentation/selling-with-freemius/verification/",
+    "total": 0,
+    "verdict": "unverified",
+    "verified_at": "2026-12-06"
+   },
+   {
+    "blocked": 1,
+    "items": [
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "live_public",
+        "message_key": "scan.check.live_public.ok",
+        "params": {
+         "status": "200"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "live_public",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "https",
+        "message_key": "scan.check.https.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "recommended",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "https",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "Acme Notes keeps your team's notes in sync across every device you own.",
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "product_description",
+        "message_key": "scan.check.product_description.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "product_description",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "in sync across devices. Plans start at $29 USD per year. support@acme.test",
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "price_visible",
+        "message_key": "scan.check.price_visible.ok",
+        "params": {
+         "price": "$29"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Must match your Paddle catalog",
+      "params": {},
+      "requirement": "price_visible",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/terms"
+         }
+        ],
+        "id": "terms",
+        "message_key": "scan.check.terms.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "terms",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/privacy"
+         }
+        ],
+        "id": "privacy",
+        "message_key": "scan.check.privacy.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "privacy",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [],
+        "id": "refund_cancellation",
+        "message_key": "scan.check.refund_cancellation.missing",
+        "params": {},
+        "status": "fail"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Refund window 14-90 days; 'all sales are final' is typically rejected; 30 days recommended",
+      "params": {},
+      "requirement": "refund_cancellation",
+      "status": "blocked"
+     },
+     {
+      "checks": [
+       {
+        "data": {
+         "methods": "email"
+        },
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "contact",
+        "message_key": "scan.check.contact.ok",
+        "params": {
+         "methods": "email"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Reachable within 2 clicks from homepage; email and phone recommended",
+      "params": {},
+      "requirement": "contact",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {
+         "providers_named": "paddle"
+        },
+        "evidence": [
+         {
+          "snippet": "r process is conducted by our online reseller and Merchant of Record, Paddle.com Market Limited. This document sets ou",
+          "url": "https://acme.test/terms"
+         }
+        ],
+        "id": "mor_clause",
+        "message_key": "scan.check.mor_clause.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Terms must name Paddle.com as Merchant of Record",
+      "params": {},
+      "requirement": "mor_clause",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "These terms are an agreement between you and Acme AS. Our order process is conducted by our online res",
+          "url": "https://acme.test/terms"
+         }
+        ],
+        "id": "legal_name_in_terms",
+        "message_key": "scan.check.legal_name_in_terms.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "legal_name_in_terms",
+      "status": "ready"
+     },
+     {
+      "checks": [],
+      "copy_text": null,
+      "level": "manual",
+      "message_key": "readiness.manual.domain_approval",
+      "note": "Paddle approves each checkout domain",
+      "params": {},
+      "requirement": "domain_approval",
+      "status": "manual"
+     }
+    ],
+    "provider_id": "paddle",
+    "provider_name": "Paddle",
+    "ready": 9,
+    "source_url": "https://developer.paddle.com/build/go-live-checklist",
+    "total": 10,
+    "verdict": "blocked",
+    "verified_at": "2026-12-06"
+   },
+   {
+    "blocked": 0,
+    "items": [
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": null,
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "https",
+        "message_key": "scan.check.https.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "https",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {
+         "load_ms": "0"
+        },
+        "evidence": [],
+        "id": "loads_fast",
+        "message_key": "scan.check.loads_fast.ok",
+        "params": {
+         "ms": "0"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Polar must load the page within 5 seconds",
+      "params": {},
+      "requirement": "loads_fast",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [],
+        "id": "not_bot_blocked",
+        "message_key": "scan.check.not_bot_blocked.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "Cloudflare/Vercel bot challenges cause 'could not reach this URL'. Allow user agent 'Polar/1.0 (+https://polar.sh)'",
+      "params": {},
+      "requirement": "not_bot_blocked",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [],
+        "id": "not_login_wall",
+        "message_key": "scan.check.not_login_wall.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "No login, password, coming-soon or IP allowlist",
+      "params": {},
+      "requirement": "not_login_wall",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "Acme Notes keeps your team's notes in sync across every device you own.",
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "product_description",
+        "message_key": "scan.check.product_description.ok",
+        "params": {},
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "required",
+      "message_key": null,
+      "note": "At least 30 characters",
+      "params": {},
+      "requirement": "product_description",
+      "status": "ready"
+     },
+     {
+      "checks": [
+       {
+        "data": {},
+        "evidence": [
+         {
+          "snippet": "support@acme.test",
+          "url": "https://acme.test/"
+         }
+        ],
+        "id": "support_email_same_domain",
+        "message_key": "scan.check.support_email_same_domain.ok",
+        "params": {
+         "domain": "acme.test"
+        },
+        "status": "pass"
+       }
+      ],
+      "copy_text": null,
+      "level": "recommended",
+      "message_key": null,
+      "note": null,
+      "params": {},
+      "requirement": "support_email_same_domain",
+      "status": "ready"
+     }
+    ],
+    "provider_id": "polar",
+    "provider_name": "Polar",
+    "ready": 6,
+    "source_url": "https://polar.sh/docs/merchant-of-record/review-checklist",
+    "total": 6,
+    "verdict": "ready",
+    "verified_at": "2026-12-06"
+   }
+  ],
+  "recommendation": {
+   "answers": {
+    "billing": "both",
+    "country": "PL",
+    "currency": "usd",
+    "entity": "individual",
+    "needs_license_keys": false,
+    "price_minor": 2900,
+    "sells": [
+     "saas"
+    ],
+    "wants_mor": true
+   },
+   "best": "dodo",
+   "excluded": [
+    {
+     "name": "Lemon Squeezy",
+     "provider_id": "lemon_squeezy",
+     "reason": "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027.",
+     "source": "https://docs.lemonsqueezy.com/migration"
+    }
+   ],
+   "main": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 156,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2744,
+       "currency": "usd"
+      }
+     },
+     "fit": 86,
+     "main_reason": null,
+     "name": "Dodo Payments",
+     "provider_id": "dodo",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:156:usd",
+        "keep": "money:2744:usd"
+       },
+       "points": 29,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://dodopayments.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      }
+     ],
+     "review_time": "1-3 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 153,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2747,
+       "currency": "usd"
+      }
+     },
+     "fit": 85,
+     "main_reason": null,
+     "name": "Creem",
+     "provider_id": "creem",
+     "reasons": [
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:153:usd",
+        "keep": "money:2747:usd"
+       },
+       "points": 30,
+       "source_url": "https://www.creem.io/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.creem.io/pricing"
+      }
+     ],
+     "review_time": "1-2 business days",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "eligible",
+     "verify_url": null
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 160,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2740,
+       "currency": "usd"
+      }
+     },
+     "fit": 71,
+     "main_reason": null,
+     "name": "Freemius",
+     "provider_id": "freemius",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:160:usd",
+        "keep": "money:2740:usd"
+       },
+       "points": 29,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://freemius.com/pricing/"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://freemius.com/pricing/"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Paddle",
+     "provider_id": "paddle",
+     "reasons": [
+      {
+       "code": "country_check",
+       "message_key": "match.reason.country_check",
+       "params": {
+        "country": "PL"
+       },
+       "points": null,
+       "source_url": "https://www.paddle.com/help"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://www.paddle.com/pricing"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://www.paddle.com/help"
+    },
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": false,
+      "approximate_reason": null,
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 195,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2705,
+       "currency": "usd"
+      }
+     },
+     "fit": 66,
+     "main_reason": null,
+     "name": "Polar",
+     "provider_id": "polar",
+     "reasons": [
+      {
+       "code": "entity_check",
+       "message_key": "match.reason.entity_check",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+      },
+      {
+       "code": "fee_score",
+       "message_key": "match.score.fee",
+       "params": {
+        "fee": "money:195:usd",
+        "keep": "money:2705:usd"
+       },
+       "points": 24,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "feature_yes",
+       "message_key": "match.score.feature_yes",
+       "params": {
+        "feature": "t:match.feature.subscriptions"
+       },
+       "points": 5,
+       "source_url": "https://polar.sh/docs/merchant-of-record/fees"
+      },
+      {
+       "code": "adapter",
+       "message_key": "match.score.adapter_planned",
+       "params": {},
+       "points": 2,
+       "source_url": null
+      },
+      {
+       "code": "needs_check_penalty",
+       "message_key": "match.score.needs_check",
+       "params": {},
+       "points": -15,
+       "source_url": null
+      }
+     ],
+     "review_time": "Automatic review usually 1-2 minutes",
+     "role": "merchant_of_record",
+     "section": "main",
+     "status": "needs_check",
+     "verify_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+    }
+   ],
+   "not_available": [
+    {
+     "adapter_status": "planned",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 44,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2856,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "entity_no",
+      "message_key": "match.reason.entity_no",
+      "params": {
+       "entity": "t:match.entity.individual"
+      },
+      "points": null,
+      "source_url": "https://stripe.com/en-pl/legal/ssa/pl"
+     },
+     "name": "Stripe",
+     "provider_id": "stripe",
+     "reasons": [
+      {
+       "code": "entity_no",
+       "message_key": "match.reason.entity_no",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://stripe.com/en-pl/legal/ssa/pl"
+      }
+     ],
+     "review_time": null,
+     "role": "processor",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://stripe.com/en-pl/legal/ssa/pl"
+    },
+    {
+     "adapter_status": "none",
+     "fee": {
+      "approximate": true,
+      "approximate_reason": "fixed_local",
+      "customer_pays": {
+       "amount": 2900,
+       "currency": "usd"
+      },
+      "provider_fee": {
+       "amount": 145,
+       "currency": "usd"
+      },
+      "you_keep": {
+       "amount": 2755,
+       "currency": "usd"
+      }
+     },
+     "fit": null,
+     "main_reason": {
+      "code": "entity_no",
+      "message_key": "match.reason.entity_no",
+      "params": {
+       "entity": "t:match.entity.individual"
+      },
+      "points": null,
+      "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+     },
+     "name": "Stripe Managed Payments",
+     "provider_id": "stripe_managed_payments",
+     "reasons": [
+      {
+       "code": "entity_no",
+       "message_key": "match.reason.entity_no",
+       "params": {
+        "entity": "t:match.entity.individual"
+       },
+       "points": null,
+       "source_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+      }
+     ],
+     "review_time": null,
+     "role": "merchant_of_record",
+     "section": "not_available",
+     "status": "not_eligible",
+     "verify_url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+    }
+   ],
+   "self_vat": [],
+   "verified_at": "2026-12-06"
+  },
+  "scan": {
+   "checks": [
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": null,
+       "url": "https://acme.test/"
+      }
+     ],
+     "id": "live_public",
+     "message_key": "scan.check.live_public.ok",
+     "params": {
+      "status": "200"
+     },
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": null,
+       "url": "https://acme.test/"
+      }
+     ],
+     "id": "https",
+     "message_key": "scan.check.https.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {
+      "load_ms": "0"
+     },
+     "evidence": [],
+     "id": "loads_fast",
+     "message_key": "scan.check.loads_fast.ok",
+     "params": {
+      "ms": "0"
+     },
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [],
+     "id": "not_bot_blocked",
+     "message_key": "scan.check.not_bot_blocked.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [],
+     "id": "not_login_wall",
+     "message_key": "scan.check.not_login_wall.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [],
+     "id": "parked_or_coming_soon",
+     "message_key": "scan.check.parked_or_coming_soon.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [],
+     "id": "own_domain",
+     "message_key": "scan.check.own_domain.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": null,
+       "url": "https://acme.test/terms"
+      }
+     ],
+     "id": "terms",
+     "message_key": "scan.check.terms.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": null,
+       "url": "https://acme.test/privacy"
+      }
+     ],
+     "id": "privacy",
+     "message_key": "scan.check.privacy.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [],
+     "id": "refund_cancellation",
+     "message_key": "scan.check.refund_cancellation.missing",
+     "params": {},
+     "status": "fail"
+    },
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": "in sync across devices. Plans start at $29 USD per year. support@acme.test",
+       "url": "https://acme.test/"
+      }
+     ],
+     "id": "price_visible",
+     "message_key": "scan.check.price_visible.ok",
+     "params": {
+      "price": "$29"
+     },
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": null,
+       "url": "https://acme.test/"
+      }
+     ],
+     "id": "currency_clear",
+     "message_key": "scan.check.currency_clear.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {
+      "methods": "email"
+     },
+     "evidence": [
+      {
+       "snippet": null,
+       "url": "https://acme.test/"
+      }
+     ],
+     "id": "contact",
+     "message_key": "scan.check.contact.ok",
+     "params": {
+      "methods": "email"
+     },
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": "support@acme.test",
+       "url": "https://acme.test/"
+      }
+     ],
+     "id": "support_email_same_domain",
+     "message_key": "scan.check.support_email_same_domain.ok",
+     "params": {
+      "domain": "acme.test"
+     },
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": "Acme Notes keeps your team's notes in sync across every device you own.",
+       "url": "https://acme.test/"
+      }
+     ],
+     "id": "product_description",
+     "message_key": "scan.check.product_description.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {
+      "providers_named": "paddle"
+     },
+     "evidence": [
+      {
+       "snippet": "r process is conducted by our online reseller and Merchant of Record, Paddle.com Market Limited. This document sets ou",
+       "url": "https://acme.test/terms"
+      }
+     ],
+     "id": "mor_clause",
+     "message_key": "scan.check.mor_clause.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [
+      {
+       "snippet": "These terms are an agreement between you and Acme AS. Our order process is conducted by our online res",
+       "url": "https://acme.test/terms"
+      }
+     ],
+     "id": "legal_name_in_terms",
+     "message_key": "scan.check.legal_name_in_terms.ok",
+     "params": {},
+     "status": "pass"
+    },
+    {
+     "data": {},
+     "evidence": [],
+     "id": "placeholder_text",
+     "message_key": "scan.check.placeholder_text.ok",
+     "params": {},
+     "status": "pass"
+    }
+   ],
+   "elapsed_ms": 2,
+   "error": null,
+   "final_url": "https://acme.test/",
+   "pages": [
+    "https://acme.test/",
+    "https://acme.test/terms",
+    "https://acme.test/privacy",
+    "https://acme.test/pricing",
+    "https://acme.test/contact"
+   ],
+   "spa_shell": false,
+   "url": "https://acme.test/"
+  }
+ }
+}

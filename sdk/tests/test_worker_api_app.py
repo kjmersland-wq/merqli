@@ -73,6 +73,20 @@ def test_scan_streams_checks_then_done(api: Any) -> None:
     assert done["error"] is None and len(done["checks"]) == 18
 
 
+def test_scan_with_answers_ends_with_a_report(api: Any) -> None:
+    client = TestClient(api.app)
+    body = {
+        "url": "https://acme.test/",
+        "answers": {"country": "PL", "entity": "individual", "sells": ["saas"]},
+    }
+    events = api.parse_sse(client.post("/api/scan", json=body).text)
+    assert [k for k, _ in events][-2:] == ["done", "report"]
+    report = events[-1][1]
+    assert report["recommendation"]["best"] == "dodo"
+    assert report["fixes"][0]["check_id"] == "refund_cancellation"
+    assert {r["provider_id"] for r in report["readiness"]} >= {"dodo", "paddle"}
+
+
 def test_scan_refuses_private_targets(api: Any) -> None:
     client = TestClient(api.app)
     for url in ("http://127.0.0.1/", "http://169.254.169.254/", "https://acme.test:8443/"):

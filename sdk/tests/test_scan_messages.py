@@ -30,3 +30,14 @@ def test_languages_have_identical_keys_and_placeholders() -> None:
     assert set(en) == set(nb)
     for key in en:
         assert set(re.findall(r"\{(\w+)\}", en[key])) == set(re.findall(r"\{(\w+)\}", nb[key])), key
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_scan_error_code_has_a_message(lang: str) -> None:
+    import re
+    from pathlib import Path
+
+    source = (Path(__file__).resolve().parents[1] / "merqli" / "scan" / "ssrf.py").read_text()
+    codes = set(re.findall(r'UnsafeURLError\(\s*"([a-z_]+)"', source)) | {"internal"}
+    assert codes >= {"invalid_url", "bad_port", "blocked_address"}
+    assert [c for c in sorted(codes) if f"scan.error.{c}" not in catalog(lang)] == []

@@ -57,11 +57,13 @@ sdk/merqli/          # installable package (CLI included)
   providers/base.py  # Provider protocol
   providers/<name>/  # adapter + webhook mapping + tests fixtures
   testing.py         # in-memory provider + sign_webhook
+  match/             # provider rules (data/providers.yaml), fit scoring, fee math, readiness, fixes
+  scan/              # site readiness scanner (SSRF-safe fetch, 18 checks)
   compliance/        # pl_unregistered watcher
   establish/         # YAML loader + renderer
   core/              # shared functions: connect, create product/price, register webhook,
                      #   generate handler, status, switch provider, revenue limit
-  cli/               # typer front end over core: init, connect, limits, establish
+  cli/               # typer front end over core: init, connect, limits, establish, check
   mcp/               # MCP server front end over core (same functions, no extra logic)
 web/                 # Vite + React + TS, Cloudflare Pages
 worker/              # Python Worker / FastAPI ASGI: auth, API, webhooks

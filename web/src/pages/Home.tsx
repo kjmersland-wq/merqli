@@ -12,10 +12,10 @@ export function Home() {
         <h1>{t("home.title")}</h1>
         <p className="lead">{t("home.lead")}</p>
         <div className="cta-row">
-          <Link className="btn btn-primary" to={`/${lang}/pricing`}>
+          <Link className="btn btn-primary" to={`/${lang}/start`}>
             {t("home.cta.primary")}
           </Link>
-          <Link className="btn btn-secondary" to={`/${lang}/docs`}>
+          <Link className="btn btn-secondary" to={`/${lang}/pricing`}>
             {t("home.cta.secondary")}
           </Link>
         </div>
