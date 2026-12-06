@@ -49,7 +49,7 @@ def test_legal_notice_content_and_draft_marker() -> None:
         assert "Kościuszki 2 m. 6, 09-530 Gąbin" in data["legal.operator.body"]
         assert "mailto:hello@merqli.com" in data["legal.contact.body"]
         assert "Dodo Payments" in data["legal.payments.body"]
-        assert data["legal.draft"]
+        assert "legal.draft" not in data
     assert "private individual" in locale("en")["legal.status.body"]
     assert "privatperson" in locale("nb")["legal.status.body"]
 

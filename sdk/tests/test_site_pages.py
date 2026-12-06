@@ -126,3 +126,37 @@ def test_pages_use_no_hardcoded_price() -> None:
         for key, value in locale(lang).items():
             if key.startswith(("refund.", "terms.", "privacy.", "contact.")):
                 assert not re.search(r"[$€]\s?\d|\d\s?(USD|EUR|NOK)", value), key
+
+
+BANNED_ON_PUBLIC_PAGES = (
+    "draft",
+    "pending review",
+    "before launch",
+    "placeholder",
+    "utkast",
+    "venter på gjennomgang",
+    "før lansering",
+    "plassholder",
+    "coming soon",
+    "kommer snart",
+    "on their way",
+    "på vei",
+)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_marketing_and_legal_copy_does_not_call_itself_a_draft(lang: str) -> None:
+    for key, value in locale(lang).items():
+        if key.startswith(("legal.", "terms.", "privacy.", "refund.", "contact.", "docs.")) or (
+            key.startswith(("pricing.", "home.", "meta."))
+        ):
+            low = value.lower()
+            for word in BANNED_ON_PUBLIC_PAGES:
+                assert word not in low, (key, word)
+
+
+def test_api_base_is_one_rule() -> None:
+    api = (WEB / "src/start/api.ts").read_text()
+    assert "merqli-api.kjmersland.workers.dev" in api
+    assert "OWN_DOMAINS" not in api
+    assert "workers_dev" in (ROOT / "worker/api/wrangler.jsonc").read_text()

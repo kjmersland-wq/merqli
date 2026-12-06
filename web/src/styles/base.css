@@ -486,3 +486,14 @@ main {
   font-size: var(--fs-18);
   margin-bottom: var(--space-2);
 }
+
+.codeblock {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}

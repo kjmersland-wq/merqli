@@ -45,9 +45,6 @@ export function Pricing() {
         {t("pricing.note.keys")}
       </p>
       <p className="muted">{t("pricing.note.mor")}</p>
-      <p>
-        <span className="badge badge-warning">{t("pricing.placeholder")}</span>
-      </p>
     </>
   );
 }

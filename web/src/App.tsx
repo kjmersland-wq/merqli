@@ -4,11 +4,10 @@ import { Layout } from "./components/Layout";
 import { DEFAULT_LANG, isLang } from "./i18n/config";
 import { I18nProvider, useI18n } from "./i18n/I18nProvider";
 import { Home } from "./pages/Home";
-import { Contact, Legal, Privacy, Refund, Terms } from "./pages/Docs";
+import { Contact, DocsPage, Legal, Privacy, Refund, Terms } from "./pages/Docs";
 import { SignIn } from "./pages/SignIn";
 import { Pricing } from "./pages/Pricing";
 import { Start } from "./pages/Start";
-import { Stub } from "./pages/Stub";
 
 // Dev-only style guide. In production builds the route and the module are removed.
 const Design = import.meta.env.DEV
@@ -49,7 +48,7 @@ function LangRoutes() {
           <Route index element={<Home />} />
           <Route path="start" element={<Start />} />
           <Route path="pricing" element={<Pricing />} />
-          <Route path="docs" element={<Stub name="docs" />} />
+          <Route path="docs" element={<DocsPage />} />
           <Route path="legal" element={<Legal />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
