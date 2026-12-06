@@ -1,4 +1,5 @@
 import { useI18n } from "../i18n/I18nProvider";
+import { Freshness } from "./Freshness";
 import { providerData, type Provider, type ProviderMatch } from "../match";
 
 /** First link that is a real URL. A value of "check" means unverified, so it never wins. */
@@ -41,6 +42,7 @@ export function ConnectPanel({ match }: { match: ProviderMatch }) {
     <details className="connect-panel">
       <summary>{t("start.connect.toggle", { provider: provider.name })}</summary>
       <p>{t(lineKey, { provider: provider.name })}</p>
+      <Freshness providerId={provider.id} />
       <ul className="connect-links">
         {signup && (
           <li>

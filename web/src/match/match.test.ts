@@ -110,3 +110,27 @@ test("every key used by the tax UI exists in both languages", () => {
     assert.ok(N[key], `nb is missing ${key}`);
   }
 });
+
+test("freshness table matches Python and uses the 120 day limit", async () => {
+  const { isStale, daysSince, STALE_AFTER_DAYS } = await import("./freshness.ts");
+  assert.equal(STALE_AFTER_DAYS, 120);
+  const cases = read("freshness_cases.json") as {
+    verified_at: string;
+    today: string;
+    days: number;
+    stale: boolean;
+  }[];
+  for (const c of cases) {
+    const today = new Date(`${c.today}T12:00:00Z`);
+    assert.equal(daysSince(c.verified_at, today), c.days, `${c.verified_at} -> ${c.today}`);
+    assert.equal(isStale(c.verified_at, today), c.stale, `${c.verified_at} -> ${c.today}`);
+  }
+});
+
+test("freshness UI strings exist in both languages", () => {
+  const en = JSON.parse(readFileSync(new URL("../../../locales/en.json", import.meta.url), "utf8"));
+  const nb = JSON.parse(readFileSync(new URL("../../../locales/nb.json", import.meta.url), "utf8"));
+  for (const key of ["start.rules_checked", "start.stale", "start.stale.link"]) {
+    assert.ok(en[key] && nb[key], key);
+  }
+});

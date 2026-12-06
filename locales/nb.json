@@ -236,5 +236,8 @@
   "start.buyers": "Hvor kjøperne dine bor",
   "start.buyers.mostly_home_country": "Mest i eget land",
   "start.buyers.eu": "Mest i EU",
-  "start.buyers.worldwide": "Over hele verden"
+  "start.buyers.worldwide": "Over hele verden",
+  "start.rules_checked": "Regler sjekket {date}",
+  "start.stale": "Reglene kan være utdaterte. Sjekk hos leverandøren.",
+  "start.stale.link": "Åpne kilden hos leverandøren"
 }

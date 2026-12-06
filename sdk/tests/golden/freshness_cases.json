@@ -1,0 +1,7 @@
+[
+  {"verified_at": "2026-12-06", "today": "2026-12-06", "days": 0, "stale": false},
+  {"verified_at": "2026-12-06", "today": "2027-04-05", "days": 120, "stale": false},
+  {"verified_at": "2026-12-06", "today": "2027-04-06", "days": 121, "stale": true},
+  {"verified_at": "2026-01-31", "today": "2026-12-06", "days": 309, "stale": true},
+  {"verified_at": "2025-12-31", "today": "2026-04-30", "days": 120, "stale": false}
+]

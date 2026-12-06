@@ -21,6 +21,9 @@ jobs:
       - run: ruff format --check .
       - run: mypy sdk
       - run: python scripts/lint_copy.py
+      - name: Check provider rules freshness
+        run: python scripts/check_staleness.py
+        continue-on-error: true
       - run: pytest
 
   web:

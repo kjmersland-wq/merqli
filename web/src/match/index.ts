@@ -5,6 +5,7 @@ import type { AnswersInput, ProviderData, Recommendation } from "./types.ts";
 export * from "./types.ts";
 export { computeFee } from "./fees.ts";
 export { sourceFor } from "./engine.ts";
+export { STALE_AFTER_DAYS, daysSince, isStale } from "./freshness.ts";
 
 export const providerData = providers as unknown as ProviderData;
 

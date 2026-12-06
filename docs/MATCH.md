@@ -114,6 +114,17 @@ docs source and shows no test cards); `yes`/`no` are normalised after YAML 1.1 p
 capability line says "automated" only when the adapter exists and the API can create the webhook
 and product; otherwise "manual", or "coming soon" while the adapter is missing.
 
+## Freshness
+
+Each provider card and the Connect panel show "Rules checked <date>" from that provider's own
+`verified_at`, in the page language. After 120 days (`STALE_AFTER_DAYS`; exactly 120 is still fresh)
+a warning badge says the rules may be out of date and links to the provider's source. TypeScript
+(`web/src/match/freshness.ts`) and Python (`sdk/merqli/match/freshness.py`) take `today` as an
+input and share one test table (`sdk/tests/golden/freshness_cases.json`). `python
+scripts/check_staleness.py` prints `::warning::` annotations for stale providers and their connect
+blocks; CI runs it as a non-failing step, next to the existing pytest warning about inherited
+sources. The weekly watcher ([`WATCHER.md`](WATCHER.md)) tells you when a source page changed.
+
 ## Updating the rules
 
 1. Edit `providers.yaml`. Every rule group needs a source URL; a test fails without one, and warns
@@ -121,14 +132,17 @@ and product; otherwise "manual", or "coming soon" while the adapter is missing.
    120 days).
 2. Quote country codes (`"NO"`): bare `NO` is boolean false in YAML 1.1; the loader rejects it.
 3. Update `connect:` the same way; clear a `check` only after reading the provider's docs.
-4. `python scripts/export_web_data.py`, then `pytest` and `npm test` in `web/`. If scores change on
-   purpose, regenerate the golden snapshot and review the diff.
+4. `python scripts/export_web_data.py`, then `pytest` and `npm test` in `web/`. If rankings change,
+   regenerate the golden snapshot (`MERQLI_UPDATE_GOLDEN=1 pytest sdk/tests/test_match_engine.py`),
+   update `sdk/tests/golden/personas_input.json` expectations and review the diff.
+5. Bump `verified_at` only for the provider you actually re-checked.
 
 ## Honesty rules
 
 - "A green check means your site looks ready. It is not an approval."
 - Every `check` shows "Verify with provider" and a source link.
-- The page shows "Provider rules checked {date}" (the oldest `verified_at`).
+- The page shows "Provider rules checked {date}" (the oldest `verified_at`), and each provider
+  shows its own date.
 - The tax and formation disclaimer is shown on the report.
 - We do not store the URL or the answers. The API never logs them.
 

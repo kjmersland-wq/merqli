@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useI18n } from "../i18n/I18nProvider";
 import type { ProviderMatch, Recommendation, TaxHandling } from "../match";
 import { ConnectPanel } from "./ConnectPanel";
+import { Freshness } from "./Freshness";
 import { TaxSuggestion } from "./TaxSuggestion";
 import { formatDate, formatMoney, renderMessage } from "./format";
 import type { CheckReport, CheckResult, ItemStatus, Readiness, ReadinessItem, ScanResult } from "./types";
@@ -267,6 +268,7 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onTaxChange, on
               </>
             )}
           </p>
+          <Freshness providerId={best.provider_id} />
           <p className="muted small">{t("start.fit_note")}</p>
           <p className="muted small">{t("start.fee_note")}</p>
           <details>
@@ -378,6 +380,7 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onTaxChange, on
                       <span className="muted"> &middot; {t("readiness.score", { ready: r.ready, total: r.total })}</span>
                     )}
                   </p>
+                  <Freshness providerId={m.provider_id} />
                   <details>
                     <summary>{t("start.why")}</summary>
                     <ProviderReasons match={m} />

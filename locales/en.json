@@ -236,5 +236,8 @@
   "start.buyers": "Where your buyers live",
   "start.buyers.mostly_home_country": "Mostly my own country",
   "start.buyers.eu": "Mostly the EU",
-  "start.buyers.worldwide": "Worldwide"
+  "start.buyers.worldwide": "Worldwide",
+  "start.rules_checked": "Rules checked {date}",
+  "start.stale": "Rules may be out of date. Verify with the provider.",
+  "start.stale.link": "Open the provider's source"
 }
