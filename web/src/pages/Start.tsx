@@ -2,29 +2,36 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nProvider";
 import { recommend, type Recommendation } from "../match";
 import { streamScan, ScanUnavailable } from "../start/api";
-import { Form, INITIAL_FORM, normalizeUrl, priceToMinor, toAnswers, type FormState } from "../start/Form";
+import { Form, initialForm, normalizeUrl, priceToMinor, toAnswers, type FormState } from "../start/Form";
 import { reportMarkdown } from "../start/report";
 import { Results, type ScanState } from "../start/Results";
+import type { CheckResult } from "../start/types";
 
 const IDLE: ScanState = { phase: "idle", checks: [], result: null, report: null, error: null };
 
 export function Start() {
   const { lang, t } = useI18n();
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [form, setForm] = useState<FormState>(initialForm);
   const [rec, setRec] = useState<Recommendation | null>(null);
   const [scan, setScan] = useState<ScanState>(IDLE);
   const [urlError, setUrlError] = useState(false);
   const [scanUrl, setScanUrl] = useState("");
+  const [improved, setImproved] = useState<string[] | null>(null);
+  const previous = useRef<CheckResult[] | null>(null);
   const abort = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => () => abort.current?.abort(), []);
 
-  const runScan = useCallback(async (url: string, answers: Recommendation["answers"]) => {
+  const runScan = useCallback(async (url: string, answers: Recommendation["answers"], again = false) => {
     abort.current?.abort();
     const controller = new AbortController();
     abort.current = controller;
-    setScan({ phase: "running", checks: [], result: null, report: null, error: null });
+    setScan((old) => {
+      previous.current = again ? old.checks : null;
+      return { phase: "running", checks: [], result: null, report: null, error: null };
+    });
+    setImproved(null);
     try {
       await streamScan(
         url,
@@ -41,7 +48,14 @@ export function Start() {
         },
         controller.signal,
       );
-      setScan((s) => (s.phase === "running" ? { ...s, phase: "done" } : s));
+      setScan((s) => {
+        const before = previous.current;
+        if (before && before.length) {
+          const bad = new Set(before.filter((c) => c.status === "fail" || c.status === "warn").map((c) => c.id));
+          setImproved(s.checks.filter((c) => c.status === "pass" && bad.has(c.id)).map((c) => t(`scan.check.${c.id}.title`)));
+        }
+        return s.phase === "running" ? { ...s, phase: "done" } : s;
+      });
     } catch (error) {
       if (controller.signal.aborted) return;
       setScan({
@@ -52,7 +66,7 @@ export function Start() {
         error: error instanceof ScanUnavailable ? error.message : "network",
       });
     }
-  }, []);
+  }, [t]);
 
   const submit = () => {
     const url = normalizeUrl(form.url);
@@ -108,7 +122,8 @@ export function Start() {
             rec={rec}
             scan={scan}
             hasUrl={scanUrl !== ""}
-            onAgain={() => scanUrl && void runScan(scanUrl, rec.answers)}
+            onAgain={() => scanUrl && void runScan(scanUrl, rec.answers, true)}
+            improved={improved}
             onRestart={restart}
             onCopy={copy}
             headingRef={heading}

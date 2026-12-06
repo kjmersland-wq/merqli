@@ -28,7 +28,10 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | 0 | Scaffold and design shell | done |
 | 1 | SDK types | done |
 | 2 | Webhook crypto + testing provider (Stripe, Standard Webhooks, Freemius, Paddle) | done |
-| 2.5 | **Match & Ready**: paste a URL, 3 taps, see which providers accept you, the best fit, site readiness and a fix list (Free tier, no account) | done (Worker run unverified) |
+| 2.5a | **Match & Ready** + provider `connect:` data + voice rules and copy lint | done (Worker run unverified) |
+| 2.5b | `merqli init`, `simulate`, `listen`, MCP tools | |
+| 2.5c | Connect engine: `connect`, `test-purchase`, `golive`, `doctor` | |
+| 2.5d | Website guide `/{lang}/guide[/provider]` | |
 | 3 | Dodo adapter | |
 | 4 | Stripe adapter (restricted keys + OAuth Connect) | |
 | 5 | Freemius adapter | |
@@ -45,7 +48,7 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | 16 | Bill Merqli via Dodo (Pro per project, Monitor subscription, entitlements, portal) | |
 | 17 | CI, security pass, launch checklist | |
 
-### Milestone 2.5 — Match & Ready (detail)
+### Milestone 2.5a — Match & Ready (detail)
 
 Free tier, permanently, no sign-up, no usage limits beyond an abuse rate limit. Two separate scores, never mixed: **Fit** (answers + provider data) and **Readiness** (URL scan). A URL never decides fit. Provider rules live only in `sdk/merqli/match/data/providers.yaml` (every rule has a source and `verified_at`); code has no provider-specific branches. Surfaces: `merqli.match`, `merqli.scan`, `merqli check`, `/{lang}/start`, `worker/api/`. Algorithm, data file and honesty rules: [`docs/MATCH.md`](MATCH.md).
 

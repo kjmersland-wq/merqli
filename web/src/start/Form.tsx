@@ -9,6 +9,7 @@ import {
   type ProductCategory,
 } from "../match";
 import { countryOptions } from "./countries";
+import { COMPANY, SOLE_TRADER, suggestCountry } from "./examples";
 
 export interface FormState {
   url: string;
@@ -22,9 +23,9 @@ export interface FormState {
   wantsMor: boolean;
 }
 
-export const INITIAL_FORM: FormState = {
+export const initialForm = (): FormState => ({
   url: "",
-  country: "",
+  country: suggestCountry(),
   entity: "",
   sells: [],
   price: "29",
@@ -32,7 +33,7 @@ export const INITIAL_FORM: FormState = {
   billing: "both",
   licenseKeys: false,
   wantsMor: true,
-};
+});
 
 const CURRENCIES = ["usd", "eur", "gbp", "nok", "pln", "sek", "dkk"];
 const BILLINGS: Billing[] = ["one_time", "subscription", "both"];
@@ -64,6 +65,11 @@ export function toAnswers(form: FormState): AnswersInput {
     needs_license_keys: form.licenseKeys,
     wants_mor: form.wantsMor,
   };
+}
+
+function entityHint(entity: EntityType, country: string, t: (k: string, v?: Record<string, string>) => string) {
+  const example = entity === "sole_trader" ? SOLE_TRADER[country] : entity === "company" ? COMPANY[country] : undefined;
+  return example ? t(`start.entity.${entity}.hint_example`, { example }) : t(`start.entity.${entity}.hint`);
 }
 
 interface Props {
@@ -139,7 +145,7 @@ export function Form({ form, onChange, onSubmit, busy, urlError }: Props) {
                 onChange={() => set("entity", entity)}
               />
               <span className="tap-title">{t(`start.entity.${entity}`)}</span>
-              <span className="tap-hint">{t(`start.entity.${entity}.hint`)}</span>
+              <span className="tap-hint">{entityHint(entity, form.country, t)}</span>
             </label>
           ))}
         </div>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/I18nProvider";
 import type { ProviderMatch, Recommendation } from "../match";
+import { ConnectPanel } from "./ConnectPanel";
 import { formatDate, formatMoney, renderMessage } from "./format";
 import type { CheckReport, CheckResult, ItemStatus, Readiness, ReadinessItem, ScanResult } from "./types";
 
@@ -189,9 +190,10 @@ interface ResultsProps {
   onRestart: () => void;
   onCopy: () => Promise<boolean>;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
+  improved: string[] | null;
 }
 
-export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, headingRef }: ResultsProps) {
+export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, headingRef, improved }: ResultsProps) {
   const { lang, t } = useI18n();
   const [copied, setCopied] = useState(false);
   const best = rec.main.find((m) => m.provider_id === rec.best);
@@ -221,15 +223,28 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
           <h3 id="best-name">{best.name}</h3>
           <p className="best-meta">
             <StatusBadge match={best} />
+            {readiness(best.provider_id)?.items.length ? (
+              <span>
+                {t("start.hero.line", {
+                  status: t(`match.status.${best.status}`),
+                  ready: readiness(best.provider_id)?.ready ?? 0,
+                  total: readiness(best.provider_id)?.total ?? 0,
+                })}
+              </span>
+            ) : null}
             <span className="fit">{t("start.fit", { fit: best.fit ?? 0 })}</span>
             {best.review_time && <span className="muted">{t("start.review_time", { time: best.review_time })}</span>}
           </p>
           <p className="keep">
-            <strong className="num">{formatMoney(lang, best.fee.you_keep)}</strong>{" "}
-            <span className="muted">
-              / {formatMoney(lang, best.fee.customer_pays)} &middot; {t("report.fee_short", { fee: formatMoney(lang, best.fee.provider_fee) })}
-            </span>
+            <strong className="num">
+              {t("start.keep_line", {
+                price: formatMoney(lang, best.fee.customer_pays),
+                keep: formatMoney(lang, best.fee.you_keep),
+              })}
+            </strong>{" "}
+            <span className="muted">&middot; {t("report.fee_short", { fee: formatMoney(lang, best.fee.provider_fee) })}</span>
           </p>
+          <p className="muted small">{t("start.fit_note")}</p>
           <p className="muted small">{t("start.fee_note")}</p>
           <details>
             <summary>{t("start.why")}</summary>
@@ -242,6 +257,7 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
               </a>
             </p>
           )}
+          <ConnectPanel match={best} />
         </article>
       ) : (
         <div className="notice">
@@ -261,6 +277,13 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
         )}
         {scan.phase === "done" && report && (
           <>
+            {improved && (
+              <p role="status" className="improved">
+                {improved.length
+                  ? `${t("start.improved", { count: improved.length })}: ${improved.join(", ")}`
+                  : t("start.improved.none")}
+              </p>
+            )}
             <h4>{t("start.fixes.title")}</h4>
             {report.fixes.length === 0 ? (
               <p className="muted">{t("start.fixes.none")}</p>
@@ -299,24 +322,8 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
           </>
         )}
         <p className="muted small honesty">{t("readiness.disclaimer")}</p>
+        <p className="muted small">{t("start.fixes.guidance")}</p>
       </div>
-
-      {best && (
-        <div className="card connect-card">
-          <h3>{t("start.connect.title", { provider: best.name })}</h3>
-          <p>{t("start.connect.body", { provider: best.name })}</p>
-          <p className="connect-cmd">
-            <code>merqli connect {best.provider_id}</code> <span className="badge badge-neutral">{t("start.connect.soon")}</span>
-          </p>
-          {readiness(best.provider_id)?.source_url && (
-            <p className="small">
-              <a href={readiness(best.provider_id)?.source_url ?? "#"} target="_blank" rel="noreferrer noopener">
-                {t("start.connect.rules", { provider: best.name })}
-              </a>
-            </p>
-          )}
-        </div>
-      )}
 
       {others.length > 0 && (
         <>
@@ -350,6 +357,7 @@ export function Results({ rec, scan, hasUrl, onAgain, onRestart, onCopy, heading
                       </a>
                     </p>
                   )}
+                  <ConnectPanel match={m} />
                 </li>
               );
             })}

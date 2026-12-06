@@ -13,3 +13,6 @@ delete the row. See [`VOICE.md`](VOICE.md).
 | `readiness.manual.no_fake_social_proof` | Do not show invented testimonials ... | Ikke vis oppdiktede anbefalinger ... | "oppdiktede anbefalinger" vs "falske omtaler". |
 | `scan.check.mor_clause.title` | Terms name the Merchant of Record | Vilkårene nevner Merchant of Record | No common Norwegian term; kept in English on purpose. |
 | `start.wants_mor` | I want the provider to handle VAT ... | Jeg vil at leverandøren skal håndtere MVA ... | Uses "MVA" in capitals here; elsewhere "mva." |
+| `start.keep_line` | On a {price} sale you keep {keep} | På et salg på {price} sitter du igjen med {keep} | "sitter du igjen med" is idiomatic but informal. |
+| `start.hero.line` | {status}, {ready} of {total} ready | {status}, {ready} av {total} klare | Agreement of "klare" with the status word. |
+| `start.entity.*.hint_example` | ... for example {example} | ... for eksempel {example} | Local legal-form names are not translated. |

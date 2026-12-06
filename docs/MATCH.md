@@ -65,13 +65,25 @@ in en, nb, pl, de).
 - **Fix list**: ordered by what holds up the top-ranked provider first; carries the Paddle
   `mor_clause` copy text and the bot-allow steps (with the provider's own user agent where known).
 
+## Connect data
+
+Each provider may carry a `connect:` block in `providers.yaml`: `capabilities` (what the API can
+automate, e.g. `webhook_create`, `product_create`), `test_env`, `python_sdk`, `key_permissions`,
+`links`, `oauth`, `test_cards`, `golive_manual`, `golive_verified` and `sources`. The `/start`
+Connect panel and later `merqli connect` read it. Rules: every block lists http(s) sources; a link
+or test card value of `check` means unverified and is never shown (the panel falls back to the
+docs source and shows no test cards); `yes`/`no` are normalised after YAML 1.1 parsing. The
+capability line says "automated" only when the adapter exists and the API can create the webhook
+and product; otherwise "manual", or "coming soon" while the adapter is missing.
+
 ## Updating the rules
 
 1. Edit `providers.yaml`. Every rule group needs a source URL; a test fails without one, and warns
    when a group inherits the provider's primary source. Set `verified_at` (a test warns after
    120 days).
 2. Quote country codes (`"NO"`): bare `NO` is boolean false in YAML 1.1; the loader rejects it.
-3. `python scripts/export_web_data.py`, then `pytest` and `npm test` in `web/`. If scores change on
+3. Update `connect:` the same way; clear a `check` only after reading the provider's docs.
+4. `python scripts/export_web_data.py`, then `pytest` and `npm test` in `web/`. If scores change on
    purpose, regenerate the golden snapshot and review the diff.
 
 ## Honesty rules
@@ -81,3 +93,9 @@ in en, nb, pl, de).
 - The page shows "Provider rules checked {date}" (the oldest `verified_at`).
 - The tax and formation disclaimer is shown on the report.
 - We do not store the URL or the answers. The API never logs them.
+
+## Voice and copy lint
+
+Copy rules are in [`VOICE.md`](VOICE.md) and `scripts/copy_rules.yaml`; `python scripts/lint_copy.py`
+runs in CI over the web and SDK message files. Norwegian strings that need a native look are in
+[`COPY_REVIEW.md`](COPY_REVIEW.md).
