@@ -1,9 +1,11 @@
 // "Copy as a prompt for your coding assistant": plain text, no secrets, no site address unless the
 // person typed one. Pure: `t` is the page language's translate function.
+import { langPrefix, type Lang } from "../i18n/locales.ts";
+
 export type T = (key: string, vars?: Record<string, string | number>) => string;
 
 export interface PromptInput {
-  lang: string;
+  lang: Lang;
   providerId: string;
   providerName: string;
   /** Answers already given in Match & Ready, as short readable lines ("Country: PL"). */
@@ -13,7 +15,7 @@ export interface PromptInput {
 }
 
 export function buildPrompt(t: T, input: PromptInput): string {
-  const vars = { provider: input.providerName, id: input.providerId, lang: input.lang };
+  const vars = { provider: input.providerName, id: input.providerId, lang: input.lang, lang_prefix: langPrefix(input.lang) };
   const lines = [t("guide.prompt.intro", vars), "", t("guide.prompt.tools", vars)];
   const facts = [...(input.facts ?? [])];
   if (input.siteUrl) facts.push(t("guide.prompt.site", { url: input.siteUrl }));

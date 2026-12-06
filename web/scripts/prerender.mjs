@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 
 const dist = "dist";
 const ssr = pathToFileURL(join("dist-ssr", "entry-server.js")).href;
-const { render, routes, notFound, sitemap } = await import(ssr);
+const { render, routes, notFound, sitemap, htmlLangOf } = await import(ssr);
 
 const template = readFileSync(join(dist, "index.html"), "utf8");
 if (!template.includes("<!--seo:start-->") || !template.includes('<div id="root"></div>')) {
@@ -17,7 +17,7 @@ function page({ lang, url, head, root = "" }) {
   const body = render(url);
   return template
     .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, head)
-    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    .replace(/<html lang="[^"]*"/, `<html lang="${htmlLangOf(lang)}"`)
     .replace('<div id="root"></div>', `<div id="root"${root}>${body}</div>`);
 }
 
@@ -29,15 +29,14 @@ function write(file, text) {
 
 let count = 0;
 for (const r of routes()) {
-  // /en is served from en/index.html, /en/pricing from en/pricing.html ("drop-trailing-slash").
-  write(r.page ? `${r.lang}/${r.page}.html` : `${r.lang}/index.html`, page(r));
+  // English is at the root (index.html, pricing.html); other languages in <lang>/ ("drop-trailing-slash").
+  const dir = r.lang === "en" ? "" : `${r.lang}/`;
+  write(r.page ? `${dir}${r.page}.html` : `${dir}index.html`, page(r));
   count += 1;
 }
 const nf = notFound();
 write("404.html", page({ lang: "en", url: nf.url, head: nf.head, root: ' data-static="404"' }));
 // Every page is rebuilt on each deploy, so the build date is the last modification.
 write("sitemap.xml", sitemap(new Date().toISOString().slice(0, 10)));
-// The empty app shell is only a template. "/" is redirected, so it must not be served as a page.
-rmSync(join(dist, "index.html"));
 rmSync("dist-ssr", { recursive: true, force: true });
 console.log(`prerendered ${count} pages, 404.html and sitemap.xml`);

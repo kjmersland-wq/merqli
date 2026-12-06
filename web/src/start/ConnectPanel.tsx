@@ -29,7 +29,7 @@ export function ConnectPanel({
   /** Only the address the person typed themselves. */
   siteUrl?: string;
 }) {
-  const { lang, t } = useI18n();
+  const { lang, t, path } = useI18n();
   const provider = providerData.providers.find((p) => p.id === match.provider_id);
   const connect = provider?.connect;
   if (!provider || !connect) return null;
@@ -63,7 +63,7 @@ export function ConnectPanel({
       <p>{t(lineKey, { provider: provider.name })}</p>
       {guideId && (
         <p>
-          <Link to={`/${lang}/guide/${guideId}`}>{t("start.connect.guide", { provider: provider.name })}</Link>
+          <Link to={path(`/guide/${guideId}`)}>{t("start.connect.guide", { provider: provider.name })}</Link>
         </p>
       )}
       <Freshness providerId={provider.id} />

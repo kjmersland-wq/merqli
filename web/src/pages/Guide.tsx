@@ -191,7 +191,7 @@ function StepCard({
   done: boolean;
   onToggle: () => void;
 }) {
-  const { lang, t } = useI18n();
+  const { lang, t, path } = useI18n();
   const vars: Record<string, string> = {
     provider: guide.providerName,
     id: guide.providerId,
@@ -215,7 +215,7 @@ function StepCard({
       </p>
       {step.id === "fit" && (
         <p>
-          <Link className="btn btn-secondary" to={`/${lang}/start`}>
+          <Link className="btn btn-secondary" to={path("/start")}>
             {t("guide.fit.cta")}
           </Link>
         </p>
@@ -263,7 +263,7 @@ function StepCard({
 
 export function GuideProviderPage() {
   const { provider } = useParams();
-  const { lang, t } = useI18n();
+  const { lang, t, path } = useI18n();
   const [done, setDone] = useState<StepId[]>([]);
   const id = isGuideProvider(provider) ? provider : null;
 
@@ -289,7 +289,7 @@ export function GuideProviderPage() {
     <>
       <div className="page-head">
         <p className="small">
-          <Link to={`/${lang}/guide`}>{t("guide.all")}</Link>
+          <Link to={path("/guide")}>{t("guide.all")}</Link>
         </p>
         <h1>{t("guide.provider.title", { provider: data.name })}</h1>
         <p className="lead">{t("guide.provider.lead")}</p>
@@ -329,7 +329,7 @@ export function GuideProviderPage() {
 }
 
 export function GuideOverview() {
-  const { lang, t } = useI18n();
+  const { t, path } = useI18n();
   const providers = GUIDE_PROVIDERS.map((id) => providerData.providers.find((p) => p.id === id)).filter(
     (p) => p !== undefined,
   );
@@ -344,14 +344,14 @@ export function GuideOverview() {
           <li key={p.id} className="card provider-row">
             <h2 className="guide-card-title">{p.name}</h2>
             <p className="muted">{t(`guide.overview.role.${p.role}`)}</p>
-            <Link className="btn btn-secondary" to={`/${lang}/guide/${p.id}`}>
+            <Link className="btn btn-secondary" to={path(`/guide/${p.id}`)}>
               {t("guide.overview.open", { provider: p.name })}
             </Link>
           </li>
         ))}
       </ul>
       <p className="guide-find">
-        <Link to={`/${lang}/start`}>{t("guide.overview.find")}</Link>
+        <Link to={path("/start")}>{t("guide.overview.find")}</Link>
       </p>
       <p className="small muted">{t("guide.progress.note")}</p>
     </>

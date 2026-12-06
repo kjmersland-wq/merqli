@@ -1,21 +1,18 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { FEATURES } from "../config";
 import { useI18n } from "../i18n/I18nProvider";
-import { LANGS } from "../i18n/config";
+import { LanguageSuggestion } from "./LanguageSuggestion";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useSeo } from "../seo-client";
 import { useTheme, type Theme } from "../theme";
 
 const THEMES: Theme[] = ["light", "system", "dark"];
 
-export function Layout({ unknownLang = false }: { unknownLang?: boolean }) {
-  const { lang, t } = useI18n();
+export function Layout() {
+  const { lang, t, path } = useI18n();
   const [theme, setTheme] = useTheme();
-  const { pathname, search, hash } = useLocation();
-  useSeo(lang, pathname, unknownLang);
-
-  // Swap only the leading language segment so the user stays on the same page.
-  const rest = pathname.replace(/^\/[^/]+/, "");
-  const switchTo = (code: string) => `/${code}${rest}${search}${hash}`;
+  const { pathname } = useLocation();
+  useSeo(lang, pathname);
 
   return (
     <div className="page">
@@ -24,7 +21,7 @@ export function Layout({ unknownLang = false }: { unknownLang?: boolean }) {
       </a>
       <header className="site-header">
         <div className="container">
-          <Link className="brand" to={`/${lang}`} aria-label={t("app.name")}>
+          <Link className="brand" to={path("/")} aria-label={t("app.name")}>
             <img className="logo logo-light" src="/logo-horizontal.svg" width="108" height="32" alt="" />
             <img
               className="logo logo-dark"
@@ -36,28 +33,16 @@ export function Layout({ unknownLang = false }: { unknownLang?: boolean }) {
             <img className="logo logo-icon" src="/icon-square.svg" width="32" height="32" alt="" />
           </Link>
           <nav className="nav" aria-label={t("nav.menu")}>
-            <NavLink to={`/${lang}`} end>
+            <NavLink to={path("/")} end>
               {t("nav.home")}
             </NavLink>
-            <NavLink to={`/${lang}/pricing`}>{t("nav.pricing")}</NavLink>
-            <NavLink to={`/${lang}/docs`}>{t("nav.docs")}</NavLink>
-            <NavLink to={`/${lang}/guide`}>{t("nav.guide")}</NavLink>
-            {FEATURES.auth && <NavLink to={`/${lang}/app/signin`}>{t("nav.signin")}</NavLink>}
+            <NavLink to={path("/pricing")}>{t("nav.pricing")}</NavLink>
+            <NavLink to={path("/docs")}>{t("nav.docs")}</NavLink>
+            <NavLink to={path("/guide")}>{t("nav.guide")}</NavLink>
+            {FEATURES.auth && <NavLink to={path("/app/signin")}>{t("nav.signin")}</NavLink>}
           </nav>
           <div className="controls">
-            <div className="segmented" role="group" aria-label={t("lang.label")}>
-              {LANGS.map((code) => (
-                <Link
-                  key={code}
-                  to={switchTo(code)}
-                  hrefLang={code}
-                  lang={code}
-                  aria-current={code === lang ? "true" : undefined}
-                >
-                  {code.toUpperCase()}
-                </Link>
-              ))}
-            </div>
+            <LanguageSwitcher />
             <div className="segmented" role="group" aria-label={t("theme.label")}>
               {THEMES.map((value) => (
                 <button
@@ -86,19 +71,20 @@ export function Layout({ unknownLang = false }: { unknownLang?: boolean }) {
             {/* Year comes from the current date, never hard-coded. */}
             <p suppressHydrationWarning>{t("footer.copyright", { year: new Date().getFullYear() })}</p>
             <nav aria-label={t("footer.links")}>
-              <Link to={`/${lang}/legal`}>{t("footer.legal")}</Link>
+              <Link to={path("/legal")}>{t("footer.legal")}</Link>
               <span aria-hidden="true"> · </span>
-              <Link to={`/${lang}/privacy`}>{t("footer.privacy")}</Link>
+              <Link to={path("/privacy")}>{t("footer.privacy")}</Link>
               <span aria-hidden="true"> · </span>
-              <Link to={`/${lang}/terms`}>{t("footer.terms")}</Link>
+              <Link to={path("/terms")}>{t("footer.terms")}</Link>
               <span aria-hidden="true"> · </span>
-              <Link to={`/${lang}/refund`}>{t("footer.refund")}</Link>
+              <Link to={path("/refund")}>{t("footer.refund")}</Link>
               <span aria-hidden="true"> · </span>
-              <Link to={`/${lang}/contact`}>{t("footer.contact")}</Link>
+              <Link to={path("/contact")}>{t("footer.contact")}</Link>
             </nav>
           </div>
         </div>
       </footer>
+      <LanguageSuggestion />
     </div>
   );
 }

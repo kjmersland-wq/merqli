@@ -5,6 +5,7 @@ import { CONTACT } from "./contact";
 import { App } from "./App";
 import { LANGS, LOCALES, type Lang } from "./i18n/config";
 import { providerData } from "./match";
+import { LANG_META, localePath } from "./i18n/locales.ts";
 import { PAGES, headFor, headHtml, sitemapXml, urlFor, type Page } from "./seo";
 
 export function render(url: string): string {
@@ -36,7 +37,7 @@ export function routes(): Route[] {
     PAGES.map((page) => ({
       lang,
       page,
-      url: `/${lang}${page ? `/${page}` : ""}`,
+      url: localePath(lang, page ? `/${page}` : "/"),
       head: headHtml(headFor(lang, page, tFor(lang), LANGS, names)),
     })),
   );
@@ -46,6 +47,9 @@ export function routes(): Route[] {
 export function notFound(): { url: string; head: string } {
   return { url: "/xx", head: headHtml(headFor("en", null, tFor("en"), LANGS, names)) };
 }
+
+/** `<html lang>` for a language id (the Norwegian id `no` is written `nb`). */
+export const htmlLangOf = (lang: Lang): string => LANG_META[lang].htmlLang;
 
 export const sitemap = (lastmod?: string) => sitemapXml(LANGS, lastmod);
 export const canonicalUrls = () => routes().map((r) => urlFor(r.lang, r.page));

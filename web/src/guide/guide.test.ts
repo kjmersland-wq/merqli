@@ -2,9 +2,16 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { test } from "node:test";
 import en from "../../../locales/en.json" with { type: "json" };
-import nb from "../../../locales/nb.json" with { type: "json" };
+import no from "../../../locales/no.json" with { type: "json" };
+import pl from "../../../locales/pl.json" with { type: "json" };
+import sv from "../../../locales/sv.json" with { type: "json" };
+import de from "../../../locales/de.json" with { type: "json" };
 import sdkEn from "../../../sdk/merqli/data/messages.en.json" with { type: "json" };
-import sdkNb from "../../../sdk/merqli/data/messages.nb.json" with { type: "json" };
+import sdkNo from "../../../sdk/merqli/data/messages.no.json" with { type: "json" };
+import sdkPl from "../../../sdk/merqli/data/messages.pl.json" with { type: "json" };
+import sdkSv from "../../../sdk/merqli/data/messages.sv.json" with { type: "json" };
+import sdkDe from "../../../sdk/merqli/data/messages.de.json" with { type: "json" };
+import { LANG_IDS, type Lang } from "../i18n/locales.ts";
 import providers from "../generated/providers.json" with { type: "json" };
 import type { Provider } from "../match/types.ts";
 import { buildGuide, hasOps, STEP_IDS } from "./model.ts";
@@ -12,7 +19,13 @@ import { GUIDE_PROVIDERS } from "./providers.ts";
 import { copyText, KEY_PATTERN, buildPrompt, type T } from "./prompt.ts";
 import { currentStep, loadProgress, progressKey, saveProgress, toggleStep, type StorageLike } from "./progress.ts";
 
-const LOCALES = { en: { ...sdkEn, ...en } as Record<string, string>, nb: { ...sdkNb, ...nb } as Record<string, string> };
+const LOCALES: Record<Lang, Record<string, string>> = {
+  en: { ...sdkEn, ...en },
+  no: { ...sdkNo, ...no },
+  pl: { ...sdkPl, ...pl },
+  sv: { ...sdkSv, ...sv },
+  de: { ...sdkDe, ...de },
+};
 const all = providers.providers as unknown as Provider[];
 const get = (id: string): Provider => {
   const p = all.find((x) => x.id === id);
@@ -20,7 +33,7 @@ const get = (id: string): Provider => {
   return p;
 };
 const tFor =
-  (lang: "en" | "nb"): T =>
+  (lang: Lang): T =>
   (key, vars) =>
     (LOCALES[lang][key] ?? key).replace(/\{(\w+)\}/g, (m, n: string) => String(vars?.[n] ?? m));
 
@@ -120,14 +133,14 @@ test("every text a guide can show exists in English and Norwegian", () => {
     needed.add(`guide.ill.${kind}.title`);
     needed.add(`guide.ill.${kind}.desc`);
   }
-  for (const lang of ["en", "nb"] as const) {
+  for (const lang of LANG_IDS) {
     for (const key of needed) assert.ok(LOCALES[lang][key], `${lang}: missing ${key}`);
   }
 });
 
 test("the copied prompts match their snapshots and hold no secrets", () => {
   const out: Record<string, string> = {};
-  for (const lang of ["en", "nb"] as const) {
+  for (const lang of LANG_IDS) {
     for (const id of GUIDE_PROVIDERS) {
       const p = get(id);
       const text = buildPrompt(tFor(lang), { lang, providerId: id, providerName: p.name });
@@ -153,7 +166,7 @@ test("the copied prompts match their snapshots and hold no secrets", () => {
 });
 
 test("a prompt shares the site address only when one was typed", () => {
-  const base = { lang: "en", providerId: "dodo", providerName: "Dodo Payments" };
+  const base = { lang: "en" as const, providerId: "dodo", providerName: "Dodo Payments" };
   const without = buildPrompt(tFor("en"), base);
   assert.ok(!without.includes("My site"));
   const withUrl = buildPrompt(tFor("en"), { ...base, siteUrl: "https://my-app.example", facts: ["Country: PL"] });

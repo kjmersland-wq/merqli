@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { localePath, type Lang } from "../i18n/locales.ts";
 
 const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`/g;
 
@@ -8,7 +9,7 @@ const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`/g;
  * a plain link, and `` `code` `` into inline code. It is the only markup the locale strings use,
  * so translators keep the sentence in one piece.
  */
-export function Rich({ text, lang }: { text: string; lang: string }): ReactNode {
+export function Rich({ text, lang }: { text: string; lang: Lang }): ReactNode {
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(TOKEN)) {
@@ -19,7 +20,7 @@ export function Rich({ text, lang }: { text: string; lang: string }): ReactNode 
       out.push(<code key={at}>{code}</code>);
     } else if (href.startsWith("/")) {
       out.push(
-        <Link key={at} to={`/${lang}${href}`}>
+        <Link key={at} to={localePath(lang, href)}>
           {label}
         </Link>,
       );

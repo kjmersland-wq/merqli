@@ -1,22 +1,27 @@
 import en from "../../../locales/en.json";
-import nb from "../../../locales/nb.json";
+import no from "../../../locales/no.json";
+import pl from "../../../locales/pl.json";
+import sv from "../../../locales/sv.json";
+import de from "../../../locales/de.json";
 // Match, scan, fix and report strings are shared with the Python SDK/CLI (one copy of every text).
 import sdkEn from "../../../sdk/merqli/data/messages.en.json";
-import sdkNb from "../../../sdk/merqli/data/messages.nb.json";
+import sdkNo from "../../../sdk/merqli/data/messages.no.json";
+import sdkPl from "../../../sdk/merqli/data/messages.pl.json";
+import sdkSv from "../../../sdk/merqli/data/messages.sv.json";
+import sdkDe from "../../../sdk/merqli/data/messages.de.json";
+import { LANG_IDS, DEFAULT_LANG, isLang, type Lang } from "./locales.ts";
 
 export type Messages = Record<string, string>;
 
-/** To add a language (e.g. Polish): drop locales/pl.json and add one line here. */
-export const LOCALES = {
-  en: { ...sdkEn, ...en } as Messages,
-  nb: { ...sdkNb, ...nb } as Messages,
-} as const;
+/** To add a language: add it to locales.ts, drop the two catalogs and add one line here. */
+export const LOCALES: Record<Lang, Messages> = {
+  en: { ...sdkEn, ...en },
+  no: { ...sdkNo, ...no },
+  pl: { ...sdkPl, ...pl },
+  sv: { ...sdkSv, ...sv },
+  de: { ...sdkDe, ...de },
+};
 
-export type Lang = keyof typeof LOCALES;
-
-export const LANGS = Object.keys(LOCALES) as Lang[];
-export const DEFAULT_LANG: Lang = "en";
-
-export function isLang(value: string | undefined): value is Lang {
-  return value !== undefined && value in LOCALES;
-}
+export const LANGS = LANG_IDS;
+export { DEFAULT_LANG, isLang };
+export type { Lang };

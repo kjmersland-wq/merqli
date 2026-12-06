@@ -2,6 +2,7 @@
 // Pure functions only: no DOM, no Node APIs.
 
 import { GUIDE_PROVIDERS } from "./guide/providers.ts";
+import { DEFAULT_LANG, LANG_META, localePath, type Lang } from "./i18n/locales.ts";
 
 export const SITE = "https://merqli.com";
 
@@ -21,8 +22,7 @@ export const PAGES: Page[] = [
 ];
 export type Page = string;
 
-const OG_LOCALE: Record<string, string> = { en: "en_US", nb: "nb_NO" };
-export const DEFAULT_SEO_LANG = "en";
+export const DEFAULT_SEO_LANG: Lang = DEFAULT_LANG;
 
 /** `"/pricing"` or `"/pricing/"` gives `"pricing"`; the home page gives `""`; anything else null. */
 export function pageOf(rest: string): Page | null {
@@ -30,8 +30,9 @@ export function pageOf(rest: string): Page | null {
   return PAGES.includes(name) ? name : null;
 }
 
-export function urlFor(lang: string, page: Page): string {
-  return `${SITE}/${lang}${page ? `/${page}` : ""}`;
+/** English is at the root; other languages have a prefix. The home page has no trailing slash except in English. */
+export function urlFor(lang: Lang, page: Page): string {
+  return `${SITE}${localePath(lang, page ? `/${page}` : "/")}`;
 }
 
 export interface Head {
@@ -41,6 +42,7 @@ export interface Head {
   canonical: string;
   robots: string;
   locale: string;
+  imageAlt: string;
   otherLocales: string[];
   alternates: { hreflang: string; href: string }[];
 }
@@ -49,14 +51,15 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 
 /** `t` must translate in the page's language. `langs` lists every language the site has. */
 export function headFor(
-  lang: string,
+  lang: Lang,
   page: Page | null,
   t: T,
-  langs: readonly string[],
+  langs: readonly Lang[],
   names: Record<string, string> = {},
 ): Head {
-  const locale = OG_LOCALE[lang] ?? lang;
-  const otherLocales = langs.filter((l) => l !== lang).map((l) => OG_LOCALE[l] ?? l);
+  const locale = LANG_META[lang].ogLocale;
+  const imageAlt = t("meta.og_image_alt");
+  const otherLocales = langs.filter((l) => l !== lang).map((l) => LANG_META[l].ogLocale);
   if (page === null) {
     return {
       title: t("meta.notfound.title"),
@@ -64,6 +67,7 @@ export function headFor(
       canonical: "",
       robots: "noindex",
       locale,
+      imageAlt,
       otherLocales,
       alternates: [],
     };
@@ -72,7 +76,7 @@ export function headFor(
   const guideId = page.startsWith("guide/") ? page.slice("guide/".length) : null;
   const key = page === "" ? "home" : guideId ? "guide.provider" : page;
   const vars = { provider: guideId ? (names[guideId] ?? guideId) : "" };
-  const alternates = langs.map((l) => ({ hreflang: l, href: urlFor(l, page) }));
+  const alternates = langs.map((l) => ({ hreflang: LANG_META[l].hreflang, href: urlFor(l, page) }));
   alternates.push({ hreflang: "x-default", href: urlFor(DEFAULT_SEO_LANG, page) });
   return {
     title: t(`meta.${key}.title`, vars),
@@ -80,6 +84,7 @@ export function headFor(
     canonical: urlFor(lang, page),
     robots: "index, follow",
     locale,
+    imageAlt,
     otherLocales,
     alternates,
   };
@@ -104,20 +109,22 @@ export function headHtml(h: Head): string {
     `<meta property="og:description" content="${esc(h.description)}" />`,
   );
   if (h.canonical) out.push(`<meta property="og:url" content="${esc(h.canonical)}" />`);
+  out.push(`<meta property="og:image:alt" content="${esc(h.imageAlt)}" />`);
   out.push(`<meta property="og:locale" content="${esc(h.locale)}" />`);
   for (const l of h.otherLocales) out.push(`<meta property="og:locale:alternate" content="${esc(l)}" />`);
   return out.join("\n    ");
 }
 
 /** sitemap.xml with an hreflang alternate list for every URL. `lastmod` is a YYYY-MM-DD build date. */
-export function sitemapXml(langs: readonly string[], lastmod?: string): string {
+export function sitemapXml(langs: readonly Lang[], lastmod?: string): string {
   const rows: string[] = [];
   for (const lang of langs) {
     for (const page of PAGES) {
-      const links = [...langs, "x-default"]
+      const links = [...langs, "x-default" as const]
         .map((l) => {
           const href = urlFor(l === "x-default" ? DEFAULT_SEO_LANG : l, page);
-          return `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}" />`;
+          const hl = l === "x-default" ? l : LANG_META[l].hreflang;
+          return `    <xhtml:link rel="alternate" hreflang="${hl}" href="${href}" />`;
         })
         .join("\n");
       const mod = lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "";

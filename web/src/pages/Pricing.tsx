@@ -2,6 +2,7 @@ import { providerData } from "../match";
 import pricing from "../../../config/pricing.json";
 import { Rich } from "../components/Rich";
 import { GUIDE_PROVIDERS } from "../guide/providers";
+import { LANG_META } from "../i18n/locales.ts";
 import { useI18n } from "../i18n/I18nProvider";
 
 const PLANS = ["free", "pro", "monitor"] as const;
@@ -11,7 +12,7 @@ const SUFFIX = { free: null, pro: "pricing.price.once", monitor: "pricing.price.
 export function Pricing() {
   const { lang, t } = useI18n();
   const money = (minor: number) =>
-    new Intl.NumberFormat(lang === "nb" ? "nb-NO" : "en-US", {
+    new Intl.NumberFormat(LANG_META[lang].intl, {
       style: "currency",
       currency: pricing.currency.toUpperCase(),
       minimumFractionDigits: 0,

@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { PAGES, headFor, headHtml, pageOf, sitemapXml, urlFor } from "./seo.ts";
 
 const t = (key: string) => `T(${key})`;
-const LANGS = ["en", "nb"];
+import { LANG_IDS } from "./i18n/locales.ts";
+const LANGS = LANG_IDS;
 
 test("pageOf maps paths to pages and rejects unknown ones", () => {
   assert.equal(pageOf(""), "");
@@ -15,15 +16,24 @@ test("pageOf maps paths to pages and rejects unknown ones", () => {
 });
 
 test("each page has its own canonical, hreflang alternates and x-default", () => {
-  const h = headFor("nb", "pricing", t, LANGS);
-  assert.equal(h.canonical, "https://merqli.com/nb/pricing");
+  const h = headFor("no", "pricing", t, LANGS);
+  assert.equal(h.canonical, "https://merqli.com/no/pricing");
   assert.deepEqual(h.alternates, [
-    { hreflang: "en", href: "https://merqli.com/en/pricing" },
-    { hreflang: "nb", href: "https://merqli.com/nb/pricing" },
-    { hreflang: "x-default", href: "https://merqli.com/en/pricing" },
+    { hreflang: "en", href: "https://merqli.com/pricing" },
+    { hreflang: "nb", href: "https://merqli.com/no/pricing" },
+    { hreflang: "pl", href: "https://merqli.com/pl/pricing" },
+    { hreflang: "sv", href: "https://merqli.com/sv/pricing" },
+    { hreflang: "de", href: "https://merqli.com/de/pricing" },
+    { hreflang: "x-default", href: "https://merqli.com/pricing" },
   ]);
   assert.equal(h.robots, "index, follow");
-  assert.equal(urlFor("en", ""), "https://merqli.com/en");
+  assert.equal(h.locale, "nb_NO");
+  assert.deepEqual(h.otherLocales, ["en_US", "pl_PL", "sv_SE", "de_DE"]);
+  assert.equal(urlFor("en", ""), "https://merqli.com/");
+  assert.equal(urlFor("en", "pricing"), "https://merqli.com/pricing");
+  assert.equal(urlFor("no", "pricing"), "https://merqli.com/no/pricing");
+  assert.equal(urlFor("pl", ""), "https://merqli.com/pl");
+  assert.equal(urlFor("de", "guide/stripe"), "https://merqli.com/de/guide/stripe");
 });
 
 test("an unknown page is not indexed and has no canonical", () => {
@@ -41,8 +51,10 @@ test("head html escapes text", () => {
 test("sitemap lists every page in every language, each with alternates", () => {
   const xml = sitemapXml(LANGS);
   assert.equal(xml.match(/<loc>/g)?.length, PAGES.length * LANGS.length);
-  assert.ok(xml.includes("<loc>https://merqli.com/nb/refund</loc>"));
-  assert.ok(xml.includes('hreflang="x-default" href="https://merqli.com/en/contact"'));
+  assert.ok(xml.includes("<loc>https://merqli.com/pl/refund</loc>"));
+  assert.ok(!xml.includes("merqli.com/en"), "no /en URL");
+  assert.equal(xml.match(/<loc>/g)?.length, 80);
+  assert.ok(xml.includes('hreflang="x-default" href="https://merqli.com/contact"'));
 });
 
 test("sitemap carries a lastmod only when given one", () => {

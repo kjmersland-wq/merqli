@@ -1,3 +1,5 @@
-# Only the bare root is redirected (to the default language). Every public page is a prerendered
-# file; unknown addresses get dist/404.html with a real 404 (assets.not_found_handling).
-/  /en  302
+# English lives at the root. The old /en URLs and the old Norwegian slug redirect permanently.
+/en       /      301
+/en/*     /:splat 301
+/nb       /no     301
+/nb/*     /no/:splat 301

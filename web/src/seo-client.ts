@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useI18n } from "./i18n/I18nProvider";
-import { LANGS, isLang } from "./i18n/config";
+import { LANGS, type Lang } from "./i18n/config";
+import { stripLang } from "./i18n/locales.ts";
 import { providerData } from "./match";
 import { headFor, pageOf, type Head } from "./seo";
 
@@ -28,6 +29,7 @@ function apply(h: Head) {
   setMeta("name", "robots", h.robots);
   setMeta("property", "og:title", h.title);
   setMeta("property", "og:description", h.description);
+  setMeta("property", "og:image:alt", h.imageAlt);
   setMeta("property", "og:locale", h.locale);
 
   document.head.querySelectorAll("link[rel='canonical'], link[rel='alternate'][hreflang]").forEach((n) => n.remove());
@@ -46,12 +48,11 @@ function apply(h: Head) {
 }
 
 /** Keeps the title, description, canonical and hreflang tags in step with the page while navigating. */
-export function useSeo(lang: string, pathname: string, unknownLang: boolean) {
+export function useSeo(lang: Lang, pathname: string) {
   const { t } = useI18n();
   useEffect(() => {
-    const rest = pathname.replace(/^\/[^/]*/, "");
-    const page = !unknownLang && isLang(lang) ? pageOf(rest) : null;
+    const page = pageOf(stripLang(pathname));
     const names = Object.fromEntries(providerData.providers.map((p) => [p.id, p.name]));
     apply(headFor(lang, page, t, LANGS, names));
-  }, [lang, pathname, unknownLang, t]);
+  }, [lang, pathname, t]);
 }

@@ -2,6 +2,8 @@
 // in the browser from the same data, so nothing is sent anywhere to produce it.
 
 import type { Lang } from "../i18n/config";
+import { localePath } from "../i18n/locales.ts";
+import { SITE } from "../seo.ts";
 import type { Recommendation } from "../match";
 import { isGuideProvider } from "../guide/providers";
 import { formatDate, formatMoney, renderMessage } from "./format";
@@ -83,7 +85,7 @@ export function reportMarkdown(lang: Lang, rec: Recommendation, report: CheckRep
   if (best) {
     out.push(`## ${t("report.next")}`, "", `\`merqli connect ${best.provider_id}\``, "");
     if (isGuideProvider(best.provider_id)) {
-      out.push(t("report.guide", { url: `https://merqli.com/${lang}/guide/${best.provider_id}` }), "");
+      out.push(t("report.guide", { url: `${SITE}${localePath(lang, `/guide/${best.provider_id}`)}` }), "");
     }
   }
   out.push("---", t("report.disclaimer"), "");

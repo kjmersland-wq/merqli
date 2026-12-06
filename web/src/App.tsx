@@ -1,7 +1,7 @@
 import { lazy } from "react";
-import { Navigate, Route, Routes, useParams } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Layout } from "./components/Layout";
-import { DEFAULT_LANG, isLang } from "./i18n/config";
+import { DEFAULT_LANG, LANG_IDS, type Lang } from "./i18n/locales.ts";
 import { I18nProvider } from "./i18n/I18nProvider";
 import { GuideOverview, GuideProviderPage } from "./pages/Guide";
 import { Home } from "./pages/Home";
@@ -16,21 +16,7 @@ const Design = import.meta.env.DEV
   ? lazy(() => import("./pages/Design").then((m) => ({ default: m.Design })))
   : () => null;
 
-function LangRoutes() {
-  const { lang } = useParams();
-  if (!isLang(lang)) {
-    // An address that does not start with a language: show the English not-found page (the
-    // server already answered 404 for it, see public/404 handling in wrangler.jsonc).
-    return (
-      <I18nProvider lang={DEFAULT_LANG}>
-        <Routes>
-          <Route element={<Layout unknownLang />}>
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </I18nProvider>
-    );
-  }
+function LangRoutes({ lang }: { lang: Lang }) {
   return (
     <I18nProvider lang={lang}>
       <Routes>
@@ -55,11 +41,22 @@ function LangRoutes() {
   );
 }
 
+/** Client-side safety net only. The real 301s for old addresses are in public/_redirects. */
+function RedirectTo({ from, to }: { from: string; to: string }) {
+  const { pathname, search, hash } = useLocation();
+  const rest = pathname.slice(from.length) || (to ? "" : "/");
+  return <Navigate replace to={`${to}${rest}${search}${hash}`} />;
+}
+
 export function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to={`/${DEFAULT_LANG}`} replace />} />
-      <Route path="/:lang/*" element={<LangRoutes />} />
+      <Route path="/en/*" element={<RedirectTo from="/en" to="" />} />
+      <Route path="/nb/*" element={<RedirectTo from="/nb" to="/no" />} />
+      {LANG_IDS.filter((l) => l !== DEFAULT_LANG).map((l) => (
+        <Route key={l} path={`/${l}/*`} element={<LangRoutes lang={l} />} />
+      ))}
+      <Route path="/*" element={<LangRoutes lang="en" />} />
     </Routes>
   );
 }

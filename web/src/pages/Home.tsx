@@ -4,7 +4,7 @@ import { useI18n } from "../i18n/I18nProvider";
 const FEATURES = ["sdk", "mor", "limits"] as const;
 
 export function Home() {
-  const { lang, t } = useI18n();
+  const { t, path } = useI18n();
   return (
     <>
       <section className="hero">
@@ -12,10 +12,10 @@ export function Home() {
         <h1>{t("home.title")}</h1>
         <p className="lead">{t("home.lead")}</p>
         <div className="cta-row">
-          <Link className="btn btn-primary" to={`/${lang}/start`}>
+          <Link className="btn btn-primary" to={path("/start")}>
             {t("home.cta.primary")}
           </Link>
-          <Link className="btn btn-secondary" to={`/${lang}/pricing`}>
+          <Link className="btn btn-secondary" to={path("/pricing")}>
             {t("home.cta.secondary")}
           </Link>
         </div>

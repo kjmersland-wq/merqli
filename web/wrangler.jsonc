@@ -17,7 +17,7 @@
     // Every public page is prerendered to a static file (scripts/prerender.mjs). An unknown path
     // gets dist/404.html with a real 404 status instead of the SPA fallback answering 200.
     "not_found_handling": "404-page",
-    // /en/pricing serves en/pricing.html; /en/pricing/ redirects to /en/pricing.
+    // /pricing serves pricing.html and /pl/pricing serves pl/pricing.html; a trailing slash redirects.
     "html_handling": "drop-trailing-slash"
   }
 }

@@ -88,13 +88,17 @@ test("matcher sources have no provider-specific branch", () => {
   }
 });
 
-test("every key used by the tax UI exists in both languages", () => {
+test("every key used by the tax UI exists in every language", () => {
   const en = JSON.parse(readFileSync(new URL("../../../locales/en.json", import.meta.url), "utf8"));
-  const nb = JSON.parse(readFileSync(new URL("../../../locales/nb.json", import.meta.url), "utf8"));
   const enMsg = JSON.parse(readFileSync(new URL("../../../sdk/merqli/data/messages.en.json", import.meta.url), "utf8"));
-  const nbMsg = JSON.parse(readFileSync(new URL("../../../sdk/merqli/data/messages.nb.json", import.meta.url), "utf8"));
   const E = { ...enMsg, ...en };
-  const N = { ...nbMsg, ...nb };
+  const others = ["no", "pl", "sv", "de"].map((l) => ({
+    l,
+    m: {
+      ...JSON.parse(readFileSync(new URL(`../../../sdk/merqli/data/messages.${l}.json`, import.meta.url), "utf8")),
+      ...JSON.parse(readFileSync(new URL(`../../../locales/${l}.json`, import.meta.url), "utf8")),
+    } as Record<string, string>,
+  }));
   const keys = [
     ...["mor", "self", "unsure"].flatMap((c) => [`start.tax.${c}`, `start.tax.${c}.hint`, `match.tax.choice.${c}`]),
     ...["seller", "files", "refunds", "fee", "payout", "flex", "switch"].map((r) => `start.tax.row.${r}`),
@@ -107,7 +111,7 @@ test("every key used by the tax UI exists in both languages", () => {
   ];
   for (const key of keys) {
     assert.ok(E[key], `en is missing ${key}`);
-    assert.ok(N[key], `nb is missing ${key}`);
+    for (const { l, m } of others) assert.ok(m[key], `${l} is missing ${key}`);
   }
 });
 
@@ -127,11 +131,14 @@ test("freshness table matches Python and uses the 120 day limit", async () => {
   }
 });
 
-test("freshness UI strings exist in both languages", () => {
+test("freshness UI strings exist in every language", () => {
   const en = JSON.parse(readFileSync(new URL("../../../locales/en.json", import.meta.url), "utf8"));
-  const nb = JSON.parse(readFileSync(new URL("../../../locales/nb.json", import.meta.url), "utf8"));
   for (const key of ["start.rules_checked", "start.stale", "start.stale.link"]) {
-    assert.ok(en[key] && nb[key], key);
+    assert.ok(en[key], key);
+    for (const l of ["no", "pl", "sv", "de"]) {
+      const m = JSON.parse(readFileSync(new URL(`../../../locales/${l}.json`, import.meta.url), "utf8"));
+      assert.ok(m[key], `${l}: ${key}`);
+    }
   }
 });
 
