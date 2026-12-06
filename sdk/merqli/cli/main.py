@@ -73,6 +73,18 @@ def _ask_missing(
     return country, entity, sells
 
 
+def _ask_tax(as_json: bool) -> str:
+    """Ask who handles VAT only when a person is at the keyboard; otherwise "unsure"."""
+    if as_json or not sys.stdin.isatty():
+        return "unsure"
+    answer: str = typer.prompt(
+        "Who handles VAT and sales tax? mor = the provider (Merchant of Record), "
+        "self = you (payment processor), unsure",
+        default="unsure",
+    )
+    return answer
+
+
 @app.command()
 def check(
     url: Annotated[str | None, typer.Argument(help="Your site, for the readiness scan.")] = None,
@@ -85,9 +97,20 @@ def check(
     currency: Annotated[str, typer.Option(help="Price currency.")] = "usd",
     billing: Annotated[str, typer.Option(help="one_time, subscription or both.")] = "both",
     license_keys: Annotated[bool, typer.Option(help="You need license keys.")] = False,
-    processor_ok: Annotated[
-        bool, typer.Option(help="Also rank processors (you handle VAT yourself).")
-    ] = False,
+    tax: Annotated[
+        str | None,
+        typer.Option(
+            "--tax",
+            help="Who handles VAT and sales tax: mor (the provider), self (you) or unsure.",
+        ),
+    ] = None,
+    monthly_sales: Annotated[
+        str | None, typer.Option(help="under_20, 20_to_200 or over_200 sales a month.")
+    ] = None,
+    buyers: Annotated[
+        str, typer.Option(help="mostly_home_country, eu or worldwide.")
+    ] = "worldwide",
+    processor_ok: Annotated[bool, typer.Option("--processor-ok", hidden=True)] = False,
     lang: Annotated[str, typer.Option(help="Output language: en or nb.")] = "en",
     as_json: Annotated[bool, typer.Option("--json", help="Machine-readable output.")] = False,
     insecure_allow_private_network: Annotated[
@@ -104,6 +127,8 @@ def check(
     country, entity, flat = (
         _ask_missing(country, entity, flat) if not as_json else (country, entity, flat)
     )
+    if tax is None:
+        tax = "unsure" if processor_ok else _ask_tax(as_json)
     try:
         answers = Answers.model_validate(
             {
@@ -114,7 +139,9 @@ def check(
                 "currency": currency,
                 "billing": billing,
                 "needs_license_keys": license_keys,
-                "wants_mor": not processor_ok,
+                "tax_handling": tax,
+                "monthly_sales": monthly_sales,
+                "buyers": buyers,
             }
         )
     except ValueError as exc:

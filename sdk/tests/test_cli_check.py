@@ -113,3 +113,20 @@ def test_report_shows_source_for_checks_and_the_honesty_line() -> None:
     )
     assert "It is not an approval" in text
     assert "https://docs.dodopayments.com" in text
+
+
+def test_check_tax_flag_json_and_markdown(local_site: str) -> None:
+    base = ["check", local_site, "--country", "PL", "--entity", "individual", "--sells", "saas",
+            "--insecure-allow-private-network"]  # fmt: skip
+    mor = json.loads(runner.invoke(app, [*base, "--tax", "mor", "--json"]).output)
+    assert mor["recommendation"]["answers"]["tax_handling"] == "mor"
+    assert mor["recommendation"]["tax_advice"] is None
+    unsure = json.loads(runner.invoke(app, [*base, "--json"]).output)  # no TTY: asks nothing
+    assert unsure["recommendation"]["answers"]["tax_handling"] == "unsure"
+    assert unsure["recommendation"]["tax_advice"]["recommended"] == "mor"
+    alias = json.loads(runner.invoke(app, [*base, "--processor-ok", "--json"]).output)
+    assert alias["recommendation"]["answers"]["tax_handling"] == "unsure"
+    text = runner.invoke(app, [*base, "--tax", "self", "--lang", "nb"]).output
+    assert "Jeg tar det selv" in text
+    en = runner.invoke(app, base).output
+    assert "Our suggestion:" in en
