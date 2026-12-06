@@ -25,7 +25,10 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
 ];
 export type Billing = "one_time" | "subscription" | "both";
 export type Status = "eligible" | "needs_check" | "not_eligible";
-export type Section = "main" | "self_vat" | "not_available";
+export type Section = "main" | "other_model" | "not_available";
+export type TaxHandling = "mor" | "self" | "unsure";
+export type MonthlySales = "under_20" | "20_to_200" | "over_200";
+export type Buyers = "mostly_home_country" | "eu" | "worldwide";
 export type AdapterStatus = "available" | "planned" | "none";
 export type Role = "merchant_of_record" | "processor";
 
@@ -42,6 +45,10 @@ export interface AnswersInput {
   currency?: string;
   billing?: Billing;
   needs_license_keys?: boolean;
+  tax_handling?: TaxHandling;
+  monthly_sales?: MonthlySales | null;
+  buyers?: Buyers;
+  /** Accepted for one release: true means "mor", false means "self". */
   wants_mor?: boolean;
 }
 
@@ -53,7 +60,9 @@ export interface Answers {
   currency: string;
   billing: Billing;
   needs_license_keys: boolean;
-  wants_mor: boolean;
+  tax_handling: TaxHandling;
+  monthly_sales: MonthlySales | null;
+  buyers: Buyers;
 }
 
 export interface Reason {
@@ -94,14 +103,33 @@ export interface ExcludedProvider {
   source: string;
 }
 
+export interface TaxExample {
+  mor_provider_id: string;
+  mor_fee: FeeBreakdown;
+  processor_provider_id: string;
+  processor_fee: FeeBreakdown;
+  sales_per_month: number | null;
+  yearly_gap: Money | null;
+  gap_direction: "mor_costs_more" | "mor_costs_less" | null;
+  approximate: boolean;
+}
+
+export interface TaxAdvice {
+  recommended: "mor" | "self";
+  confidence: "high" | "medium" | "low";
+  reasons: Reason[];
+  example: TaxExample | null;
+}
+
 export interface Recommendation {
   answers: Answers;
   best: string | null;
   main: ProviderMatch[];
-  self_vat: ProviderMatch[];
+  other_model: ProviderMatch[];
   not_available: ProviderMatch[];
   excluded: ExcludedProvider[];
   verified_at: string;
+  tax_advice: TaxAdvice | null;
 }
 
 // -- provider data (as exported by scripts/export_web_data.py) --
@@ -178,7 +206,16 @@ export interface Provider {
   verified_at: string;
 }
 
+export interface TaxFact {
+  summary: Record<string, string>;
+  source: string;
+  amount: number | null;
+  currency: string | null;
+  confidence: "verified" | "secondary" | "estimate";
+}
+
 export interface ProviderData {
+  tax_context: Record<string, TaxFact>;
   providers: Provider[];
   excluded: { id: string; name: string; reason: string; source: string }[];
   verified_at: string;

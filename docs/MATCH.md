@@ -32,14 +32,52 @@ Two scores, never mixed:
 2. **Fit score, 0-100**, base 50, every adjustment is a `Reason` with its points:
    fee up to +30 (cheapest fee / this fee), feature yes +5 / no -15 (subscriptions, license keys),
    Merqli adapter available +5 / planned +2, any `check` -15. A fee that omits a fixed local part is
-   marked approximate, scores a neutral 15 and is left out of the "cheapest" baseline.
+   marked approximate, scores a neutral 15 and is left out of the "cheapest" baseline. A provider
+   with `fees.quote_only: true` (no published rate) is treated the same way with reason
+   `quote_only`: the UI says "Pricing on request" and shows no "you keep" number.
 3. **Ranking**: eligible before needs-check, then fit, then lower fee, then id.
-   Sections: main, "Processors: you handle VAT yourself" (when you want a Merchant of Record), not
-   available. Lemon Squeezy is never ranked; it is listed under "Not available" with the reason.
+   Sections: `main`, `other_model` (the role you did not pick, see below) and not available. Lemon Squeezy is never ranked; it is listed under "Not available" with the reason.
 4. **Fees** are integer minor units. Percentages are decimal strings handled with `Decimal`
    (Python) or `BigInt` (TypeScript), rounded half up once at the end.
 
 There is no provider-specific `if` in code. Adding a provider is a data change.
+
+## Who handles VAT and sales tax
+
+`Answers.tax_handling` is `mor`, `self` or `unsure` (default). It replaces `wants_mor`, which is
+accepted for one release (`true` maps to `mor`, `false` to `self`; the new field wins when both
+are present). Optional fine-tune answers: `monthly_sales` (`under_20`, `20_to_200`, `over_200`) and
+`buyers` (`mostly_home_country`, `eu`, `worldwide`; default `worldwide`).
+
+- `mor`: Merchants of Record are main, processors are `other_model` ("If you handle tax yourself").
+- `self`: processors are main, Merchants of Record are `other_model` ("Merchant of Record options:
+  they handle tax for you, for a fee") and get a role badge.
+- `unsure`: everything ranks together, every card carries a role badge, and
+  `Recommendation.tax_advice` holds a deterministic suggestion. Providers of the recommended role
+  get `TAX_ADVICE_BONUS` fit points, shown as a Reason. Eligibility still sorts first, so a
+  recommended role with only "verify" providers can rank below an eligible provider of the other.
+
+Advice lives in `sdk/merqli/match/tax.py` (TypeScript port: `web/src/match/tax.ts`):
+
+1. **Data-forced**: if no provider of one role is eligible or `check` for the answers, the other
+   role is recommended with high confidence and the reason says why.
+2. Otherwise at most five named scored rules vote: `solo_entity`, `consumers_regions`,
+   `low_volume`, `high_volume_company`, `subscriptions_regions`. The higher side wins; a tie goes to
+   a Merchant of Record with "Start simple. You can switch later." Confidence is `high` for a gap of
+   4 or more, `medium` for 2 or 3, otherwise `low`.
+3. A worked example compares the cheapest candidate of each role with `compute_fee`. A yearly gap
+   appears only when `monthly_sales` is set and neither fee is approximate. It counts provider
+   fees only and says so; Merqli never invents the cost of doing tax work.
+
+The sourced `tax_context` block in `providers.yaml` (EU One Stop Shop and its EUR 10,000 threshold
+for sellers established in one member state, Poland's VAT exemption threshold) feeds the explainer
+and the rule sources. A fact without a source is never shown; the UI says "Check with a local
+adviser." Poland's threshold is `confidence: secondary`: gov.pl's deregulation page gives PLN
+240,000, while the English podatki.gov.pl page still lists PLN 200,000 (checked 2026-12-06).
+
+Provider fields added in 2.5e: `role_source` (an official page stating the role, or `check`;
+required for every Merchant of Record) and `payout` (a sourced `{summary: {en, nb}}`, filled only
+where verified).
 
 ### Cross-language contract
 

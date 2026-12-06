@@ -12,8 +12,13 @@ delete the row. See [`VOICE.md`](VOICE.md).
 | `fix.not_bot_blocked` | Let the review bot in ... | Slipp vurderingsroboten inn ... | "vurderingsroboten" is a compound I made up. |
 | `readiness.manual.no_fake_social_proof` | Do not show invented testimonials ... | Ikke vis oppdiktede anbefalinger ... | "oppdiktede anbefalinger" vs "falske omtaler". |
 | `scan.check.mor_clause.title` | Terms name the Merchant of Record | Vilkårene nevner Merchant of Record | No common Norwegian term; kept in English on purpose. |
-| `start.wants_mor` | I want the provider to handle VAT ... | Jeg vil at leverandøren skal håndtere MVA ... | Uses "MVA" in capitals here; elsewhere "mva." |
 | `start.keep_line` | On a {price} sale you keep {keep} | På et salg på {price} sitter du igjen med {keep} | "sitter du igjen med" is idiomatic but informal. |
 | `start.hero.line` | {status}, {ready} of {total} ready | {status}, {ready} av {total} klare | Agreement of "klare" with the status word. |
 | `start.entity.*.hint_example` | ... for example {example} | ... for eksempel {example} | Local legal-form names are not translated. |
 | `cli.*`, `connect.*`, `golive.*`, `doctor.*` (all of them) | see `messages.en.json` | see `messages.nb.json` | Written natively but not yet read by a Norwegian speaker. Most unsure: `connect.line.manual_done` ("Gjort av deg"), `connect.step.verify_event.title`, `doctor.webhook.title`, `golive.remaining`, and "sandkassekasse" for a sandbox checkout. |
+| `start.tax.mor` / `start.tax.self` / `start.tax.unsure` | Let the provider handle VAT and sales tax for me ... | La leverandøren ta seg av mva og salgsskatt for meg ... | Labels follow the brief. "salgsskatt" is not a Norwegian tax term (it is US sales tax); consider "mva og andre salgsavgifter". |
+| `match.tax.model.self` | handling tax yourself | å ta skatten selv | Used inside "Vi foreslår {model}."; reads fine, but "skatten" for mva is loose. |
+| `match.tax.rule.*` | see `messages.en.json` | see `messages.nb.json` | "har sjelden en regnskapsfører på lur" is idiomatic but informal. |
+| `start.tax.row.*` | see `locales/en.json` | see `locales/nb.json` | "mva- og OSS-meldinger" for VAT and OSS returns; confirm the usual term. |
+| `start.other_model.merchant_of_record` | Merchant of Record options: ... | Merchant of Record-alternativer: ... | Hyphenated compound with an English term. |
+| `match.approx.quote_only`, `start.pricing_on_request` | Pricing on request | Pris på forespørsel | Fine, but "Pris etter avtale" may be more common. |

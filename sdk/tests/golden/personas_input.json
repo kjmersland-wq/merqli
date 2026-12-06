@@ -6,7 +6,8 @@
       "entity": "individual",
       "sells": [
         "saas"
-      ]
+      ],
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "dodo",
@@ -19,7 +20,7 @@
         "polar",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "mollie",
         "paypal"
       ],
@@ -31,7 +32,8 @@
         "dodo",
         "creem",
         "fastspring"
-      ]
+      ],
+      "tax_advice": null
     }
   },
   {
@@ -41,7 +43,8 @@
       "entity": "sole_trader",
       "sells": [
         "wordpress_plugin_theme"
-      ]
+      ],
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "dodo",
@@ -55,7 +58,7 @@
         "stripe_managed_payments",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
@@ -63,7 +66,8 @@
       "not_available": {},
       "eligible": [
         "dodo"
-      ]
+      ],
+      "tax_advice": null
     }
   },
   {
@@ -73,7 +77,8 @@
       "entity": "company",
       "sells": [
         "physical_goods"
-      ]
+      ],
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "gumroad",
@@ -81,7 +86,7 @@
         "gumroad",
         "fastspring"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
@@ -94,7 +99,8 @@
         "polar": "product_no",
         "stripe_managed_payments": "product_no"
       },
-      "eligible": []
+      "eligible": [],
+      "tax_advice": null
     }
   },
   {
@@ -104,7 +110,8 @@
       "entity": "individual",
       "sells": [
         "services"
-      ]
+      ],
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "dodo",
@@ -114,7 +121,7 @@
         "fastspring",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "paypal"
       ],
@@ -125,7 +132,8 @@
         "paddle": "product_no",
         "stripe_managed_payments": "entity_no"
       },
-      "eligible": []
+      "eligible": [],
+      "tax_advice": null
     }
   },
   {
@@ -136,7 +144,8 @@
       "sells": [
         "digital_content"
       ],
-      "billing": "subscription"
+      "billing": "subscription",
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "fastspring",
@@ -149,7 +158,7 @@
         "polar",
         "stripe_managed_payments"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
@@ -160,7 +169,8 @@
       "eligible": [
         "fastspring",
         "gumroad"
-      ]
+      ],
+      "tax_advice": null
     }
   },
   {
@@ -171,7 +181,8 @@
       "sells": [
         "ai_app"
       ],
-      "needs_license_keys": true
+      "needs_license_keys": true,
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "dodo",
@@ -185,7 +196,7 @@
         "stripe_managed_payments",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
@@ -195,7 +206,8 @@
         "dodo",
         "creem",
         "polar"
-      ]
+      ],
+      "tax_advice": null
     }
   },
   {
@@ -206,7 +218,8 @@
       "sells": [
         "downloadable_software"
       ],
-      "billing": "one_time"
+      "billing": "one_time",
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "fastspring",
@@ -219,7 +232,7 @@
         "polar",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
@@ -229,7 +242,8 @@
       },
       "eligible": [
         "fastspring"
-      ]
+      ],
+      "tax_advice": null
     }
   },
   {
@@ -239,7 +253,8 @@
       "entity": "company",
       "sells": [
         "marketplace"
-      ]
+      ],
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "dodo",
@@ -249,7 +264,7 @@
         "fastspring",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "paypal"
       ],
@@ -260,7 +275,8 @@
         "paddle": "product_no",
         "stripe_managed_payments": "product_no"
       },
-      "eligible": []
+      "eligible": [],
+      "tax_advice": null
     }
   },
   {
@@ -271,31 +287,33 @@
       "sells": [
         "saas"
       ],
-      "wants_mor": false
+      "tax_handling": "self"
     },
     "expect": {
-      "best": "dodo",
+      "best": "stripe",
       "main": [
+        "stripe",
+        "mollie",
+        "paypal"
+      ],
+      "other_model": [
         "dodo",
         "creem",
         "polar",
         "fastspring",
         "freemius",
         "paddle",
-        "stripe",
-        "mollie",
-        "paypal",
         "stripe_managed_payments",
         "gumroad"
       ],
-      "self_vat": [],
       "not_available": {},
       "eligible": [
         "dodo",
         "creem",
         "polar",
         "fastspring"
-      ]
+      ],
+      "tax_advice": null
     }
   },
   {
@@ -306,7 +324,8 @@
       "sells": [
         "saas",
         "services"
-      ]
+      ],
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "dodo",
@@ -316,7 +335,7 @@
         "fastspring",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
@@ -327,12 +346,15 @@
         "paddle": "product_no",
         "stripe_managed_payments": "product_no"
       },
-      "eligible": []
+      "eligible": [],
+      "tax_advice": null
     }
   },
   {
     "id": "skipped_everything",
-    "answers": {},
+    "answers": {
+      "tax_handling": "mor"
+    },
     "expect": {
       "best": "dodo",
       "main": [
@@ -345,13 +367,14 @@
         "stripe_managed_payments",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
       ],
       "not_available": {},
-      "eligible": []
+      "eligible": [],
+      "tax_advice": null
     }
   },
   {
@@ -363,7 +386,8 @@
         "digital_content",
         "saas"
       ],
-      "billing": "one_time"
+      "billing": "one_time",
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "fastspring",
@@ -376,7 +400,7 @@
         "stripe_managed_payments",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
@@ -386,7 +410,8 @@
       },
       "eligible": [
         "fastspring"
-      ]
+      ],
+      "tax_advice": null
     }
   },
   {
@@ -398,7 +423,8 @@
         "saas"
       ],
       "price_minor": 4900,
-      "currency": "eur"
+      "currency": "eur",
+      "tax_handling": "mor"
     },
     "expect": {
       "best": "dodo",
@@ -412,7 +438,7 @@
         "stripe_managed_payments",
         "gumroad"
       ],
-      "self_vat": [
+      "other_model": [
         "stripe",
         "mollie",
         "paypal"
@@ -423,7 +449,239 @@
         "polar",
         "fastspring",
         "creem"
-      ]
+      ],
+      "tax_advice": null
+    }
+  },
+  {
+    "id": "pl_individual_unsure_saas",
+    "answers": {
+      "country": "PL",
+      "entity": "individual",
+      "sells": [
+        "saas"
+      ],
+      "tax_handling": "unsure"
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "creem",
+        "fastspring",
+        "freemius",
+        "paddle",
+        "polar",
+        "mollie",
+        "paypal",
+        "gumroad"
+      ],
+      "other_model": [],
+      "not_available": {
+        "stripe": "entity_no",
+        "stripe_managed_payments": "entity_no"
+      },
+      "eligible": [
+        "dodo",
+        "creem",
+        "fastspring"
+      ],
+      "tax_advice": {
+        "recommended": "mor",
+        "confidence": "high",
+        "reasons": [
+          "tax_rule_solo_entity",
+          "tax_rule_consumers_regions"
+        ]
+      }
+    }
+  },
+  {
+    "id": "no_sole_trader_self_saas",
+    "answers": {
+      "country": "NO",
+      "entity": "sole_trader",
+      "sells": [
+        "saas"
+      ],
+      "tax_handling": "self"
+    },
+    "expect": {
+      "best": "stripe",
+      "main": [
+        "stripe",
+        "mollie",
+        "paypal"
+      ],
+      "other_model": [
+        "dodo",
+        "fastspring",
+        "freemius",
+        "creem",
+        "paddle",
+        "polar",
+        "stripe_managed_payments",
+        "gumroad"
+      ],
+      "not_available": {},
+      "eligible": [
+        "dodo",
+        "fastspring"
+      ],
+      "tax_advice": null
+    }
+  },
+  {
+    "id": "us_company_services_unsure",
+    "answers": {
+      "country": "US",
+      "entity": "company",
+      "sells": [
+        "services"
+      ],
+      "tax_handling": "unsure"
+    },
+    "expect": {
+      "best": "dodo",
+      "main": [
+        "dodo",
+        "polar",
+        "fastspring",
+        "stripe",
+        "paypal",
+        "gumroad"
+      ],
+      "other_model": [],
+      "not_available": {
+        "creem": "product_no",
+        "freemius": "product_no",
+        "mollie": "country_no",
+        "paddle": "product_no",
+        "stripe_managed_payments": "product_no"
+      },
+      "eligible": [],
+      "tax_advice": {
+        "recommended": "mor",
+        "confidence": "medium",
+        "reasons": [
+          "tax_rule_consumers_regions"
+        ]
+      }
+    }
+  },
+  {
+    "id": "de_company_over_200_unsure",
+    "answers": {
+      "country": "DE",
+      "entity": "company",
+      "sells": [
+        "saas"
+      ],
+      "tax_handling": "unsure",
+      "monthly_sales": "over_200",
+      "buyers": "eu"
+    },
+    "expect": {
+      "best": "fastspring",
+      "main": [
+        "fastspring",
+        "dodo",
+        "freemius",
+        "creem",
+        "paddle",
+        "polar",
+        "stripe",
+        "mollie",
+        "paypal",
+        "stripe_managed_payments",
+        "gumroad"
+      ],
+      "other_model": [],
+      "not_available": {},
+      "eligible": [
+        "fastspring"
+      ],
+      "tax_advice": {
+        "recommended": "self",
+        "confidence": "low",
+        "reasons": [
+          "tax_rule_high_volume_company",
+          "tax_rule_consumers_regions"
+        ]
+      }
+    }
+  },
+  {
+    "id": "se_individual_saas_mor",
+    "answers": {
+      "country": "SE",
+      "entity": "individual",
+      "sells": [
+        "saas"
+      ],
+      "tax_handling": "mor"
+    },
+    "expect": {
+      "best": "fastspring",
+      "main": [
+        "fastspring",
+        "dodo",
+        "freemius",
+        "creem",
+        "paddle",
+        "polar",
+        "gumroad"
+      ],
+      "other_model": [
+        "stripe",
+        "mollie",
+        "paypal"
+      ],
+      "not_available": {
+        "stripe_managed_payments": "entity_no"
+      },
+      "eligible": [
+        "fastspring"
+      ],
+      "tax_advice": null
+    }
+  },
+  {
+    "id": "us_company_physical_goods_unsure",
+    "answers": {
+      "country": "US",
+      "entity": "company",
+      "sells": [
+        "physical_goods"
+      ],
+      "tax_handling": "unsure"
+    },
+    "expect": {
+      "best": "gumroad",
+      "main": [
+        "gumroad",
+        "fastspring",
+        "stripe",
+        "paypal"
+      ],
+      "other_model": [],
+      "not_available": {
+        "creem": "product_no",
+        "dodo": "product_no",
+        "freemius": "product_no",
+        "mollie": "country_no",
+        "paddle": "product_no",
+        "polar": "product_no",
+        "stripe_managed_payments": "product_no"
+      },
+      "eligible": [],
+      "tax_advice": {
+        "recommended": "mor",
+        "confidence": "low",
+        "reasons": [
+          "tax_tie"
+        ]
+      }
     }
   }
 ]

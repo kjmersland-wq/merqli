@@ -23,8 +23,8 @@ def run(answers: dict[str, object]):  # type: ignore[no-untyped-def]
     return recommend(Answers(**answers))  # type: ignore[arg-type]
 
 
-def test_there_are_at_least_twelve_personas() -> None:
-    assert len(PERSONAS) >= 12
+def test_there_are_at_least_nineteen_personas() -> None:
+    assert len(PERSONAS) >= 19
 
 
 @pytest.mark.parametrize("persona", PERSONAS, ids=[p["id"] for p in PERSONAS])
@@ -33,11 +33,19 @@ def test_golden_persona(persona: dict[str, object]) -> None:
     expect = persona["expect"]  # type: ignore[index]
     assert rec.best == expect["best"]
     assert [m.provider_id for m in rec.main] == expect["main"]
-    assert [m.provider_id for m in rec.self_vat] == expect["self_vat"]
+    assert [m.provider_id for m in rec.other_model] == expect["other_model"]
     assert {
         m.provider_id: m.main_reason.code for m in rec.not_available if m.main_reason
     } == expect["not_available"]
     assert [m.provider_id for m in rec.ranked if m.status == "eligible"] == expect["eligible"]
+    advice = rec.tax_advice
+    if expect["tax_advice"] is None:
+        assert advice is None
+    else:
+        assert advice is not None
+        assert advice.recommended == expect["tax_advice"]["recommended"]
+        assert advice.confidence == expect["tax_advice"]["confidence"]
+        assert [r.code for r in advice.reasons] == expect["tax_advice"]["reasons"]
 
 
 def snapshot() -> list[dict[str, object]]:
@@ -74,21 +82,32 @@ def test_example_fee_from_the_brief() -> None:
     assert render("en", "match.score.fee", dodo.reasons[0].params).startswith("On your sale")
 
 
-def test_processor_is_listed_but_demoted_when_mor_wanted_and_not_when_not() -> None:
-    wanted = run({"country": "NO", "entity": "sole_trader", "sells": ["saas"]})
-    assert {m.provider_id for m in wanted.self_vat} == {"stripe", "paypal", "mollie"}
-    assert all(m.role == "processor" for m in wanted.self_vat)
-    assert all(m.role == "merchant_of_record" for m in wanted.main)
-    not_wanted = run(
-        {"country": "NO", "entity": "sole_trader", "sells": ["saas"], "wants_mor": False}
-    )
-    assert not not_wanted.self_vat and "stripe" in [m.provider_id for m in not_wanted.main]
+def test_tax_handling_decides_which_role_is_main() -> None:
+    base = {"country": "NO", "entity": "sole_trader", "sells": ["saas"]}
+    mor = run({**base, "tax_handling": "mor"})
+    assert {m.provider_id for m in mor.other_model} >= {"stripe", "paypal", "mollie"}
+    assert all(m.role == "processor" for m in mor.other_model)
+    assert all(m.role == "merchant_of_record" for m in mor.main)
+    own = run({**base, "tax_handling": "self"})
+    assert all(m.role == "processor" for m in own.main)
+    assert all(m.role == "merchant_of_record" for m in own.other_model)
+    assert own.tax_advice is None and mor.tax_advice is None
+    unsure = run(base)  # default
+    assert unsure.tax_advice is not None and not unsure.other_model
+    assert {m.role for m in unsure.main} == {"merchant_of_record", "processor"}
+
+
+def test_legacy_wants_mor_maps_for_one_release() -> None:
+    assert Answers(**{"wants_mor": True}).tax_handling == "mor"  # type: ignore[arg-type]
+    assert Answers(**{"wants_mor": False}).tax_handling == "self"  # type: ignore[arg-type]
+    both = Answers(**{"wants_mor": False, "tax_handling": "unsure"})  # type: ignore[arg-type]
+    assert both.tax_handling == "unsure"  # the new field wins
 
 
 def test_check_never_ranks_above_yes() -> None:
     for persona in PERSONAS:
         rec = run(persona["answers"])
-        for section in (rec.main, rec.self_vat):
+        for section in (rec.main, rec.other_model):
             statuses = [m.status for m in section]
             assert statuses == sorted(statuses, key=lambda s: s != "eligible")
 
@@ -131,7 +150,9 @@ answers_strategy = st.builds(
     price_minor=st.integers(min_value=1, max_value=10_000_000),
     billing=st.sampled_from(["one_time", "subscription", "both"]),
     needs_license_keys=st.booleans(),
-    wants_mor=st.booleans(),
+    tax_handling=st.sampled_from(["mor", "self", "unsure"]),
+    monthly_sales=st.one_of(st.none(), st.sampled_from(["under_20", "20_to_200", "over_200"])),
+    buyers=st.sampled_from(["mostly_home_country", "eu", "worldwide"]),
 )
 
 
@@ -207,3 +228,93 @@ def test_quote_only_fee_is_never_cheapest_and_shows_no_keep_number() -> None:
         if r.code == "fee_score"
     )
     assert (reason.points or 0) <= cheapest_fee_points
+
+
+def test_unsure_gives_the_recommended_role_a_named_bonus_with_a_reason() -> None:
+    from merqli.match.tax import ROLE_FOR, TAX_ADVICE_BONUS
+
+    rec = run({"country": "PL", "entity": "individual", "sells": ["saas"]})
+    advice = rec.tax_advice
+    assert advice is not None and advice.recommended == "mor"
+    for match in rec.ranked:
+        bonus = [r for r in match.reasons if r.code == "tax_advice"]
+        if match.status != "not_eligible" and match.role == ROLE_FOR[advice.recommended]:
+            assert [r.points for r in bonus] == [TAX_ADVICE_BONUS]
+        else:
+            assert not bonus
+
+
+def test_data_forced_rule_wins_when_one_role_has_no_candidate() -> None:
+    """With no Merchant of Record open to the answers, advice is forced to ``self`` (and back)."""
+    from merqli.match.data import ProviderData
+
+    answers = Answers(country="US", entity="company", sells=("services",))
+    only_processors = ProviderData(
+        verified_at_default=DATA.verified_at_default,
+        providers=tuple(p for p in DATA.providers if p.role == "processor"),
+        tax_context=DATA.tax_context,
+    )
+    forced = recommend(answers, only_processors).tax_advice
+    assert forced is not None and forced.recommended == "self" and forced.confidence == "high"
+    assert [r.code for r in forced.reasons] == ["tax_forced"]
+    only_mors = ProviderData(
+        verified_at_default=DATA.verified_at_default,
+        providers=tuple(  # skip providers whose fees build on a processor we dropped
+            p for p in DATA.providers if p.role == "merchant_of_record" and not p.fees.builds_on
+        ),
+        tax_context=DATA.tax_context,
+    )
+    forced_back = recommend(answers, only_mors).tax_advice
+    assert forced_back is not None and forced_back.recommended == "mor"
+
+
+def test_ties_go_to_mor_with_the_start_simple_reason() -> None:
+    rec = run({"country": "US", "entity": "company", "sells": ["physical_goods"]})
+    advice = rec.tax_advice
+    assert advice is not None and advice.recommended == "mor" and advice.confidence == "low"
+    assert advice.reasons[-1].code == "tax_tie"
+    assert render("en", advice.reasons[-1].message_key, {}) == (
+        "Start simple. You can switch later."
+    )
+
+
+def test_at_most_five_named_scored_rules() -> None:
+    from merqli.match.tax import RULES
+
+    assert len(RULES) <= 5 and len({r.id for r in RULES}) == len(RULES)
+
+
+def test_worked_example_gap_flags_approximate_fees_and_never_invents_tax_work() -> None:
+    rec = run(
+        {
+            "country": "PL",
+            "entity": "individual",
+            "sells": ["saas"],
+            "monthly_sales": "under_20",
+            "currency": "usd",
+        }
+    )
+    example = rec.tax_advice.example if rec.tax_advice else None
+    assert example is not None and example.sales_per_month == 10
+    # Stripe's fixed fee is local-currency, so its estimate is approximate and no gap is given.
+    assert example.approximate and example.yearly_gap is None
+    rec2 = run(
+        {"country": "PL", "entity": "company", "sells": ["saas"], "monthly_sales": "over_200"}
+    )
+    ex2 = rec2.tax_advice.example if rec2.tax_advice else None
+    assert ex2 is not None
+    if ex2.yearly_gap is not None:
+        diff = ex2.mor_fee.provider_fee.amount - ex2.processor_fee.provider_fee.amount
+        assert ex2.yearly_gap.amount == abs(diff) * 400 * 12
+        assert not ex2.mor_fee.approximate and not ex2.processor_fee.approximate
+
+
+def test_matcher_has_no_provider_specific_branch() -> None:
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "merqli" / "match"
+    ids = [p.id for p in DATA.providers]
+    for name in ("engine.py", "tax.py", "fees.py"):
+        text = (root / name).read_text("utf-8")
+        for pid in ids:
+            assert f'"{pid}"' not in text and f"'{pid}'" not in text, (name, pid)

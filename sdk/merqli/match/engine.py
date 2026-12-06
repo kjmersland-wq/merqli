@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from merqli.match.data import Provider, ProviderData, Tri, load_provider_data
 from merqli.match.fees import compute_fee
+from merqli.match.tax import ROLE_FOR, TAX_ADVICE_BONUS, Candidate, make_advice
 from merqli.match.types import (
     Answers,
     ExcludedProvider,
@@ -266,6 +267,22 @@ def recommend(answers: Answers, data: ProviderData | None = None) -> Recommendat
     ]
     cheapest = min((f for f in positive if f > 0), default=1)
 
+    advice = None
+    if answers.tax_handling == "unsure":
+        available = {
+            role: any(e.status != "not_eligible" for e in evals if e.provider.role == role)
+            for role in ("merchant_of_record", "processor")
+        }
+        advice = make_advice(
+            answers,
+            available,  # type: ignore[arg-type]
+            [
+                Candidate(e.provider.id, e.provider.role, e.status, fees[e.provider.id])
+                for e in evals
+            ],
+            data,
+        )
+
     matches: list[ProviderMatch] = []
     for ev in evals:
         provider = ev.provider
@@ -291,12 +308,30 @@ def recommend(answers: Answers, data: ProviderData | None = None) -> Recommendat
             )
             continue
         fit, score_reasons = _score(ev, answers, fee, cheapest)
+        if advice is not None and provider.role == ROLE_FOR[advice.recommended]:
+            fit = min(100, fit + TAX_ADVICE_BONUS)
+            score_reasons.append(
+                Reason(
+                    code="tax_advice",
+                    message_key="match.score.tax_advice",
+                    points=TAX_ADVICE_BONUS,
+                    params={"model": f"t:match.tax.model.{advice.recommended}"},
+                )
+            )
         section: Section = (
-            "self_vat" if answers.wants_mor and provider.role == "processor" else "main"
+            "other_model"
+            if answers.tax_handling != "unsure" and provider.role != ROLE_FOR[answers.tax_handling]
+            else "main"
         )
         reasons = list(ev.checks) + score_reasons
-        if section == "self_vat":
-            reasons.insert(0, Reason(code="self_vat", message_key="match.reason.self_vat"))
+        if section == "other_model":
+            reasons.insert(
+                0,
+                Reason(
+                    code="other_model",
+                    message_key=f"match.reason.other_model_{provider.role}",
+                ),
+            )
         matches.append(
             ProviderMatch(
                 **common,
@@ -318,7 +353,7 @@ def recommend(answers: Answers, data: ProviderData | None = None) -> Recommendat
         )
 
     main = tuple(sorted((m for m in matches if m.section == "main"), key=order))
-    self_vat = tuple(sorted((m for m in matches if m.section == "self_vat"), key=order))
+    other_model = tuple(sorted((m for m in matches if m.section == "other_model"), key=order))
     not_available = tuple(
         sorted((m for m in matches if m.section == "not_available"), key=lambda m: m.provider_id)
     )
@@ -326,11 +361,12 @@ def recommend(answers: Answers, data: ProviderData | None = None) -> Recommendat
         answers=answers,
         best=main[0].provider_id if main else None,
         main=main,
-        self_vat=self_vat,
+        other_model=other_model,
         not_available=not_available,
         excluded=tuple(
             ExcludedProvider(provider_id=x.id, name=x.name, reason=x.reason, source=x.source)
             for x in data.excluded
         ),
         verified_at=data.verified_at,
+        tax_advice=advice,
     )

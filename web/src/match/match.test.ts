@@ -41,7 +41,72 @@ test("a skipped country never becomes a silent yes", () => {
 
 test("Lemon Squeezy is never ranked", () => {
   const rec = recommend({ country: "US", entity: "company" }, data);
-  const ids = [...rec.main, ...rec.self_vat, ...rec.not_available].map((m) => m.provider_id);
+  const ids = [...rec.main, ...rec.other_model, ...rec.not_available].map((m) => m.provider_id);
   assert.ok(!ids.includes("lemon_squeezy"));
   assert.ok(rec.excluded.some((x) => x.provider_id === "lemon_squeezy"));
+});
+
+test("tax advice matches the fixtures in the persona file", () => {
+  const withExpect = read("personas_input.json") as {
+    id: string;
+    answers: AnswersInput;
+    expect: { tax_advice: { recommended: string; confidence: string; reasons: string[] } | null };
+  }[];
+  for (const p of withExpect) {
+    const advice = recommend(p.answers, data).tax_advice;
+    if (p.expect.tax_advice === null) {
+      assert.equal(advice, null, p.id);
+    } else {
+      assert.equal(advice?.recommended, p.expect.tax_advice.recommended, p.id);
+      assert.equal(advice?.confidence, p.expect.tax_advice.confidence, p.id);
+      assert.deepEqual(advice?.reasons.map((r) => r.code), p.expect.tax_advice.reasons, p.id);
+    }
+  }
+});
+
+test("wants_mor is accepted for one release and maps to tax_handling", () => {
+  assert.equal(recommend({ wants_mor: true }, data).answers.tax_handling, "mor");
+  assert.equal(recommend({ wants_mor: false }, data).answers.tax_handling, "self");
+  assert.equal(recommend({ wants_mor: false, tax_handling: "unsure" }, data).answers.tax_handling, "unsure");
+});
+
+test("a quote-only fee is never the cheapest and offers no keep number to score", () => {
+  const rec = recommend({ country: "PL", entity: "company", sells: ["saas"] }, data);
+  const quote = rec.main.find((m) => m.provider_id === "fastspring");
+  const fee = quote?.reasons.find((r) => r.code === "fee_score");
+  assert.equal(quote?.fee.approximate_reason, "quote_only");
+  assert.equal(fee?.message_key, "match.score.fee_quote");
+  assert.deepEqual(fee?.params, {});
+});
+
+test("matcher sources have no provider-specific branch", () => {
+  for (const file of ["engine.ts", "tax.ts", "fees.ts"]) {
+    const text = readFileSync(new URL(file, import.meta.url), "utf8");
+    for (const p of data.providers) {
+      assert.ok(!text.includes(`"${p.id}"`) && !text.includes(`'${p.id}'`), `${file} mentions ${p.id}`);
+    }
+  }
+});
+
+test("every key used by the tax UI exists in both languages", () => {
+  const en = JSON.parse(readFileSync(new URL("../../../locales/en.json", import.meta.url), "utf8"));
+  const nb = JSON.parse(readFileSync(new URL("../../../locales/nb.json", import.meta.url), "utf8"));
+  const enMsg = JSON.parse(readFileSync(new URL("../../../sdk/merqli/data/messages.en.json", import.meta.url), "utf8"));
+  const nbMsg = JSON.parse(readFileSync(new URL("../../../sdk/merqli/data/messages.nb.json", import.meta.url), "utf8"));
+  const E = { ...enMsg, ...en };
+  const N = { ...nbMsg, ...nb };
+  const keys = [
+    ...["mor", "self", "unsure"].flatMap((c) => [`start.tax.${c}`, `start.tax.${c}.hint`, `match.tax.choice.${c}`]),
+    ...["seller", "files", "refunds", "fee", "payout", "flex", "switch"].map((r) => `start.tax.row.${r}`),
+    ...["seller", "files", "refunds", "fee", "flex", "switch"].flatMap((r) => [`start.tax.row.${r}.mor`, `start.tax.row.${r}.self`]),
+    ...Object.keys(data.tax_context).map((k) => `start.tax.link.${k}`),
+    "start.q.tax", "start.suggest.title", "start.suggest.switch", "start.suggest.back",
+    "start.other_model.processor", "start.other_model.merchant_of_record",
+    "start.role.processor", "start.role.merchant_of_record", "start.pricing_on_request",
+    "start.monthly_sales", "start.buyers", "footer.disclaimer",
+  ];
+  for (const key of keys) {
+    assert.ok(E[key], `en is missing ${key}`);
+    assert.ok(N[key], `nb is missing ${key}`);
+  }
 });

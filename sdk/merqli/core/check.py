@@ -55,7 +55,7 @@ def build_report(answers: Answers, scan: ScanResult | None) -> CheckReport:
     rec = recommend(answers)
     if scan is None or scan.error:
         return CheckReport(recommendation=rec, scan=scan)
-    candidates = [m for m in (*rec.main, *rec.self_vat) if m.status != "not_eligible"]
+    candidates = [m for m in (*rec.main, *rec.other_model) if m.status != "not_eligible"]
     ids = [m.provider_id for m in candidates]
     return CheckReport(
         recommendation=rec,
@@ -99,6 +99,22 @@ def report_markdown(report: CheckReport, lang: str = "en") -> str:
         f"_{render(lang, 'report.rules_checked', {'date': format_date(lang, rec.verified_at)})}_"
     )
     out.append("")
+    choice = render(lang, f"match.tax.choice.{rec.answers.tax_handling}")
+    out += [render(lang, "report.tax_choice", {"choice": choice}), ""]
+    if rec.tax_advice is not None:
+        advice = rec.tax_advice
+        out.append(
+            render(
+                lang,
+                "report.tax_suggestion",
+                {
+                    "model": render(lang, f"match.tax.model.{advice.recommended}"),
+                    "confidence": render(lang, f"match.tax.confidence.{advice.confidence}"),
+                },
+            )
+        )
+        out += [f"- {render(lang, r.message_key, r.params)}" for r in advice.reasons]
+        out.append("")
     best = next((m for m in rec.main if m.provider_id == rec.best), None)
     if best is None:
         out += [f"**{render(lang, 'report.no_best')}**", ""]

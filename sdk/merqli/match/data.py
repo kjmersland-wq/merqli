@@ -180,6 +180,16 @@ class Provider(_Model):
         return next((r for r in self.site_requirements if r.id == requirement_id), None)
 
 
+class TaxFact(_Model):
+    """A sourced tax fact shown next to the tax advice. ``amount`` is integer major units."""
+
+    summary: dict[str, str]
+    source: str
+    amount: int | None = None
+    currency: str | None = None
+    confidence: Literal["verified", "secondary", "estimate"] = "verified"
+
+
 class Excluded(_Model):
     id: str
     name: str
@@ -191,6 +201,7 @@ class ProviderData(_Model):
     verified_at_default: date
     providers: tuple[Provider, ...]
     excluded: tuple[Excluded, ...] = ()
+    tax_context: dict[str, TaxFact] = {}
 
     def get(self, provider_id: str) -> Provider:
         for provider in self.providers:
@@ -232,7 +243,12 @@ def parse_provider_data(text: str) -> ProviderData:
         providers.append({"id": provider_id, **body})
     excluded = [{"id": k, **v} for k, v in (raw.get("excluded") or {}).items()]
     return ProviderData.model_validate(
-        {"verified_at_default": default, "providers": providers, "excluded": excluded}
+        {
+            "verified_at_default": default,
+            "providers": providers,
+            "excluded": excluded,
+            "tax_context": raw.get("tax_context") or {},
+        }
     )
 
 

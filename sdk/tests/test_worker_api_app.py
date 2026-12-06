@@ -61,6 +61,18 @@ def test_match_returns_the_same_recommendation_as_the_sdk(api: Any) -> None:
     assert r.headers["access-control-allow-origin"] == ORIGIN
 
 
+def test_match_accepts_tax_handling_and_the_legacy_wants_mor(api: Any) -> None:
+    client = TestClient(api.app)
+    base = {"country": "NO", "entity": "sole_trader", "sells": ["saas"]}
+    unsure = client.post("/api/match", json=base, headers={"origin": ORIGIN}).json()
+    assert unsure["answers"]["tax_handling"] == "unsure" and unsure["tax_advice"] is not None
+    legacy = client.post(
+        "/api/match", json={**base, "wants_mor": False}, headers={"origin": ORIGIN}
+    ).json()
+    assert legacy["answers"]["tax_handling"] == "self" and legacy["tax_advice"] is None
+    assert all(m["role"] == "processor" for m in legacy["main"])
+
+
 def test_scan_streams_checks_then_done(api: Any) -> None:
     client = TestClient(api.app)
     r = client.post("/api/scan", json={"url": "https://acme.test/"}, headers={"origin": ORIGIN})

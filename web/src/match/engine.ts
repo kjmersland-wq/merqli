@@ -2,6 +2,7 @@
 // golden snapshot (sdk/tests/golden/personas_snapshot.json) is the contract between the two.
 
 import { computeFee } from "./fees.ts";
+import { ROLE_FOR, TAX_ADVICE_BONUS, makeAdvice } from "./tax.ts";
 import type {
   Answers,
   AnswersInput,
@@ -12,8 +13,10 @@ import type {
   ProviderMatch,
   Reason,
   Recommendation,
+  Role,
   Section,
   Status,
+  TaxAdvice,
   Tri,
 } from "./types.ts";
 
@@ -54,7 +57,11 @@ export function normalizeAnswers(input: AnswersInput): Answers {
     currency: (input.currency ?? "usd").toLowerCase(),
     billing: input.billing ?? "both",
     needs_license_keys: input.needs_license_keys ?? false,
-    wants_mor: input.wants_mor ?? true,
+    tax_handling:
+      input.tax_handling ??
+      (input.wants_mor === undefined ? "unsure" : input.wants_mor ? "mor" : "self"),
+    monthly_sales: input.monthly_sales ?? null,
+    buyers: input.buyers ?? "worldwide",
   };
 }
 
@@ -316,6 +323,23 @@ export function recommend(input: AnswersInput, data: ProviderData): Recommendati
     .filter((n) => n > 0);
   const cheapest = positive.length ? Math.min(...positive) : 1;
 
+  let advice: TaxAdvice | null = null;
+  if (answers.tax_handling === "unsure") {
+    const roleOpen = (role: Role) =>
+      evals.some((e) => e.provider.role === role && statusOf(e) !== "not_eligible");
+    advice = makeAdvice(
+      answers,
+      { merchant_of_record: roleOpen("merchant_of_record"), processor: roleOpen("processor") },
+      evals.map((e) => ({
+        provider_id: e.provider.id,
+        role: e.provider.role,
+        status: statusOf(e),
+        fee: fees.get(e.provider.id) as FeeBreakdown,
+      })),
+      data,
+    );
+  }
+
   const matches: ProviderMatch[] = evals.map((ev) => {
     const p = ev.provider;
     const fee = fees.get(p.id) as FeeBreakdown;
@@ -340,10 +364,25 @@ export function recommend(input: AnswersInput, data: ProviderData): Recommendati
         verify_url: first.source_url,
       };
     }
-    const [fit, scoreReasons] = score(ev, answers, fee, cheapest);
-    const section: Section = answers.wants_mor && p.role === "processor" ? "self_vat" : "main";
+    let [fit, scoreReasons] = score(ev, answers, fee, cheapest);
+    if (advice && p.role === ROLE_FOR[advice.recommended]) {
+      fit = Math.min(100, fit + TAX_ADVICE_BONUS);
+      scoreReasons = [
+        ...scoreReasons,
+        reason("tax_advice", "match.score.tax_advice", {
+          points: TAX_ADVICE_BONUS,
+          params: { model: `t:match.tax.model.${advice.recommended}` },
+        }),
+      ];
+    }
+    const section: Section =
+      answers.tax_handling !== "unsure" && p.role !== ROLE_FOR[answers.tax_handling]
+        ? "other_model"
+        : "main";
     const reasons = [...ev.checks, ...scoreReasons];
-    if (section === "self_vat") reasons.unshift(reason("self_vat", "match.reason.self_vat"));
+    if (section === "other_model") {
+      reasons.unshift(reason("other_model", `match.reason.other_model_${p.role}`));
+    }
     return {
       ...common,
       status,
@@ -356,7 +395,7 @@ export function recommend(input: AnswersInput, data: ProviderData): Recommendati
   });
 
   const main = matches.filter((m) => m.section === "main").sort(compare);
-  const selfVat = matches.filter((m) => m.section === "self_vat").sort(compare);
+  const otherModel = matches.filter((m) => m.section === "other_model").sort(compare);
   const notAvailable = matches
     .filter((m) => m.section === "not_available")
     .sort((x, y) => (x.provider_id < y.provider_id ? -1 : x.provider_id > y.provider_id ? 1 : 0));
@@ -364,7 +403,7 @@ export function recommend(input: AnswersInput, data: ProviderData): Recommendati
     answers,
     best: main.length ? (main[0] as ProviderMatch).provider_id : null,
     main,
-    self_vat: selfVat,
+    other_model: otherModel,
     not_available: notAvailable,
     excluded: data.excluded.map((x) => ({
       provider_id: x.id,
@@ -373,5 +412,6 @@ export function recommend(input: AnswersInput, data: ProviderData): Recommendati
       source: x.source,
     })),
     verified_at: data.verified_at,
+    tax_advice: advice,
   };
 }

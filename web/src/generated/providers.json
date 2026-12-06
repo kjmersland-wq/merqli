@@ -1457,6 +1457,38 @@
    "verified_at": "2026-12-06"
   }
  ],
+ "tax_context": {
+  "eu_distance_threshold": {
+   "amount": 10000,
+   "confidence": "verified",
+   "currency": "eur",
+   "source": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+   "summary": {
+    "en": "The EUR 10,000 cross-border threshold applies only to sellers established in one EU member state. Above it, the buyer's country VAT rules apply.",
+    "nb": "Grensen på 10 000 euro for grenseoverskridende salg gjelder bare selgere etablert i ett EU-land. Over grensen gjelder mva-reglene i kjøperens land."
+   }
+  },
+  "eu_oss": {
+   "amount": null,
+   "confidence": "verified",
+   "currency": null,
+   "source": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+   "summary": {
+    "en": "The EU One Stop Shop lets a seller established in the EU declare cross-border sales to private buyers in other member states in one return, filed in their home member state.",
+    "nb": "EUs One Stop Shop lar en selger etablert i EU levere mva for grenseoverskridende salg til privatpersoner i andre medlemsland i én melding, levert i hjemlandet."
+   }
+  },
+  "pl_vat_exemption": {
+   "amount": 240000,
+   "confidence": "secondary",
+   "currency": "pln",
+   "source": "https://www.gov.pl/web/deregulation/raising-public-procurement-and-vat-thresholds",
+   "summary": {
+    "en": "Poland's VAT exemption for small sellers is PLN 240,000 in annual sales, raised from PLN 200,000. Confirm the date it applies from with a księgowa.",
+    "nb": "Polens mva-fritak for små selgere er 240 000 PLN i årlig omsetning, opp fra 200 000 PLN. Bekreft fra hvilken dato det gjelder med en księgowa."
+   }
+  }
+ },
  "verified_at": "2026-12-06",
  "verified_at_default": "2026-12-06"
 }

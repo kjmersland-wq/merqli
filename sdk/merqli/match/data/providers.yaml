@@ -362,3 +362,27 @@ excluded:
     name: Lemon Squeezy
     reason: "Closed to new sellers 16 Nov 2026 and stops processing 31 Mar 2027."
     source: https://docs.lemonsqueezy.com/migration
+
+# Tax context shown next to the "who handles tax" advice. Every fact has an official source;
+# a fact without one is never shown (the UI says "Check with a local adviser" instead).
+tax_context:
+  eu_oss:
+    summary:
+      en: "The EU One Stop Shop lets a seller established in the EU declare cross-border sales to private buyers in other member states in one return, filed in their home member state."
+      nb: "EUs One Stop Shop lar en selger etablert i EU levere mva for grenseoverskridende salg til privatpersoner i andre medlemsland i én melding, levert i hjemlandet."
+    source: https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en
+  eu_distance_threshold:
+    summary:
+      en: "The EUR 10,000 cross-border threshold applies only to sellers established in one EU member state. Above it, the buyer's country VAT rules apply."
+      nb: "Grensen på 10 000 euro for grenseoverskridende salg gjelder bare selgere etablert i ett EU-land. Over grensen gjelder mva-reglene i kjøperens land."
+    amount: 10000
+    currency: eur
+    source: https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en
+  pl_vat_exemption:
+    summary:
+      en: "Poland's VAT exemption for small sellers is PLN 240,000 in annual sales, raised from PLN 200,000. Confirm the date it applies from with a księgowa."
+      nb: "Polens mva-fritak for små selgere er 240 000 PLN i årlig omsetning, opp fra 200 000 PLN. Bekreft fra hvilken dato det gjelder med en księgowa."
+    amount: 240000
+    currency: pln
+    confidence: secondary   # the English podatki.gov.pl page still lists PLN 200,000 (checked 2026-12-06)
+    source: https://www.gov.pl/web/deregulation/raising-public-procurement-and-vat-thresholds
