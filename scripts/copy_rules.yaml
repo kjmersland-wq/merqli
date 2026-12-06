@@ -86,6 +86,7 @@ identical:
     - "^start\\.sells\\.saas$"
     - "^start\\.sells\\.services$"
     - "\\.code$"
+    - "^connect\\.plan\\.header$"
 
 # Provider UI names that may appear in quotes inside copy and are exempt from the caps check.
 quoted_ui_names: []

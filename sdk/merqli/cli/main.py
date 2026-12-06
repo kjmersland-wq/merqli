@@ -1,7 +1,6 @@
 """Merqli command line interface. Commands are added milestone by milestone."""
 
 import asyncio
-import os
 import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -11,13 +10,15 @@ import click
 import typer
 
 from merqli import __version__
+from merqli.cli.connect_cmds import register as _register_connect
+from merqli.cli.i18n import t
 from merqli.core import offline
 from merqli.core.check import report_markdown, run_check
 from merqli.init import FRAMEWORKS, InitOptions
 from merqli.listen import Listener
 from merqli.match import PRODUCT_CATEGORIES, Answers
 from merqli.match.data import ENTITY_TYPES
-from merqli.messages import LANGS, render
+from merqli.messages import LANGS
 from merqli.testing import SIGNING_PROVIDERS
 
 app = typer.Typer(
@@ -127,14 +128,7 @@ def check(
         raise typer.Exit(2)
 
 
-def _lang() -> str:
-    """The CLI follows LANG (nb, no, nn -> Norwegian); anything else is English."""
-    code = (os.environ.get("LC_ALL") or os.environ.get("LANG") or "en").lower()[:2]
-    return "nb" if code in ("nb", "no", "nn") else "en"
-
-
-def _t(key: str, **params: object) -> str:
-    return render(_lang(), key, dict(params) if params else None)
+_t = t
 
 
 @app.command("init", help=_t("cli.init.help"))
@@ -268,3 +262,6 @@ def listen_command(
     finally:
         listener.stop()
         typer.echo(_t("cli.listen.stop"))
+
+
+_register_connect(app)
