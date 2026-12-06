@@ -188,19 +188,52 @@ A is the default because adding a service binding to a Worker that does not exis
 the production deploy of the web Worker fail. Move to C when the custom domain is live, and set
 `VITE_API_BASE` empty so the page calls `/api/...` on its own origin.
 
-### Deploy it (staging first)
+### Deploy it from GitHub Actions (no local pywrangler needed)
+
+`.github/workflows/deploy-api.yml` deploys `merqli-api` on every push to `main` that touches
+`worker/api/**` or `sdk/**`, and on demand (Actions tab, "Run workflow"). It installs the pinned
+`wrangler` (4.171.0, `worker/api/package-lock.json`) with `npm ci`, runs `uv run pywrangler deploy`,
+then smoke-tests the live Worker: `GET /health` must return 200, and `POST /api/scan` with the
+web origin must return an SSE stream with at least one event. Any failure fails the job. Deploys
+never overlap (`concurrency` group). Nothing prints the secrets.
+
+**One-time token setup**
+
+1. Cloudflare dashboard, top right: **My Profile > API Tokens > Create Token**.
+2. Use the template **Edit Cloudflare Workers**.
+3. Under *Account Resources* choose **Include > your account only** (not "All accounts"). Under
+   *Zone Resources* pick the zone if the template asks; `workers.dev` needs none.
+4. **Continue to summary > Create Token**. Copy the token now; it is shown once.
+5. Find the Account ID: dashboard home, the account's **...** menu > *Copy account ID* (also in the
+   URL after `dash.cloudflare.com/`).
+6. GitHub repo **Settings > Secrets and variables > Actions > New repository secret**. Add:
+   - `CLOUDFLARE_API_TOKEN` = the token
+   - `CLOUDFLARE_ACCOUNT_ID` = the account ID
+7. **Actions > Deploy merqli-api > Run workflow** for the first deploy.
+
+### Deploy it locally (optional)
 
 ```bash
 cd worker/api
-npm install --save-exact wrangler@4.171.0   # once; needs uv >= 0.13.4 for pywrangler
-uv run pywrangler dev                        # local, http://localhost:8787
+npm ci                                       # wrangler 4.171.0 from the lockfile
+uv run pywrangler dev                        # local, http://localhost:8787 (needs uv >= 0.13.4)
 uv run pywrangler deploy                     # creates merqli-api on workers.dev
 ```
 
-Nothing here needs a secret. `ALLOWED_ORIGINS` in `wrangler.jsonc` lists the origins that may call
-the API from a browser; any other `Origin` gets 403. The rate limit (10 scans a minute per IP)
-uses a Workers rate limiting binding (`SCAN_LIMITER`, wrangler 4.36.0 or newer). In production the
-API refuses scans (429) if that binding is missing, rather than running unlimited.
+### Rate limiting (`SCAN_LIMITER`)
+
+`wrangler.jsonc` declares a Workers rate limiting binding (10 scans a minute per IP). The API
+calls `env.SCAN_LIMITER.limit({key: ip})`, converting the Python dict to a JavaScript object first
+(`pyodide.ffi.to_js`). **Whether that call works from Python Workers is not confirmed** by
+Cloudflare's docs and I could not run it. The safe fallback is built in: in production, a missing
+binding, an exception from `limit()`, or a "not allowed" answer all return **429** instead of
+running unlimited scans. If the first deploy's scan smoke test shows 429, the binding is not
+callable from Python; the fix is then a small JavaScript entry Worker that does the limiting and
+forwards to the Python Worker, or the VPS fallback (Part B). Outside production (local dev, tests)
+a missing binding is allowed.
+
+Nothing here needs an application secret. `ALLOWED_ORIGINS` in `wrangler.jsonc` lists the origins
+that may call the API from a browser; any other `Origin` gets 403.
 
 ### What is and is not verified
 

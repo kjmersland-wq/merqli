@@ -133,3 +133,19 @@ def test_invalid_body_is_rejected_without_echoing_input(api: Any) -> None:
     secret = "https://" + "x" * 3000
     r = TestClient(api.app).post("/api/scan", json={"url": secret})
     assert r.status_code == 422 and "xxx" not in r.text
+
+
+def test_production_with_a_failing_limiter_fails_closed(api: Any) -> None:
+    class Broken:
+        def limit(self, _arg: object) -> object:
+            raise RuntimeError("binding not callable")
+
+    api.app.state.env = Env(ALLOWED_ORIGINS=ORIGIN, ENVIRONMENT="production", SCAN_LIMITER=Broken())
+    r = TestClient(api.app).post("/api/scan", json={"url": "https://acme.test/"})
+    assert r.status_code == 429
+
+
+def test_health_answers_on_both_paths(api: Any) -> None:
+    client = TestClient(api.app)
+    assert client.get("/health").status_code == 200
+    assert client.get("/api/health").status_code == 200

@@ -1,0 +1,71 @@
+name: Deploy merqli-api
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/api/**"
+      - "sdk/**"
+      - ".github/workflows/deploy-api.yml"
+  workflow_dispatch:
+
+# Two deploys never overlap; a newer push waits for the running one.
+concurrency:
+  group: deploy-merqli-api
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      API_BASE: https://merqli-api.kjmersland.workers.dev
+      WEB_ORIGIN: https://merqli.kjmersland.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ">=0.13.4"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Install wrangler (pinned in package-lock.json)
+        working-directory: worker/api
+        run: npm ci
+
+      - name: Deploy with pywrangler
+        working-directory: worker/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see docs/DEPLOY.md Part C)."
+            exit 1
+          fi
+          uv run pywrangler deploy
+
+      - name: Smoke test /health
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$API_BASE/health" || true)
+            [ "$code" = "200" ] && exit 0
+            echo "health returned $code, retrying"; sleep 10
+          done
+          echo "::error::GET /health did not return 200"; exit 1
+
+      - name: Smoke test POST /api/scan streams
+        run: |
+          curl -sS -N --max-time 40 -X POST "$API_BASE/api/scan" \
+            -H "Origin: $WEB_ORIGIN" -H "content-type: application/json" \
+            -d '{"url":"https://example.com"}' \
+            -D headers.txt -o body.txt || true
+          grep -qi '^HTTP/[0-9.]* 200' headers.txt || { echo "::error::scan did not return 200"; cat headers.txt; exit 1; }
+          grep -qi '^content-type:.*text/event-stream' headers.txt || { echo "::error::not an SSE stream"; cat headers.txt; exit 1; }
+          grep -q '^event:' body.txt || { echo "::error::no SSE events received"; head -c 500 body.txt; exit 1; }

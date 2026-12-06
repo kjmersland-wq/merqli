@@ -68,18 +68,38 @@ async def origin_lock(request: Request, call_next: Any) -> Response:
     return response
 
 
+def _to_js(value: dict[str, str]) -> object:
+    """Binding methods take a JS object. Convert under Pyodide; pass through on CPython."""
+    try:
+        from js import Object  # type: ignore[import-not-found,unused-ignore]
+        from pyodide.ffi import to_js  # type: ignore[import-not-found,unused-ignore]
+
+        return to_js(value, dict_converter=Object.fromEntries)
+    except ImportError:
+        return value
+
+
 async def _rate_limited(request: Request) -> bool:
-    """True when this client is over its limit. Without the binding: allowed outside production."""
+    """True when this client is over its limit, or when the limiter cannot be used.
+
+    Fails closed in production: a missing or failing ``SCAN_LIMITER`` refuses the scan (429) rather
+    than running unlimited. Outside production a missing binding is allowed (local dev, tests).
+    """
+    production = _setting(request, "ENVIRONMENT", "production") == "production"
     limiter = getattr(_env(request), "SCAN_LIMITER", None)
     if limiter is None:
-        return _setting(request, "ENVIRONMENT", "production") == "production"
+        return production
     ip = request.headers.get("cf-connecting-ip") or (request.client.host if request.client else "")
-    outcome = limiter.limit({"key": ip})
-    if hasattr(outcome, "__await__"):
-        outcome = await outcome
-    return not bool(getattr(outcome, "success", outcome))
+    try:
+        outcome = limiter.limit(_to_js({"key": ip}))
+        if hasattr(outcome, "__await__"):
+            outcome = await outcome
+        return not bool(getattr(outcome, "success", outcome))
+    except Exception:
+        return production
 
 
+@app.get("/health")
 @app.get("/api/health")
 async def health() -> dict[str, bool]:
     return {"ok": True}
