@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static site served by Workers static assets. No Worker script (no "main") is needed.
+  "name": "merqli",
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

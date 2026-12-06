@@ -1,7 +1,8 @@
-"""Cloudflare Pages config stays consistent with the built page."""
+"""Cloudflare static-asset config (Workers static assets, also valid on Pages) stays consistent."""
 
 import base64
 import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -40,3 +41,23 @@ def test_node_version_pinned() -> None:
     assert (ROOT / ".node-version").read_text().strip() == (
         WEB / ".node-version"
     ).read_text().strip()
+
+
+def test_wrangler_config_serves_built_spa() -> None:
+    text = (WEB / "wrangler.jsonc").read_text(encoding="utf-8")
+    text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("//"))
+    config = json.loads(text)
+    assert config["name"] == "merqli"
+    assert config["assets"] == {
+        "directory": "./dist",
+        "not_found_handling": "single-page-application",
+    }
+    assert "main" not in config  # a Worker script would bypass _headers/_redirects
+    assert "run_worker_first" not in config["assets"]
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", config["compatibility_date"])
+
+
+def test_noindex_on_cloudflare_hosts() -> None:
+    headers = (WEB / "public" / "_headers").read_text(encoding="utf-8")
+    for host in ("https://:name.:subdomain.workers.dev/*", "https://:project.pages.dev/*"):
+        assert f"{host}\n  X-Robots-Tag: noindex" in headers
