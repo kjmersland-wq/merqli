@@ -1,0 +1,18 @@
+[project]
+name = "merqli-worker-api"
+version = "0.0.1"
+description = "Hosted Match & Ready API: POST /api/match and POST /api/scan (streaming)"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi",
+  "pydantic",
+  "httpx",
+  "pyyaml",
+  "merqli",
+]
+
+[tool.uv.sources]
+merqli = { path = "../..", editable = false }
+
+[dependency-groups]
+dev = ["workers-py", "workers-runtime-sdk"]

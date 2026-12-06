@@ -167,3 +167,51 @@ availability and consider the CAX ARM plans (about EUR 5.99/month). Prices chang
 Hetzner's site before ordering. A VPS means you patch the OS and keep it running yourself, which is
 the main cost of this option, and you would not get Workers' per-request isolation. No money is
 spent by this repo.
+
+## Part C. Match & Ready API (`worker/api/`)
+
+`POST /api/match` and `POST /api/scan` (server-sent events) back the `/start` page. Matching also
+runs in the browser from the bundled rules, so the page still works if this Worker is down; only
+the live site scan needs it.
+
+### Routing choice
+
+The web Worker (`merqli`) serves static assets only. The API is a second Worker, `merqli-api`.
+
+| Option | When | Cost |
+|---|---|---|
+| **A. Separate origin** (chosen for now): the page calls `https://merqli-api.<account>.workers.dev` | today, on `workers.dev` | needs `connect-src` in the CSP and CORS on the API (both done) |
+| B. Same origin: add a service binding and `run_worker_first: ["/api/*"]` to the web Worker | after `merqli-api` exists | the web Worker then needs a small JS script that forwards `/api/*` to the binding |
+| C. Route on the custom domain: `merqli.com/api/*` to `merqli-api` | when `merqli.com` is attached | no code change, only a dashboard route |
+
+A is the default because adding a service binding to a Worker that does not exist yet would make
+the production deploy of the web Worker fail. Move to C when the custom domain is live, and set
+`VITE_API_BASE` empty so the page calls `/api/...` on its own origin.
+
+### Deploy it (staging first)
+
+```bash
+cd worker/api
+npm install --save-exact wrangler@4.171.0   # once; needs uv >= 0.13.4 for pywrangler
+uv run pywrangler dev                        # local, http://localhost:8787
+uv run pywrangler deploy                     # creates merqli-api on workers.dev
+```
+
+Nothing here needs a secret. `ALLOWED_ORIGINS` in `wrangler.jsonc` lists the origins that may call
+the API from a browser; any other `Origin` gets 403. The rate limit (10 scans a minute per IP)
+uses a Workers rate limiting binding (`SCAN_LIMITER`, wrangler 4.36.0 or newer). In production the
+API refuses scans (429) if that binding is missing, rather than running unlimited.
+
+### What is and is not verified
+
+- Verified: the FastAPI app under CPython with `TestClient` (match, SSE stream, SSRF refusal,
+  CORS lock, rate limit, no echo of input), and the scanner against offline fixtures.
+- **Not verified:** running under Pyodide with `pywrangler dev`. The sandbox cannot reach the
+  Pyodide package host (see Part B). `worker_net.py` (DNS-over-HTTPS resolver, `fetch`-based
+  transport) is written against the Pyodide `js` bridge but has never run. Whether the rate
+  limiting binding is callable from Python Workers is not confirmed by the Cloudflare docs.
+  Run `pywrangler dev`, then `curl -N -X POST localhost:8787/api/scan -d '{"url":"https://example.com"}' -H 'content-type: application/json'`
+  and check the `check` events arrive one by one.
+- DNS rebinding: with a `fetch` transport we cannot pin the connection to the address we
+  validated. Cloudflare's `fetch` refuses private and loopback destinations itself, which is the
+  second line of defence. The VPS fallback (Part B) can pin, as the CLI does.
