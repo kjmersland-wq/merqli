@@ -1,0 +1,20 @@
+# Optional rules for scripts/provider_rules_watch.py. Nothing here changes provider facts.
+#
+# ignore_patterns: regular expressions removed from every line before hashing, so rotating noise
+# (years, timestamps, tokens) never counts as a change. A line that becomes empty is dropped.
+ignore_patterns:
+  - '(?i)(copyright\s*)?©\s*\d{4}(\s*[-–]\s*\d{4})?'
+  - '(?i)copyright\s+\d{4}(\s*[-–]\s*\d{4})?'
+  - '\b\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?\b'
+  - '\b[0-9a-fA-F]{32,}\b'
+  - '(?i)\b(nonce|csrf[-_ ]?token|request[-_ ]?id)\b\s*[:=]\s*\S+'
+
+# hosts: per-host options, keyed by hostname.
+#   markdown: true     try "<url>.md" first (Mintlify and ReadMe docs serve clean Markdown there);
+#                      falls back to the HTML page when that is not served.
+#   ignore_patterns:   extra regular expressions for this host only.
+# No host is switched on by default: turn one on only after checking its ".md" route by hand.
+hosts: {}
+#  docs.example.com:
+#    markdown: true
+#    ignore_patterns: ['(?i)last updated.*']
