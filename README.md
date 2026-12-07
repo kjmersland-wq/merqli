@@ -27,8 +27,6 @@ Be aware before you build on it:
   but `create_client("stripe")` and the others do not call the providers yet.
   `merqli connect` therefore gives you the manual steps; it does not create products or webhooks
   through an API.
-- **No paid plans.** Pro (multi-provider setup and templates) and Monitor (hosted webhook
-  monitoring) are planned, not built and not for sale. See [Roadmap](#roadmap).
 - No MCP server, no Polish revenue-limit watcher and no company-formation cost data yet.
 
 ## Install and try it
@@ -63,7 +61,7 @@ Test a handler without a provider account with `merqli.testing.sign_webhook` and
 | `sdk/merqli/` | Python package and the `merqli` CLI; tests in `sdk/tests/` |
 | `web/` | Vite + React + TypeScript site (Cloudflare Workers static assets), prerendered |
 | `worker/api/` | Python Worker `merqli-api`: the live site scan behind merqli.com/start |
-| `config/pricing.json` | Planned plans and prices; only plans marked `available` are shown with a price |
+| `config/pricing.json` | Plans; only plans marked `available` are shown on the site |
 | `locales/`, `sdk/merqli/data/` | Copy in five languages (`en`, `no`, `pl`, `sv`, `de`) |
 | `docs/` | Design notes, deploy guide, milestones, copy rules |
 
@@ -91,8 +89,6 @@ Planned, in order (details in [`docs/MILESTONES.md`](docs/MILESTONES.md)):
 2. `merqli connect` creating products, prices and webhooks through the provider APIs.
 3. An MCP server exposing the same functions as the CLI.
 4. Polish revenue-limit watcher and sourced company-formation costs.
-5. **Pro** (one-time, per project) and **Monitor** (optional subscription), sold through Dodo
-   Payments as Merchant of Record. Not on sale yet; there is a waitlist on the pricing page.
 
 ## Who is behind it
 

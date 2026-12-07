@@ -292,8 +292,7 @@ that may call the API from a browser; any other `Origin` gets 403.
 
 Done in the repository:
 
-- Nothing unbuilt is sold: `config/pricing.json` marks Pro and Monitor `coming_soon` (no price, no
-  buy button, a mailto waitlist). Only Free is available. Change `status` to `available` only when
+- Nothing unbuilt is sold or mentioned: `config/pricing.json` marks Pro and Monitor `coming_soon`, and the site shows only Free. Nothing is for sale. Change `status` to `available` only when
   the plan is built and a checkout exists.
 - Terms, privacy, refund and contact pages match that, in all five languages. Seller: Kjell
   Mersland, a private individual in Gąbin, Poland, not VAT-registered; no VAT number or company
@@ -305,7 +304,7 @@ Yours, in the Cloudflare dashboard (not controlled from the repository):
 1. **http to https:** zone `merqli.com`, **SSL/TLS > Edge Certificates > Always Use HTTPS** = On.
    Verify: `curl -sI http://merqli.com/ | grep -i -E "^HTTP|^location"` gives a 301 to `https://`.
 2. **`merqli-api`:** add the two GitHub secrets below, then run the workflow once (Part C).
-3. Check the live site: `/pricing` shows "Coming soon" for Pro and Monitor and no price.
+3. Check the live site: `/pricing` shows only the Free plan, no price and no "Coming soon".
 
 ### Checks after the first deploy
 

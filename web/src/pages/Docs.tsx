@@ -32,7 +32,7 @@ export const Legal = () => (
 export const Terms = () => (
   <TextPage
     name="terms"
-    sections={["operator", "service", "orders", "refunds", "use", "liability", "law"]}
+    sections={["operator", "service", "use", "liability", "law"]}
     lead
   />
 );
@@ -44,7 +44,7 @@ export const Privacy = () => (
   />
 );
 export const Refund = () => (
-  <TextPage name="refund" sections={["status", "pro", "monitor", "how", "processor", "free"]} lead />
+  <TextPage name="refund" sections={["status", "how"]} lead />
 );
 export const Contact = () => (
   <TextPage name="contact" sections={["hello", "support", "reply", "operator"]} lead />

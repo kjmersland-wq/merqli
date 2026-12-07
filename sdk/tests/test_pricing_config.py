@@ -43,6 +43,6 @@ def test_only_available_plans_are_for_sale() -> None:
     status = {name: plan["status"] for name, plan in plans.items()}
     assert status == {"free": "available", "pro": "coming_soon", "monitor": "coming_soon"}
     page = (Path(__file__).resolve().parents[2] / "web/src/pages/Pricing.tsx").read_text()
-    assert "coming_soon" in page
+    assert "available" in page  # only available plans are listed
     assert "amount_minor" not in page  # no price is rendered on the page
-    assert "href" not in page  # no checkout link; the waitlist is a mailto link in the copy
+    assert "href" not in page and "mailto" not in page  # no checkout link, no waitlist

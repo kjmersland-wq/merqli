@@ -51,26 +51,27 @@ def test_no_todo_and_one_contact_address(lang: str) -> None:
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_refund_policy_covers_both_plans_and_names_dodo(lang: str) -> None:
+def test_refund_page_says_nothing_is_sold_and_points_to_support(lang: str) -> None:
     msgs = locale(lang)
     text = " ".join(v for k, v in msgs.items() if k.startswith("refund."))
-    assert "14" in msgs["refund.pro.body"] and "14" in msgs["refund.monitor.body"]
-    assert "Dodo Payments" in text and "Merchant of Record" in text
-    # Refund and cancellation requests go to support, not to the general address.
-    assert "support@merqli.com" in msgs["refund.pro.body"]
     assert "support@merqli.com" in msgs["refund.how.body"]
     assert "hello@merqli.com" not in text
     assert "2" in msgs["refund.how.body"]  # reply within 2 business days
+    for key in msgs:  # nothing is for sale, so no page may describe a purchase
+        assert not key.startswith(
+            (
+                "refund.pro.",
+                "refund.monitor.",
+                "terms.orders.",
+                "pricing.plan.pro",
+                "pricing.plan.monitor",
+            )
+        )
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_terms_name_operator_and_merchant_of_record_and_link_refund(lang: str) -> None:
-    msgs = locale(lang)
-    text = " ".join(v for k, v in msgs.items() if k.startswith("terms."))
-    assert "Kjell Mersland" in msgs["terms.operator.body"]
-    assert "Merchant of Record" in msgs["terms.orders.body"]
-    assert "Dodo Payments" in msgs["terms.orders.body"]
-    assert "](/refund)" in text
+def test_terms_name_the_operator(lang: str) -> None:
+    assert "Kjell Mersland" in locale(lang)["terms.operator.body"]
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -81,13 +82,6 @@ def test_contact_page_has_operator_city_and_reply_time(lang: str) -> None:
     assert "2" in msgs["contact.reply.body"]
     assert "mailto:hello@merqli.com" in msgs["contact.hello.body"]
     assert "mailto:support@merqli.com" in msgs["contact.support.body"]
-
-
-@pytest.mark.parametrize("lang", LANGS)
-def test_pricing_shows_acceptance_with_both_links(lang: str) -> None:
-    text = locale(lang)["pricing.accept"]
-    assert "](/terms)" in text and "](/refund)" in text
-    assert "pricing.accept" in (WEB / "src/pages/Pricing.tsx").read_text()
 
 
 def test_footer_links_in_the_agreed_order() -> None:
