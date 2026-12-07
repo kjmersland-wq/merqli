@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for prices. Amounts are integer minor units (cents). Only plans with status \"available\" are shown with a price and a buy button; \"coming_soon\" plans show no price and no buy button. No lifetime plan in v1.",
+  "_note": "Single source of truth for prices. Amounts are integer minor units (cents). Only plans with status \"available\" are shown with a price and a buy button. Each paid plan has one checkout_url (Dodo Payments); empty = the buy button is disabled. No lifetime plan in v1.",
   "currency": "eur",
   "plans": {
     "free": {
@@ -16,9 +16,11 @@
     },
     "monitor": {
       "kind": "subscription",
-      "status": "coming_soon",
+      "status": "available",
       "interval": "month",
-      "amount_minor": 700
+      "amount_minor": 700,
+      "_todo_checkout_url": "TODO: paste the Dodo Payments checkout link for Monitor (EUR 7 per month subscription) into checkout_url. Empty = the buy button is disabled.",
+      "checkout_url": ""
     }
   }
 }

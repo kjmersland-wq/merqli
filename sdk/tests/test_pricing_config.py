@@ -38,31 +38,24 @@ def test_plan_kinds() -> None:
     assert plans["monitor"]["interval"] == "month"
 
 
-def test_pro_is_for_sale_and_monitor_is_coming_soon() -> None:
-    """Pro is on sale. Monitor is not built, so it is coming soon (no pre-launch sales)."""
+def test_free_pro_and_monitor_are_on_sale_with_dodo_prices() -> None:
     plans = load()["plans"]
     assert isinstance(plans, dict)
     status = {name: plan["status"] for name, plan in plans.items()}
-    assert status == {"free": "available", "pro": "available", "monitor": "coming_soon"}
-    assert plans["pro"]["amount_minor"] == 3900
-    assert plans["monitor"]["amount_minor"] == 700
+    assert status == {"free": "available", "pro": "available", "monitor": "available"}
+    assert plans["pro"]["amount_minor"] == 3900 and plans["pro"]["kind"] == "one_time_per_project"
+    assert plans["monitor"]["amount_minor"] == 700 and plans["monitor"]["interval"] == "month"
 
 
-def test_pro_checkout_link_is_one_config_value() -> None:
-    """The Dodo checkout link lives only in config/pricing.json. Empty means not set yet."""
+def test_each_paid_plan_has_one_checkout_link_value() -> None:
+    """Dodo checkout links live only in config/pricing.json. Empty means not set yet."""
     plans = load()["plans"]
     assert isinstance(plans, dict)
-    url = plans["pro"]["checkout_url"]
-    assert isinstance(url, str)
-    assert url == "" or re.fullmatch(r"https://[\w.-]*dodopayments\.com/\S+", url), url
-    assert "checkout_url" not in plans["monitor"] and "checkout_url" not in plans["free"]
+    assert "checkout_url" not in plans["free"]
+    for name in ("pro", "monitor"):
+        url = plans[name]["checkout_url"]
+        assert isinstance(url, str)
+        assert url == "" or re.fullmatch(r"https://[\w.-]*dodopayments\.com/\S+", url), name
     page = (ROOT / "web/src/pages/Pricing.tsx").read_text()
-    assert "pricing.plans.pro.checkout_url" in page
-    assert "dodopayments" not in page  # the link is never hard-coded in the page
+    assert "checkout_url" in page and "dodopayments" not in page
     assert not re.search(r"\d{2,}\s?(EUR|USD)|[$€]\s?\d", page)  # no hard-coded price
-
-
-def test_monitor_has_no_buy_button_and_a_waitlist() -> None:
-    page = (ROOT / "web/src/pages/Pricing.tsx").read_text()
-    assert 'id === "pro" && forSale' in page  # only Pro can render a buy button
-    assert "pricing.waitlist.monitor" in page

@@ -6,12 +6,12 @@ import { useI18n } from "../i18n/I18nProvider";
 import { LANG_META } from "../i18n/locales";
 
 const PLANS = ["free", "pro", "monitor"] as const;
-const SUFFIX = { free: null, pro: "pricing.price.once", monitor: null } as const;
+const SUFFIX = { free: null, pro: "pricing.price.once", monitor: "pricing.price.month" } as const;
 
 /**
- * Plan copy comes from locales/; prices and the Pro checkout link come from config/pricing.json,
- * the single source of truth. A plan is for sale only when its status is "available".
- * Monitor is "coming_soon": no price, no buy button, only a waitlist link.
+ * Plan copy comes from locales/; prices and the Dodo checkout links come from config/pricing.json,
+ * the single source of truth (`plans.<id>.checkout_url`, one value per paid plan).
+ * A plan is for sale only when its status is "available".
  */
 export function Pricing() {
   const { lang, t } = useI18n();
@@ -24,8 +24,6 @@ export function Pricing() {
 
   // Same order as the provider data file, no favourite.
   const names = GUIDE_PROVIDERS.map((id) => providerData.providers.find((p) => p.id === id)?.name ?? id).join(", ");
-  // The one place the Dodo checkout link is read. Empty = not set yet, so the button stays disabled.
-  const checkoutUrl = pricing.plans.pro.checkout_url;
 
   return (
     <>
@@ -36,33 +34,28 @@ export function Pricing() {
       <div className="grid-3">
         {PLANS.map((id) => {
           const plan = pricing.plans[id];
-          const forSale = plan.status === "available";
+          if (plan.status !== "available") return null;
           const suffix = SUFFIX[id];
+          // Empty = not set yet, so the button stays disabled.
+          const checkoutUrl = id === "free" ? "" : pricing.plans[id].checkout_url;
           return (
             <article className="card" key={id}>
               <h2>{t(`pricing.plan.${id}.name`)}</h2>
               <p className="price">
-                <strong>
-                  {!forSale ? t("pricing.soon") : plan.amount_minor === 0 ? t("pricing.price.free") : money(plan.amount_minor)}
-                </strong>
-                {forSale && suffix && <span className="muted"> {t(suffix)}</span>}
+                <strong>{plan.amount_minor === 0 ? t("pricing.price.free") : money(plan.amount_minor)}</strong>
+                {suffix && <span className="muted"> {t(suffix)}</span>}
               </p>
               <p className="muted">{t(`pricing.plan.${id}.desc`)}</p>
-              {id === "pro" && forSale &&
+              {id !== "free" &&
                 (checkoutUrl ? (
                   <a className="btn btn-primary" href={checkoutUrl} rel="noopener">
-                    {t("pricing.buy.pro")}
+                    {t(`pricing.buy.${id}`)}
                   </a>
                 ) : (
                   <button className="btn btn-primary" type="button" disabled>
-                    {t("pricing.buy.pro")}
+                    {t(`pricing.buy.${id}`)}
                   </button>
                 ))}
-              {id === "monitor" && !forSale && (
-                <p>
-                  <Rich text={t("pricing.waitlist.monitor")} lang={lang} />
-                </p>
-              )}
             </article>
           );
         })}

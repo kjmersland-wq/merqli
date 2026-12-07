@@ -51,19 +51,20 @@ def test_no_todo_and_one_contact_address(lang: str) -> None:
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_refund_page_covers_pro_and_does_not_sell_monitor(lang: str) -> None:
+def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
     msgs = locale(lang)
     text = " ".join(v for k, v in msgs.items() if k.startswith("refund."))
     assert "support@merqli.com" in msgs["refund.how.body"]
     assert "hello@merqli.com" not in text
     assert "2" in msgs["refund.how.body"]  # reply within 2 business days
     assert "14" in msgs["refund.pro.body"]  # 14-day money-back for Pro
+    assert "14" in msgs["refund.monitor.body"]  # first month refundable within 14 days
     assert "Dodo Payments" in msgs["refund.processor.body"]
     assert "Dodo Payments" in msgs["terms.orders.body"]
     assert "14" in msgs["terms.refunds.body"]
-    for key in ("pricing.plan.monitor.desc", "pricing.soon", "pricing.waitlist.monitor"):
-        assert key in msgs  # Monitor stays visible, as coming soon with a waitlist
-    assert "mailto:hello@merqli.com" in msgs["pricing.waitlist.monitor"]
+    for key in ("pricing.soon", "pricing.waitlist.monitor"):
+        assert key not in msgs  # Monitor is on sale: no coming-soon, no waitlist
+    assert "pricing.buy.monitor" in msgs and "pricing.buy.pro" in msgs
 
 
 @pytest.mark.parametrize("lang", LANGS)

@@ -10,7 +10,7 @@ This file supersedes the pricing, provider and milestone sections of `MASTER_PRO
 | Pro | €39 one-time **per project** | Multi-provider setup, Freemius adapter, checkout/license templates, provider switching. |
 | Monitor | €7/mo (optional) | Hosted webhook monitoring, failed-payment alerts, revenue-limit watcher with email, notices when provider fees or tax rules change. |
 
-No lifetime plan in v1. Prices live in `config/pricing.json` only. **Free and Pro are on sale; Monitor is `coming_soon` until it is built** (milestones 14-16), shown with no price and no buy button. Merqli is sold via Dodo Payments (Merchant of Record).
+No lifetime plan in v1. Prices live in `config/pricing.json` only. **Free, Pro and Monitor are on sale; Monitor as early access, since its features (milestones 14-16) are not built yet.** Sold via Dodo Payments (Merchant of Record).
 
 ## Providers
 

@@ -152,7 +152,7 @@ Audience: solo founders. The UI must feel **calm, premium, and clear** — close
 
 ## Pricing (hybrid; sold via Dodo)
 
-Prices, EUR, defined only in `config/pricing.json`. **Only plans marked `available` there are shown with a price or can be bought.** Today Free and Pro are available. Pro's Dodo checkout link is the single value `plans.pro.checkout_url` in the config (empty = the buy button is disabled). Pro's text lists only features that exist in code. Monitor is `coming_soon`: it is visible with no price and no buy button, with a waitlist link only. Never sell what is not built (Dodo policy).
+Prices, EUR, defined only in `config/pricing.json`. **Only plans marked `available` there are shown with a price or can be bought.** Today Free, Pro and Monitor are available. Each paid plan has one Dodo checkout link, `plans.<id>.checkout_url` in the config (empty = the buy button is disabled). Product name, price and type must match Dodo exactly. Copy must say honestly what works today: Pro lists only features that exist in code, and Monitor is sold as **early access** (it is still being built; the page says so). Never claim a feature that is not built (Dodo policy).
 
 | Plan | Price | What |
 |---|---|---|
