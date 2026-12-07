@@ -166,3 +166,40 @@ test("money and dates are formatted exactly like Python (golden file)", async ()
   }
   for (const c of cases.dates) assert.equal(formatDate(c.lang, c.iso), c.text, JSON.stringify(c));
 });
+
+test("streamScan fails with ScanUnavailable instead of hanging", async () => {
+  const { streamScan, ScanUnavailable } = await import("../start/api.ts");
+  const answers = {} as never;
+  const realFetch = globalThis.fetch;
+  try {
+    // 1. The API never answers (for example a dead Worker behind a proxy): times out.
+    globalThis.fetch = ((_u: string, init: RequestInit) =>
+      new Promise((_r, reject) => {
+        init.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
+      })) as never;
+    await assert.rejects(
+      streamScan("https://x.test", answers, () => {}, new AbortController().signal, { headersMs: 20, idleMs: 20 }),
+      (e: Error) => e instanceof ScanUnavailable && e.message === "timeout",
+    );
+    // 2. The connection fails (Cloudflare error 1042 has no CORS headers): network.
+    globalThis.fetch = (() => Promise.reject(new TypeError("Failed to fetch"))) as never;
+    await assert.rejects(
+      streamScan("https://x.test", answers, () => {}, new AbortController().signal),
+      (e: Error) => e instanceof ScanUnavailable && e.message === "network",
+    );
+    // 3. An error status: http_<status>.
+    globalThis.fetch = (async () => new Response("nope", { status: 404 })) as never;
+    await assert.rejects(
+      streamScan("https://x.test", answers, () => {}, new AbortController().signal),
+      (e: Error) => e instanceof ScanUnavailable && e.message === "http_404",
+    );
+    // 4. The user's own abort still propagates as an abort, not as "unavailable".
+    const ac = new AbortController();
+    ac.abort();
+    globalThis.fetch = ((_u: string, init: RequestInit) =>
+      Promise.reject(init.signal?.aborted ? new DOMException("aborted", "AbortError") : new Error("x"))) as never;
+    await assert.rejects(streamScan("https://x.test", answers, () => {}, ac.signal), (e: Error) => !(e instanceof ScanUnavailable));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

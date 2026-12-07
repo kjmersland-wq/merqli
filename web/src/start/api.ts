@@ -22,33 +22,71 @@ export function apiBase(
 
 export class ScanUnavailable extends Error {}
 
-/** Parse a server-sent-events body into events as they arrive. */
+export type ScanTimeouts = { headersMs: number; idleMs: number };
+const DEFAULT_TIMEOUTS: ScanTimeouts = { headersMs: 15_000, idleMs: 30_000 };
+
+/**
+ * Parse a server-sent-events body into events as they arrive. Never hangs: if the API sends no
+ * response within ``headersMs``, or goes quiet for ``idleMs``, it throws ScanUnavailable("timeout")
+ * and the page shows the "scan not available" message.
+ */
 export async function streamScan(
   url: string,
   answers: Answers,
   onEvent: (event: ScanEvent) => void,
   signal: AbortSignal,
+  timeouts: ScanTimeouts = DEFAULT_TIMEOUTS,
 ): Promise<void> {
-  let response: Response;
+  const inner = new AbortController();
+  let timedOut = false;
+  const onAbort = () => inner.abort();
+  signal.addEventListener("abort", onAbort);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const arm = (ms: number) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timedOut = true;
+      inner.abort();
+    }, ms);
+  };
   try {
-    response = await fetch(`${apiBase()}/api/scan`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ url, answers }),
-      signal,
+    arm(timeouts.headersMs);
+    let response: Response;
+    try {
+      response = await fetch(`${apiBase()}/api/scan`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ url, answers }),
+        signal: inner.signal,
+      });
+    } catch (error) {
+      if (signal.aborted) throw error;
+      throw new ScanUnavailable(timedOut ? "timeout" : "network");
+    }
+    if (response.status === 429) throw new ScanUnavailable("rate_limited");
+    if (!response.ok || !response.body) throw new ScanUnavailable(`http_${response.status}`);
+    arm(timeouts.idleMs);
+    await readEvents(response.body, onEvent, () => arm(timeouts.idleMs)).catch((error: unknown) => {
+      if (signal.aborted) throw error;
+      throw new ScanUnavailable(timedOut ? "timeout" : "network");
     });
-  } catch (error) {
-    if (signal.aborted) throw error;
-    throw new ScanUnavailable("network");
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener("abort", onAbort);
   }
-  if (response.status === 429) throw new ScanUnavailable("rate_limited");
-  if (!response.ok || !response.body) throw new ScanUnavailable(`http_${response.status}`);
+}
 
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+async function readEvents(
+  body: NonNullable<Response["body"]>,
+  onEvent: (event: ScanEvent) => void,
+  onChunk: () => void,
+): Promise<void> {
+  const reader = body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = "";
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
+    onChunk();
     buffer += value;
     let end: number;
     while ((end = buffer.indexOf("\n\n")) >= 0) {
