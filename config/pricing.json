@@ -1,9 +1,24 @@
 {
-  "_note": "Single source of truth for planned prices. Amounts are integer minor units (cents) and are planned, not final. Only plans with status \"available\" are shown with a price; \"coming_soon\" plans show no price and no buy button. No lifetime plan in v1.",
+  "_note": "Single source of truth for prices. Amounts are integer minor units (cents). Only plans with status \"available\" are shown with a price and a buy button; \"coming_soon\" plans show no price and no buy button. No lifetime plan in v1.",
   "currency": "eur",
   "plans": {
-    "free": { "kind": "free", "status": "available", "amount_minor": 0 },
-    "pro": { "kind": "one_time_per_project", "status": "coming_soon", "amount_minor": 3900 },
-    "monitor": { "kind": "subscription", "status": "coming_soon", "interval": "month", "amount_minor": 700 }
+    "free": {
+      "kind": "free",
+      "status": "available",
+      "amount_minor": 0
+    },
+    "pro": {
+      "kind": "one_time_per_project",
+      "status": "available",
+      "amount_minor": 3900,
+      "_todo_checkout_url": "TODO: paste the Dodo Payments checkout link for Pro into checkout_url (https://checkout.dodopayments.com/... or your Dodo checkout domain). Empty = the buy button is disabled.",
+      "checkout_url": ""
+    },
+    "monitor": {
+      "kind": "subscription",
+      "status": "coming_soon",
+      "interval": "month",
+      "amount_minor": 700
+    }
   }
 }

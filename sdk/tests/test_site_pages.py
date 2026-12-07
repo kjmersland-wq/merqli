@@ -51,22 +51,32 @@ def test_no_todo_and_one_contact_address(lang: str) -> None:
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_refund_page_says_nothing_is_sold_and_points_to_support(lang: str) -> None:
+def test_refund_page_covers_pro_and_does_not_sell_monitor(lang: str) -> None:
     msgs = locale(lang)
     text = " ".join(v for k, v in msgs.items() if k.startswith("refund."))
     assert "support@merqli.com" in msgs["refund.how.body"]
     assert "hello@merqli.com" not in text
     assert "2" in msgs["refund.how.body"]  # reply within 2 business days
-    for key in msgs:  # nothing is for sale, so no page may describe a purchase
-        assert not key.startswith(
-            (
-                "refund.pro.",
-                "refund.monitor.",
-                "terms.orders.",
-                "pricing.plan.pro",
-                "pricing.plan.monitor",
-            )
-        )
+    assert "14" in msgs["refund.pro.body"]  # 14-day money-back for Pro
+    assert "Dodo Payments" in msgs["refund.processor.body"]
+    assert "Dodo Payments" in msgs["terms.orders.body"]
+    assert "14" in msgs["terms.refunds.body"]
+    for key in ("pricing.plan.monitor.desc", "pricing.soon", "pricing.waitlist.monitor"):
+        assert key in msgs  # Monitor stays visible, as coming soon with a waitlist
+    assert "mailto:hello@merqli.com" in msgs["pricing.waitlist.monitor"]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_no_page_says_there_are_no_paid_plans(lang: str) -> None:
+    banned = (
+        "no paid plans", "nothing is for sale", "sells nothing", "do not sell anything",
+        "ingen betalte planer", "ingenting er til salgs", "selger ingenting",
+        "nie ma płatnych planów", "nic nie sprzedajemy", "inga betalplaner",
+        "keine bezahlten pläne", "verkauft nichts",
+    )  # fmt: skip
+    for key, value in locale(lang).items():
+        for phrase in banned:
+            assert phrase not in value.lower(), (key, phrase)
 
 
 @pytest.mark.parametrize("lang", LANGS)
