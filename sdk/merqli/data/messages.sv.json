@@ -317,7 +317,7 @@
   "doctor.last_verified.fix": "Kör merqli test-purchase för att se en verifierad leverans.",
   "doctor.summary": "{pass} ok, {warn} att titta på, {fail} felar, {unknown} okända.",
   "cli.connect.help": "Koppla en leverantör i testläge: produkt, webhook, hemlighet och en verifierad testhändelse.",
-  "cli.test_purchase.help": "Gör ett sandlådeköp och se den verifierade händelsen komma fram.",
+  "cli.test_purchase.help": "Gå igenom ett sandlådeköp och kontrollera att den verifierade händelsen kommer fram.",
   "cli.golive.help": "Skapa de skarpa objekten när leverantören har godkänt dig.",
   "cli.doctor.help": "Kontrollera allt igen, skrivskyddat. Avslutas med en felkod när något är rött.",
   "cli.test_purchase.cards": "Testkort",

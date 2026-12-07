@@ -317,7 +317,7 @@
   "doctor.last_verified.fix": "Uruchom merqli test-purchase, żeby zobaczyć zweryfikowaną dostawę.",
   "doctor.summary": "{pass} w porządku, {warn} do przejrzenia, {fail} z błędem, {unknown} nieznane.",
   "cli.connect.help": "Podłącz dostawcę w trybie testowym: produkt, webhook, sekret i zweryfikowane zdarzenie testowe.",
-  "cli.test_purchase.help": "Zrób zakup w piaskownicy i zobacz, jak przychodzi zweryfikowane zdarzenie.",
+  "cli.test_purchase.help": "Przejdź przez zakup w piaskownicy i sprawdź, czy przychodzi zweryfikowane zdarzenie.",
   "cli.golive.help": "Utwórz obiekty produkcyjne po tym, jak dostawca cię zaakceptuje.",
   "cli.doctor.help": "Sprawdź wszystko jeszcze raz, tylko do odczytu. Kończy się kodem różnym od zera, gdy coś jest na czerwono.",
   "cli.test_purchase.cards": "Karta testowa",

@@ -144,6 +144,7 @@ def test_pages_use_no_hardcoded_price() -> None:
                 assert not re.search(r"[$€]\s?\d|\d\s?(USD|EUR|NOK)", value), key
 
 
+# "Coming soon" is allowed for plans that are not built yet (config/pricing.json).
 BANNED_ON_PUBLIC_PAGES = (
     "draft",
     "pending review",
@@ -153,17 +154,12 @@ BANNED_ON_PUBLIC_PAGES = (
     "venter på gjennomgang",
     "før lansering",
     "plassholder",
-    "coming soon",
-    "kommer snart",
     "on their way",
     "på vei",
     "wersja robocza",
-    "wkrótce",
     "tillfälligt",
-    "kommer snart",
     "entwurf",
     "platzhalter",
-    "demnächst",
 )
 
 

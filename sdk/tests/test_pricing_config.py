@@ -34,3 +34,15 @@ def test_plan_kinds() -> None:
     assert plans["pro"]["kind"] == "one_time_per_project"
     assert plans["monitor"]["kind"] == "subscription"
     assert plans["monitor"]["interval"] == "month"
+
+
+def test_only_available_plans_are_for_sale() -> None:
+    """Nothing is sold that is not built: only Free is available, Pro and Monitor are coming soon."""
+    plans = load()["plans"]
+    assert isinstance(plans, dict)
+    status = {name: plan["status"] for name, plan in plans.items()}
+    assert status == {"free": "available", "pro": "coming_soon", "monitor": "coming_soon"}
+    page = (Path(__file__).resolve().parents[2] / "web/src/pages/Pricing.tsx").read_text()
+    assert "coming_soon" in page
+    assert "amount_minor" not in page  # no price is rendered on the page
+    assert "href" not in page  # no checkout link; the waitlist is a mailto link in the copy

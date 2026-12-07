@@ -317,7 +317,7 @@
   "doctor.last_verified.fix": "Führe merqli test-purchase aus, um eine verifizierte Zustellung zu sehen.",
   "doctor.summary": "{pass} in Ordnung, {warn} zum Ansehen, {fail} fehlerhaft, {unknown} unbekannt.",
   "cli.connect.help": "Verbinde einen Anbieter im Testmodus: Produkt, Webhook, Secret und ein verifiziertes Testereignis.",
-  "cli.test_purchase.help": "Mach einen Sandbox-Kauf und sieh zu, wie das verifizierte Ereignis ankommt.",
+  "cli.test_purchase.help": "Gehe einen Sandbox-Kauf durch und prüfe, ob das verifizierte Ereignis ankommt.",
   "cli.golive.help": "Lege die Live-Objekte an, nachdem der Anbieter dich freigegeben hat.",
   "cli.doctor.help": "Prüfe alles erneut, nur lesend. Endet mit einem Fehlercode, wenn etwas rot ist.",
   "cli.test_purchase.cards": "Testkarte",

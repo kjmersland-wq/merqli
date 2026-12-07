@@ -317,7 +317,7 @@
   "doctor.last_verified.fix": "Kjør merqli test-purchase for å se en verifisert levering.",
   "doctor.summary": "{pass} i orden, {warn} å se på, {fail} feiler, {unknown} ukjent.",
   "cli.connect.help": "Koble til en leverandør i testmodus: produkt, webhook, hemmelighet og en verifisert testhendelse.",
-  "cli.test_purchase.help": "Gjør et testkjøp i sandkassen og se den verifiserte hendelsen komme inn.",
+  "cli.test_purchase.help": "Gå gjennom et testkjøp i sandkassen og sjekk at den verifiserte hendelsen kommer inn.",
   "cli.golive.help": "Lag live-objektene etter at leverandøren har godkjent deg.",
   "cli.doctor.help": "Sjekk alt på nytt uten å endre noe. Avslutter med feil når noe er rødt.",
   "cli.test_purchase.cards": "Testkort",

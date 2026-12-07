@@ -317,7 +317,7 @@
   "doctor.last_verified.fix": "Run merqli test-purchase to see a verified delivery.",
   "doctor.summary": "{pass} ok, {warn} to look at, {fail} failing, {unknown} unknown.",
   "cli.connect.help": "Connect a provider in test mode: product, webhook, secret and a verified test event.",
-  "cli.test_purchase.help": "Make a sandbox purchase and watch the verified event arrive.",
+  "cli.test_purchase.help": "Walk through a sandbox purchase and check that the verified event arrives.",
   "cli.golive.help": "Create the live objects after the provider has approved you.",
   "cli.doctor.help": "Re-check everything read-only. Exits non-zero when something is red.",
   "cli.test_purchase.cards": "Test card",
