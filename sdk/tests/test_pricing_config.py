@@ -37,7 +37,7 @@ def test_plan_kinds() -> None:
 
 
 def test_only_available_plans_are_for_sale() -> None:
-    """Nothing is sold that is not built: only Free is available, Pro and Monitor are coming soon."""
+    """Only Free is for sale. Pro and Monitor are not built, so they are coming soon."""
     plans = load()["plans"]
     assert isinstance(plans, dict)
     status = {name: plan["status"] for name, plan in plans.items()}
