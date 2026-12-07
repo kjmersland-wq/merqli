@@ -1,0 +1,90 @@
+{
+ "https://docs.stripe.com/api/checkout/sessions/create": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "234ef3fef81b3e22317b67bde94adef0ee2afaa926a4aae6118e147ad50f9994",
+  "text_file": "9663fab3b803.txt",
+  "unwatchable": false
+ },
+ "https://docs.stripe.com/api/products/create": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "37efef948c4291584092d2633c09b7a959f34667c3b90c7be77719b6b5436dc4",
+  "text_file": "a006bf3613a4.txt",
+  "unwatchable": false
+ },
+ "https://docs.stripe.com/api/webhook_endpoints/create": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "a9f9e81033ef939af708231f9ed07ce004c336d4bb81a7c3b71e6e818d8d268d",
+  "text_file": "5c03c8386321.txt",
+  "unwatchable": false
+ },
+ "https://docs.stripe.com/cli/trigger": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": true
+ },
+ "https://docs.stripe.com/connect/oauth-standard-accounts": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "870e336cd535d38533fc0cd1ebd366263e861658f66288b5e65a1c183f3e4753",
+  "text_file": "a5928417e12f.txt",
+  "unwatchable": false
+ },
+ "https://docs.stripe.com/get-started/checklist/website": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "f0ce4972fb86de3cd16648a02d008bba6bc2879908a1378fe6874488430317fa",
+  "text_file": "8ec61f402f9d.txt",
+  "unwatchable": false
+ },
+ "https://docs.stripe.com/keys": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "d4de105fc3d0c4d14a81914b637343830a0c0baaa970fa31a0298a6ccce89d31",
+  "text_file": "b560af321d8c.txt",
+  "unwatchable": false
+ },
+ "https://docs.stripe.com/keys/restricted-api-keys": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "8a6bb5464f8768b2237e54dcb028596cccd1542abd6abed294eecb5aa1f19a14",
+  "text_file": "7d8d1fd21a33.txt",
+  "unwatchable": false
+ },
+ "https://stripe.com/en-pl/legal/ssa/pl": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "5f517d96eb3c5717428b7f5f93f9b4b177c514bab36ed2ded4d5354428cb28cd",
+  "text_file": "829aefae6433.txt",
+  "unwatchable": false
+ },
+ "https://stripe.com/en-pl/pricing": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "95b9525b4cbd61d44004da0a698bc30e0a98a5bc46d3f4f65c114cd35b18361e",
+  "text_file": "70162a2d5f70.txt",
+  "unwatchable": false
+ },
+ "https://stripe.com/global": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "f946cedd5fa2a88f365ad5b6a11ee73c454501ab25586aa2da92c265be601667",
+  "text_file": "c678da4d88a7.txt",
+  "unwatchable": false
+ }
+}

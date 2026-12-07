@@ -1,0 +1,21 @@
+201
+The newly created payment object.
+422
+The request contains issues. For example, if a payment description is missing, or if the specified amount is higher than the maximum allowed amount.
+429
+Rate Limit has been reached.
+503
+The payment method supplier is currently unavailable. For example, if you are setting up an iDEAL payment but the iDEAL network is having issues, we may return this error response.
+Updated 6 months ago
+Did this page help you?
+Yes
+No
+ShellPHPNodePythonRuby
+Loading…
+Choose an example:
+application/hal+json
+201 - The payment object201 - Minimum viable request201 - Dutch credit card payment with address201 - Protected Paypal payment201 - iDeal payment with QR-code201 - First payment linked to customer (creates mandate)201 - Recurring payment linked to customer201 - Card authorization with manual capture mode201 - Card authorization with delayed automatic capture201 - Create payment on submerchants profile201 - Submerchant payment with application fee201 - Single-split payment (routing)201 - Save card on successful payment linked to customer422429503
+Updated 6 months ago
+Did this page help you?
+Yes
+No

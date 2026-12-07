@@ -1,0 +1,58 @@
+{
+ "https://developer.paypal.com/api/make-api-requests": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "6da21d6ecb2d09b467393e2ef6614ae2bd44e57947cc2c7ddec8d28412380c96",
+  "text_file": "e7228bfdf431.txt",
+  "unwatchable": false
+ },
+ "https://developer.paypal.com/api/orders/v2/orders-create": {
+  "consecutive_failures": 1,
+  "fetched_at": null,
+  "last_error": "too_large",
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": false
+ },
+ "https://developer.paypal.com/api/webhooks/v1/simulate-event-post": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "61f00209b380ec3100bcb2f3901940df4db420dc42811c41e9271645a290a78d",
+  "text_file": "b295e9165afe.txt",
+  "unwatchable": false
+ },
+ "https://developer.paypal.com/api/webhooks/v1/verify-webhook-signature-post": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "a67f444c6a4a7f8a9b5104481c023254279e90b9480c5b115936f5fcff4d7e53",
+  "text_file": "82c9c913f35c.txt",
+  "unwatchable": false
+ },
+ "https://developer.paypal.com/api/webhooks/v1/webhooks-post": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "ebba5250c61633d8c0d517b279c7d9fd57a6e29593a6c29c34df5543583293b8",
+  "text_file": "a41b03827b9d.txt",
+  "unwatchable": false
+ },
+ "https://developer.paypal.com/platforms/subscriptions/integrate": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "0761f6e88a02c5accef46ed528be5c82c2f2ba679e750f3d184778559bbb49cf",
+  "text_file": "219fbcb37d00.txt",
+  "unwatchable": false
+ },
+ "https://www.paypal.com/pl/business/paypal-business-fees": {
+  "consecutive_failures": 1,
+  "fetched_at": null,
+  "last_error": "http_403",
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": false
+ }
+}

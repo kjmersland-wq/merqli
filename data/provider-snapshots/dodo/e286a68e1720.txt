@@ -1,0 +1,230 @@
+Simple And Transparent Pricing For Every Stage
+No hidden fees. Pay only for what you use, whether you're just starting or scaling globally.
+Standard Plan
+Start Global, Scale Seamlessly
+4% + 40¢
+per transaction
+Unified platform for billing, payments and distribution
+Cross-border tax & compliance handle
+No fixed costs, pay only when you transact
+Get Started Now
+Enterprise
+Enterprise-Grade, Tailored for Scale
+Custom
+Unified platform for billing, payments and distribution
+Cross-border tax & compliance handle
+No fixed costs, pay only when you transact
+Contact Us
+Complete Pricing for the Dodo Payments Platform
+From payments to billing to distribution, handle every part of monetisation without extra engineering.
+Payments
+Domestic (USA) – Cards & Wallets
+Credit / Debit cards, Apple Pay, Google Pay, and digital wallets
+4% + 40c
+Other providers charge 5% + 50c
+BNPL
+Klarna, AfterPay / ClearPay Payments
++3%
+Paypal
+For transactions where Paypal is the payment method
++3%
+International Payments
+For cards and APMs outside US
++1.5%
+Domestic (India – INR)
+Local Debit / Credit Cards and UPI payments in India
+4% + 15c
++international payment fees
+ACH Direct Debit (USA)
+Bank-to-bank debit paid directly from a US customer's bank account
+1.5%
+capped at $15 per transaction
+SEPA Direct Debit (Europe)
+Bank-to-bank debit paid directly from a Eurozone customer's bank account
+1.5%
+capped at €15 per transaction
+ACH and SEPA Direct Debit are charged a flat 1.5%, capped at $15 (ACH) and €15 (SEPA) per transaction. This replaces the card fee rather than adding to it, and neither the international nor the subscription surcharge applies. Bank push transfers, where the customer manually initiates the transfer from their bank, are priced as standard transactions.
+Billing
+Subscriptions
+Subscriptions, Addons and Usage Based Billing
++0.5%
+0.7% per transaction
+Invoicing
+Automated invoice generation for your customers
+Included
+0.4% per transaction
+Tax Management
+Automated tax calculation, filling and reporting in 190+ countries
+Included
+0.5% per transaction
+Analytics & Reporting
+Comprehensive payment, revenue, customer and churn analytics
+Included
+$10 per month
+Usage-Based Billing
+Metered billing for usage-based model like token usage, customer credits, etc.
+Included
+$1 per Million Events
+BYOP (Bring Your Own Processor)
+For payments routed through your own payment processor
+0.5%
+0.75% + 10c per transaction
+Distribution
+Storefront
+No code and ready-to-use business storefront
+Included
+5% per transaction
+License Keys
+Automated license key generation and delivery to your customer
+Included
+4 to 5% per transaction
+Digital Product Delivery
+Secure digital product distribution on every purchase
+Included
+5% per transaction
+Recovery
+Abandoned Cart Recovery
+Automated email sequences to recover incomplete or failed checkouts
+Free to use
+5% on recovered amount
+Subscription Dunning
+Automated email sequences to recover lapsed or cancelled subscriptions
+Free to use
+5% on recovered amount
+Payment Retries
+Automatically retry failed subscription renewal payments on a smart back-off schedule
+Free to use
+5% on recovered amount
+Recovery features are free to enable. The 5% fee is only charged on successfully recovered revenue — you pay nothing if no revenue is recovered.
+Refunds, Disputes & Payouts
+Refunds
+Processing fee for refund requests
+$1 per refund
+Disputes
+Chargeback and dispute handling
+$30 per dispute
+Visa RDR
+Rapid Dispute Resolution auto-resolves the dispute before it becomes a chargeback
+$18 per dispute
+Ethoca Alerts
+Fraud and customer-dispute alerts from the card networks, refunded automatically before a chargeback is filed
+$27 per alert
+Dispute Deflections
+Order and receipt details shared with the issuing bank to deflect the dispute at the source
+$15 per deflection
+only charged when the dispute is deflected
+Payouts
+Regular payout processing and settlements
+Free
+Fee of $5 if payout <$1000, standard FX applicable on non-USD settlements.
+USD SWIFT Payouts
+International wire transfer settlements for non-US businesses
+$25
+Adaptive Currency
+Accept payments in 80+ Currencies
+You pay 0%
+2-4% Fx Fee is charged to customer
+Dispute prevention is free to enable. Visa RDR, Ethoca alerts and deflections are only billed when they actually stop a dispute — and each one costs less than the $30 chargeback it replaces.
+Proof in Practice
+Bold claims are easy. Real results are harder. Here's what real users are saying.
+“ I am one of the few with access to Stripe in India, and I actually recommend dodopayments instead”
+Phalgun
+@phalgooon
+“ I think it's safe to say @dodopayments is working well enough for me. :)”
+Christopher Woggon
+@chrissyinspace
+“ Got some swag from Dodo Payments. I genuinely recommend them! One of the best payment processors out there, with super responsive support!”
+Natia Kurdadze
+@natiakourdadze
+“ Dodo team is super attentive to users support — the CEO literally jumps into X posts to help people out with doubts.”
+Francesco
+@prafaolo
+“ Honestly, I love Dodo. They're proactive and actually talk to the community. Can't say the same for Lemon Squeezy and others.”
+Jon C. Phillips
+@joncphillips
+“ Stripe is complex from a developer experience perspective. Stripe gets a lot of negative feedback about locking businesses. I haven't heard anything bad about @dodopayments. Yesterday I tried it: the experience was smooth and the documentation well-written. I can finally say I've found my payment provider for all my businesses.”
+Andy Marushko
+@marushko
+“ the amount of customer satisfaction dodo ensures is just wild. in my case, i had an issue with payouts and had dmed them. 2 calls later it got fixed! do use dodo for your payment related stuff, i am a happy customer :D”
+neural nets.
+@cneuralnetwork
+“ Everyone is sleeping on Dodo Payments. As a solo dev without a company, you're left with few payment options. Paddle and Dodo are the only ones I've found who accept individuals. Paddle has terrible customer service. Dodo it is.”
+James Zack
+@JamesZackX
+“ @dodopayments really cooked with their UI/UX”
+Evan Gordon
+@evangordeaux
+“ You can now verify your startup revenue with @dodopayments on TrustMRR. Go climb that leaderboard!”
+Marc Lou
+@marclou
+“ In fairness to Paddle, they did resolve my go-live issue shortly after I'd migrated. But overall, I'm glad I made the switch — integrating with @dodopayments has been surprisingly enjoyable, which isn't something you usually hear about payment systems.”
+Allister Smith
+@allistercsmith
+“ Dodo Payments team is fantastic! Can't recommend enough”
+Dravisha
+@dravishakatoch
+“ Love this! Prompt AI to use the best abstractions as a plugin. Keeping a small surface area for things to go wrong while giving you the best practices for implementing payment in your app”
+Beka
+@bekacru
+“ Tried Sentra for the first time today. @dodopayments playing the top game.”
+Ayush Tomar
+@justayushtomar
+“ @dodopayments this is so cool, you guys are shipping like crazy”
+John Yeo
+@johnyeo_
+“ The Dodo Payments team is very cool! Definitely a fan of their work”
+Aditya Oberai
+@adityaoberai
+“ Dodo Payments is just amazing, I didn't have to seek any support for setting up and getting started. It was all straight forward and the provision to test APIs within the documentation is simply superb!”
+Basharath
+@wahVinci
+“ Looking into switching from Stripe to Dodo Payments. Created an account and got verified in just a couple of hours. Amazing onboarding experience.”
+Alexandru Tepes
+@TepesGAlexandru
+“ Dodo payments is really cool and they are gonna release some cool stuff real soon, the energy of the team is amazing”
+Zaid
+@zaidmukaddam
+“ Action taken within 9 minutes. I Love Dodo payments. I had an issue today and the team helped it resolve so quickly. Really appreciate it.”
+Ayush Yadav
+@ayushunleashed
+“ That's a different problem to solve... But for payments, use @dodopayments”
+Akash
+@designerdada
+“ After waiting over 20 days for RazorPay KYC verification, I finally received an email saying I'm not eligible to use their gateway for my SaaS. This morning, I signed up with @dodopayments and got verified within an hour.”
+farzaan
+@justfarzaan
+“ use @dodopayments they are the killer of our market”
+Romany Refaat
+@romanyrefaat_
+“ shoutout to @dodopayments for seamless payment integration experience! The only provider that worked for me among everyone else”
+Dmytro
+@webpnkdotdev
+“ We are using Dodo payment in bundled.design — it's best DX and easy to integrate into our product. Love the @dodopayments team work”
+Nishit Baria
+@Nishitbaria1
+“ I signed up for Dodo Payments to use it for MCPify.ai. I was able to get onboarded and verified in less than a day. Super responsive team.”
+Bhanu Teja P
+@pbteja1998
+“ Good bye LemonSqueezy — too many bugs, failed payments, support issues.. Welcome @dodopayments. Moved over to Dodo for my payment processing today.. Great onboarding experience.. smooth and fast..”
+Ayush
+@ayushtweetshere
+“ I switched from Lemon Squeezy to Dodo Payments after hearing some terrible things about LS. The transition was super smooth, and the verification process was lightning fast.”
+Vidur Saini
+@vidursaini
+“ Dodo is a perfect alternative of Stripe especially for solopreneurs, micro-saas, saas and folks building in public.”
+Apoorv Sharma
+@apoorvshrm
+“ I used Dodo Payments at @resume_mate for Payments outside India. And the simplicity and reliability Dodo offers is out of the box. Love the product.”
+Aviral
+@_aviral07
+“ After doing all the stupid attempts to accept payments — PayPal me, personal UPI id and asking a fellow founder to accept payment on my behalf — I've settled with Dodo Payments!”
+Praveen Naik
+@p_naix
+“ New journey. Moving everything to Dodo payments from LemonSqueezy. Bye bye LemonSqueezy. You were great until Stripe acquired you.”
+Manoj Ahirwar
+@manoj_ahi
+See what more of our amazing customers have to say!
+Visit wall of love
+The Definitive Guide to Pricing AI Products
+Literally. A free, data-backed framework for pricing your product at every stage
+Read the Ebook

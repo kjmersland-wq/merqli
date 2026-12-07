@@ -1,0 +1,33 @@
+When you sign in to the Dodo Payments MCP Server or the Dodo CLI with your account, the sign-in creates a connection. Go to Settings → Connected Apps in the dashboard to see and manage these connections.
+Connections
+The page lists each connection with these columns:
+ColumnDescription
+AppThe client that signed in, for example Claude, Cursor, or the Dodo CLI.
+ModesThe mode of the connection: test mode or live mode.
+AccessThe permissions approved on the consent page: Read, Write, or custom.
+Session nameThe name of the session, to tell connections from the same app apart. For the Dodo CLI, the session name is the device name, for example you@laptop. You can change it on the last step of the consent page.
+ConnectedWhen the connection was approved.
+Last usedWhen the connection last made a request.
+Click a connection to open its Details sheet. It shows the full permissions for each resource.
+Revoke a Connection
+Click Revoke on a connection, then confirm. Revoke does this:
+The refresh token of the connection is revoked, and no new tokens are issued.
+An access token already issued stops working within about a minute. The API caches token checks for 60 seconds.
+For MCP calls, the next exchange for a 5-minute API token is refused.
+To use the app again, sign in from the app again.
+dodo logout all in the CLI also revokes the CLI connections on the server. dodo logout test and dodo logout live revoke the connection of that mode.
+Admin Controls
+Admins with Write permission on API keys see extra controls:
+MCP and CLI access: one switch for each mode, test and live. When you turn a switch off, all MCP and CLI connections in that mode are revoked, and no new connection can be approved in that mode. Turn it on again to allow new connections.
+Revoke all: revokes every connection for the business in that mode.
+When MCP and CLI access is off, the list is empty and the page shows that MCP clients and the Dodo CLI cannot connect in that mode.
+Turning off MCP and CLI access for live mode stops every AI assistant and CLI session that uses live mode. API keys are not affected.
+Related
+MCP Server
+Connect AI assistants with OAuth.
+Dodo CLI
+Sign in from your terminal.
+Last modified on November 8, 2026
+Was this page helpful?
+YesNo
+⌘I

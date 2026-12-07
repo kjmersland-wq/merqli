@@ -1,0 +1,66 @@
+{
+ "https://freemius.com/help/api/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "6ee1af596eada3aed7c79d4ae3520d3052ac1a796a6442951b39c532e02d73ea",
+  "text_file": "ea6114d28617.txt",
+  "unwatchable": false
+ },
+ "https://freemius.com/help/documentation/checkout/integration/testing/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "a5d6fe2958ac8f10ed853c00803fc17c8801a0b022ac074d5ece0a757dcdac61",
+  "text_file": "ddfa9da583c3.txt",
+  "unwatchable": false
+ },
+ "https://freemius.com/help/documentation/saas/events-webhooks/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "6f30a5b800fbd995b67a9201ac0cd495d0896519ed7b8b48d02bd2afd3fc9484",
+  "text_file": "f74fbfb0bf3e.txt",
+  "unwatchable": false
+ },
+ "https://freemius.com/help/documentation/selling-with-freemius/allowed-prohibited-products/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "d58a1f55e4920fb68cf52a32c92883f074ffddebbcea113d928906c26bdfed35",
+  "text_file": "30275fd2b946.txt",
+  "unwatchable": false
+ },
+ "https://freemius.com/help/documentation/selling-with-freemius/verification/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "d8cc674733287582f5ddae14163653a431ce60b4989f30537bdaa68e5683835b",
+  "text_file": "e6100454c28d.txt",
+  "unwatchable": false
+ },
+ "https://freemius.com/help/faq/all/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "52934d5a76d9fc8c360d06a4432b383d1d4dc11b0ee54c9bdef0ad0619143a58",
+  "text_file": "ccf474d13754.txt",
+  "unwatchable": false
+ },
+ "https://freemius.com/merchant-of-record/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "5eb540339da71a2ca672ba67cb64e8edc90600aee459e5818ff2a3eee0163a4d",
+  "text_file": "c9d0a07a3cd2.txt",
+  "unwatchable": false
+ },
+ "https://freemius.com/pricing/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "6490acfa2cd1c830a9882d97b0097c9753dee94348744f7dc31b95f4dfaa183f",
+  "text_file": "426aeee74002.txt",
+  "unwatchable": false
+ }
+}

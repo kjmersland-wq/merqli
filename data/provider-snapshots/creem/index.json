@@ -1,0 +1,74 @@
+{
+ "https://docs.creem.io/ai/for-agents/hosted-mcp": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "8d77e6c17842a3bf3bae5498941d4ae7d6443f33e39fb4f25e6396f880c4f6e5",
+  "text_file": "018e8f24bd8d.txt",
+  "unwatchable": false
+ },
+ "https://docs.creem.io/ai/for-agents/sandbox": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "ee4ac9f515e7947f4d9c221fee93644f2c272dc9fed5897967711f664887ece7",
+  "text_file": "df6a53db7eb0.txt",
+  "unwatchable": false
+ },
+ "https://docs.creem.io/api-reference/endpoint/create-product": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "7e67b5f96b69212493f4ddb071873ffc157257d08202a6a79cbd218ca1d6253b",
+  "text_file": "c1e162f15b59.txt",
+  "unwatchable": false
+ },
+ "https://docs.creem.io/api-reference/introduction": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "114aa6bea5af5499a23e8045d36ad3c052f0894d245cd7b7dd3fe16931ab03f9",
+  "text_file": "0c10f169b48e.txt",
+  "unwatchable": false
+ },
+ "https://docs.creem.io/code/webhooks": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "1a10972720ffce4f5770062e6e1554debd6b4caa34257fa99dc8e08d160635bb",
+  "text_file": "bd14ed2771a5.txt",
+  "unwatchable": false
+ },
+ "https://docs.creem.io/llms.txt": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "b34275e1227251d05f1404a8e85633223f8af0e1ba5a91fef1a3698a5b95ab3b",
+  "text_file": "02d5f3a32cd2.txt",
+  "unwatchable": false
+ },
+ "https://docs.creem.io/merchant-of-record/account-reviews/account-reviews": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "5b72dac15fc0ce7735181f59915daa1075205cdffce452e99df56b7a011be22e",
+  "text_file": "1e355407e01a.txt",
+  "unwatchable": false
+ },
+ "https://docs.creem.io/merchant-of-record/supported-countries": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "21582c4fc49da6c48e92656842e0345dabe7941f401683e395ea07c083bd8fee",
+  "text_file": "d4514b157d67.txt",
+  "unwatchable": false
+ },
+ "https://www.creem.io/pricing": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "58a4bbed3d81981b72905e1e05c7c76ca8c86f3542ab74d23ffa14c2d025b4c0",
+  "text_file": "0ed9627ad104.txt",
+  "unwatchable": false
+ }
+}

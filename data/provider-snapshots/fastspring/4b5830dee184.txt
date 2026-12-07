@@ -1,0 +1,51 @@
+FastSpring uses a dedicated Payouts Portal to manage your banking information and transfers securely. While you track sales, configure splits, and download reports in the main FastSpring app, the Payouts Portal is where you manage the actual flow of funds to your bank account.
+The payout lifecycle
+Understanding how money moves from your customer to your bank account helps you predict your cash flow.
+sequenceDiagram
+autonumber
+participant Customer
+participant FS as FastSpring app
+participant Portal as Payouts Portal
+participant Bank as Your Bank
+Customer->>FS: Purchase (Day 0)
+Note over FS: 14-Day Settlement Hold<br/>(Funds are accruing)
+FS->>Portal: Payout Transfer (Day 15 or 30)
+Note over Portal: Funds are now withdrawable
+Portal->>Bank: Auto Transfer (Immediate)
+Transaction: A customer purchases your product.
+Settlement: FastSpring holds the funds for a standard 14-day accrual period to account for potential refunds or chargebacks.
+Payout: On your scheduled payout date, funds are transferred from FastSpring to your Payouts Portal.
+Transfer: If Auto Transfer is configured, funds are sent to your bank immediately.
+Guides and resources
+Set up your payout account
+Activate your Payouts Portal, add your bank account or PayPal, and configure tax forms.
+Receive payouts
+Learn when you get paid, how the 14-day settlement works, and supported currencies.
+Transaction reports and statements
+Download official PDF monthly statements for tax purposes or CSV exports for bookkeeping.
+Split partner accounts
+Automatically share a percentage of revenue with co-founders, affiliates, or content creators.
+FAQs
+Why do I have a separate Payouts Portal login?
+For security and compliance, your banking data is hosted in a dedicated financial environment (powered by Hyperwallet) separate from your main FastSpring store settings. You will have distinct credentials for this portal.
+Where is my money?
+If you see sales in your dashboard but haven't received a deposit:
+Check your Accrual Period: Remember the 14-day delay. Sales made today are not eligible for payout until 14 days have passed.
+Check your Minimum Threshold: You must exceed the minimum payout amount (default $100) to trigger a transfer.
+Check the Payouts Portal: Log in to the portal to ensure your transfer method is active and not flagged for verification.
+Are there geographic restrictions?
+Yes. At this time, the FastSpring Payouts Portal is unable to support payouts to sellers in the following regions:
+Cuba
+Iran
+Iraq
+Myanmar
+North Korea
+Russia
+Somalia
+Sudan
+Syria
+Updated 10 months ago
+Did this page help you?
+Yes
+No
+Copy Page

@@ -1,0 +1,930 @@
+POST
+https://test.dodopayments.com/https://live.dodopayments.com/
+/
+products
+Try it
+JavaScript
+JavaScript
+import DodoPayments from 'dodopayments';
+const client = new DodoPayments({
+bearerToken: process.env['DODO_PAYMENTS_API_KEY'], // This is the default and can be omitted
+});
+const product = await client.products.create({
+name: 'name',
+price: {
+currency: 'AED',
+price: 0,
+type: 'one_time_price',
+},
+tax_category: 'digital_products',
+});
+console.log(product.brand_id);
+import os
+from dodopayments import DodoPayments
+client = DodoPayments(
+bearer_token=os.environ.get("DODO_PAYMENTS_API_KEY"), # This is the default and can be omitted
+)
+product = client.products.create(
+name="name",
+price={
+"currency": "AED",
+"price": 0,
+"type": "one_time_price",
+},
+tax_category="digital_products",
+)
+print(product.brand_id)
+package main
+import (
+"context"
+"fmt"
+"github.com/dodopayments/dodopayments-go"
+"github.com/dodopayments/dodopayments-go/option"
+)
+func main() {
+client := dodopayments.NewClient(
+option.WithBearerToken("My Bearer Token"),
+)
+product, err := client.Products.New(context.TODO(), dodopayments.ProductNewParams{
+Name: dodopayments.F("name"),
+Price: dodopayments.F[dodopayments.PriceUnionParam](dodopayments.PriceOneTimePriceParam{
+Currency: dodopayments.F(dodopayments.CurrencyAed),
+Price: dodopayments.F(int64(0)),
+Type: dodopayments.F(dodopayments.PriceOneTimePriceTypeOneTimePrice),
+}),
+TaxCategory: dodopayments.F(dodopayments.TaxCategoryDigitalProducts),
+})
+if err != nil {
+panic(err.Error())
+}
+fmt.Printf("%+v\n", product.BrandID)
+}
+package com.dodopayments.api.example;
+import com.dodopayments.api.client.DodoPaymentsClient;
+import com.dodopayments.api.client.okhttp.DodoPaymentsOkHttpClient;
+import com.dodopayments.api.models.misc.Currency;
+import com.dodopayments.api.models.misc.TaxCategory;
+import com.dodopayments.api.models.products.Price;
+import com.dodopayments.api.models.products.Product;
+import com.dodopayments.api.models.products.ProductCreateParams;
+public final class Main {
+private Main() {}
+public static void main(String[] args) {
+DodoPaymentsClient client = DodoPaymentsOkHttpClient.fromEnv();
+ProductCreateParams params = ProductCreateParams.builder()
+.name("name")
+.price(Price.OneTimePrice.builder()
+.currency(Currency.AED)
+.price(0)
+.build())
+.taxCategory(TaxCategory.DIGITAL_PRODUCTS)
+.build();
+Product product = client.products().create(params);
+}
+}
+package com.dodopayments.api.example
+import com.dodopayments.api.client.DodoPaymentsClient
+import com.dodopayments.api.client.okhttp.DodoPaymentsOkHttpClient
+import com.dodopayments.api.models.misc.Currency
+import com.dodopayments.api.models.misc.TaxCategory
+import com.dodopayments.api.models.products.Price
+import com.dodopayments.api.models.products.Product
+import com.dodopayments.api.models.products.ProductCreateParams
+fun main() {
+val client: DodoPaymentsClient = DodoPaymentsOkHttpClient.fromEnv()
+val params: ProductCreateParams = ProductCreateParams.builder()
+.name("name")
+.price(Price.OneTimePrice.builder()
+.currency(Currency.AED)
+.price(0)
+.build())
+.taxCategory(TaxCategory.DIGITAL_PRODUCTS)
+.build()
+val product: Product = client.products().create(params)
+}
+require "dodopayments"
+dodo_payments = Dodopayments::Client.new(
+bearer_token: "My Bearer Token",
+environment: "test_mode" # defaults to "live_mode"
+)
+product = dodo_payments.products.create(
+name: "name",
+price: {currency: :AED, price: 0, type: :one_time_price},
+tax_category: :digital_products
+)
+puts(product)
+<?php
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+use Dodopayments\Client;
+use Dodopayments\Core\Exceptions\APIException;
+use Dodopayments\CreditEntitlements\CbbOverageBehavior;
+use Dodopayments\Misc\TaxCategory;
+use Dodopayments\Misc\Currency;
+use Dodopayments\Products\CbbProrationBehavior;
+use Dodopayments\Products\LocalizedPrices\PricingMode;
+use Dodopayments\Subscriptions\TimeInterval;
+$client = new Client(
+bearerToken: getenv('DODO_PAYMENTS_API_KEY') ?: 'My Bearer Token',
+environment: 'test_mode',
+);
+try {
+$product = $client->products->create(
+name: 'name',
+price: [
+'currency' => Currency::AED,
+'price' => 0,
+'type' => 'one_time_price',
+'discount' => 0,
+'discountBps' => 0,
+'payWhatYouWant' => true,
+'purchasingPowerParity' => true,
+'suggestedPrice' => 0,
+'taxInclusive' => true,
+],
+taxCategory: TaxCategory::DIGITAL_PRODUCTS,
+addons: ['string'],
+brandID: 'brand_id',
+creditEntitlements: [
+[
+'creditEntitlementID' => 'credit_entitlement_id',
+'creditsAmount' => 'credits_amount',
+'currency' => Currency::AED,
+'expiresAfterDays' => 0,
+'lowBalanceThresholdPercent' => 0,
+'maxRolloverCount' => 0,
+'overageBehavior' => CbbOverageBehavior::FORGIVE_AT_RESET,
+'overageEnabled' => true,
+'overageLimit' => 'overage_limit',
+'pricePerUnit' => 'price_per_unit',
+'prorationBehavior' => CbbProrationBehavior::PRORATE,
+'rolloverEnabled' => true,
+'rolloverPercentage' => 0,
+'rolloverTimeframeCount' => 0,
+'rolloverTimeframeInterval' => TimeInterval::DAY,
+'trialCredits' => 'trial_credits',
+'trialCreditsExpireAfterTrial' => true,
+],
+],
+description: 'description',
+digitalProductDelivery: [
+'externalURL' => 'external_url', 'instructions' => 'instructions'
+],
+entitlements: [['entitlementID' => 'entitlement_id']],
+licenseKeyActivationMessage: 'license_key_activation_message',
+licenseKeyActivationsLimit: 0,
+licenseKeyDuration: ['count' => 0, 'interval' => TimeInterval::DAY],
+licenseKeyEnabled: true,
+metadata: ['foo' => 'string'],
+pricingMode: PricingMode::BY_CURRENCY,
+);
+var_dump($product);
+} catch (APIException $e) {
+echo $e->getMessage();
+}
+using System;
+using DodoPayments.Client;
+using DodoPayments.Client.Models.Misc;
+using DodoPayments.Client.Models.Products;
+DodoPaymentsClient client = new();
+ProductCreateParams parameters = new()
+{
+Name = "name",
+Price = new OneTimePrice()
+{
+Currency = Currency.Aed,
+PriceValue = 0,
+Discount = 0,
+DiscountBps = 0,
+PayWhatYouWant = true,
+PurchasingPowerParity = true,
+SuggestedPrice = 0,
+TaxInclusive = true,
+},
+TaxCategory = TaxCategory.DigitalProducts,
+};
+var product = await client.Products.Create(parameters);
+Console.WriteLine(product);
+use dodopayments::Client;
+#[tokio::main]
+async fn main() -> dodopayments::Result<()> {
+let client = Client::from_env()?;
+let result = client
+.products()
+.create()
+.body(dodopayments::models::ProductsCreateParams {
+name: Some("name".to_string()),
+price: Some(Box::new(dodopayments::models::Price::Variant0(serde_json::json!({"currency":"AED","price":0,"type":"one_time_price"})))),
+tax_category: Some(Box::new(dodopayments::models::TaxCategory::DigitalProducts)),
+..Default::default()
+})
+.await?;
+println!("{result:?}");
+Ok(())
+}
+curl --request POST \
+--url https://test.dodopayments.com/products \
+--header 'Authorization: Bearer <token>' \
+--header 'Content-Type: application/json' \
+--data '
+{
+"name": "<string>",
+"price": {
+"price": 123,
+"type": "one_time_price",
+"discount": 123,
+"discount_bps": 123,
+"pay_what_you_want": true,
+"purchasing_power_parity": true,
+"suggested_price": 123,
+"tax_inclusive": true
+},
+"addons": [
+"<string>"
+],
+"brand_id": "<string>",
+"credit_entitlements": [
+{
+"credit_entitlement_id": "<string>",
+"credits_amount": "<string>",
+"expires_after_days": 123,
+"low_balance_threshold_percent": 123,
+"max_rollover_count": 123,
+"overage_enabled": true,
+"overage_limit": "<string>",
+"price_per_unit": "<string>",
+"rollover_enabled": true,
+"rollover_percentage": 123,
+"rollover_timeframe_count": 123,
+"trial_credits": "<string>",
+"trial_credits_expire_after_trial": true
+}
+],
+"description": "<string>",
+"digital_product_delivery": {
+"external_url": "<string>",
+"instructions": "<string>"
+},
+"entitlements": [
+{
+"entitlement_id": "<string>"
+}
+],
+"license_key_activation_message": "<string>",
+"license_key_activations_limit": 123,
+"license_key_duration": {
+"count": 123
+},
+"license_key_enabled": true,
+"metadata": {}
+}
+'
+200
+{
+"brand_id": "<string>",
+"business_id": "<string>",
+"created_at": "",
+"credit_entitlements": [
+{
+"credit_entitlement_id": "<string>",
+"credit_entitlement_name": "<string>",
+"credit_entitlement_unit": "<string>",
+"credits_amount": "<string>",
+"id": "3c90c3cc-0d44-4b50-8888-8dd25736052a",
+"overage_behavior": "forgive_at_reset",
+"overage_enabled": true,
+"proration_behavior": "prorate",
+"rollover_enabled": true,
+"trial_credits_expire_after_trial": true,
+"currency": "AED",
+"expires_after_days": 123,
+"low_balance_threshold_percent": 123,
+"max_rollover_count": 123,
+"overage_limit": "<string>",
+"price_per_unit": "<string>",
+"rollover_percentage": 123,
+"rollover_timeframe_count": 123,
+"rollover_timeframe_interval": "Day",
+"trial_credits": "<string>"
+}
+],
+"entitlements": [
+{
+"id": "<string>",
+"integration_config": {
+"feature_id": "<string>",
+"feature_type": "boolean"
+},
+"integration_type": "discord",
+"name": "<string>",
+"description": "<string>"
+}
+],
+"is_recurring": true,
+"license_key_enabled": true,
+"metadata": {},
+"price": {
+"currency": "AED",
+"price": 123,
+"type": "one_time_price",
+"discount": 123,
+"discount_bps": 123,
+"pay_what_you_want": true,
+"purchasing_power_parity": true,
+"suggested_price": 123,
+"tax_inclusive": true
+},
+"product_id": "<string>",
+"tax_category": "digital_products",
+"updated_at": "",
+"addons": [
+"<string>"
+],
+"description": "<string>",
+"digital_product_delivery": {
+"files": [
+{
+"download_url": "<string>",
+"expires_in": 123,
+"file_id": "<string>",
+"filename": "<string>",
+"content_type": "<string>",
+"file_size": 123
+}
+],
+"external_url": "<string>",
+"instructions": "<string>"
+},
+"image": "<string>",
+"license_key_activation_message": "<string>",
+"license_key_activations_limit": 123,
+"license_key_duration": {
+"count": 123,
+"interval": "Day"
+},
+"name": "<string>",
+"pricing_mode": "by_currency",
+"product_collection_id": "<string>"
+}
+Authorizations
+Authorization
+string
+header
+required
+Send your API key as a bearer token: Authorization: Bearer <api_key>. A test mode key starts with dodo_test_, for example dodo_test_AbCd1234EfGh5678.<secret>. A live mode key starts with dodo_live_. Use a test mode key on test.dodopayments.com and a live mode key on live.dodopayments.com. Keys from before these tags have no tag and operate as before.
+Body
+application/json
+name
+string
+required
+Name of the product
+price
+One Time Price · object
+required
+Price configuration for the product
+One Time Price
+Recurring Price
+Usage Based Price
+Show child attributes
+tax_category
+enum<string>
+required
+Tax category applied to this product
+Available options:
+digital_products,
+saas,
+e_book,
+edtech,
+live_tutoring
+addons
+string[] | null
+Addons available for subscription product
+brand_id
+string | null
+Brand id for the product, if not provided will default to primary brand
+credit_entitlements
+object[] | null
+Optional credit entitlements to attach (max 5)
+Show child attributes
+description
+string | null
+Optional description of the product
+digital_product_delivery
+null | Create Digital Product Delivery Request · object
+Choose how you would like you digital product delivered
+deprecated: use entitlements instead
+Show child attributes
+entitlements
+object[] | null
+Optional entitlements to attach to this product (max 50)
+Show child attributes
+license_key_activation_message
+string | null
+deprecated
+Optional message displayed during license key activation
+deprecated: use entitlements instead. Ignored when a license_key
+entitlement is attached via the entitlements field.
+license_key_activations_limit
+integer<int32> | null
+deprecated
+The number of times the license key can be activated.
+Must be 0 or greater
+deprecated: use entitlements instead. Ignored when a license_key
+entitlement is attached via the entitlements field.
+license_key_duration
+null | License Key Duration · object
+Duration configuration for the license key.
+Set to null if you don't want the license key to expire.
+For subscriptions, the lifetime of the license key is tied to the subscription period
+deprecated: use entitlements instead. Ignored when a license_key
+entitlement is attached via the entitlements field.
+Show child attributes
+license_key_enabled
+boolean | null
+deprecated
+When true, generates and sends a license key to your customer.
+Defaults to false
+deprecated: use entitlements instead. If a license_key entitlement is
+also attached via the entitlements field, the license_key_* config
+fields below are ignored — the attached entitlement's config is the
+source of truth.
+metadata
+Metadata · object
+Additional metadata for the product
+Show child attributes
+pricing_mode
+null | enum<string>
+Pricing mode for localized pricing. When set, rules from
+/products/{id}/localized-prices apply at checkout. NULL means base-only
+(existing behavior).
+Available options:
+by_currency,
+by_country
+Response
+200
+application/json
+Product Created Successfully
+brand_id
+string
+required
+business_id
+string
+required
+Unique identifier for the business to which the product belongs.
+created_at
+string<date-time>
+required
+Timestamp when the product was created.
+credit_entitlements
+object[]
+required
+Attached credit entitlements with settings
+Show child attributes
+entitlements
+object[]
+required
+Attached entitlements (integration-based access grants)
+Show child attributes
+is_recurring
+boolean
+required
+Indicates if the product is recurring (e.g., subscriptions).
+license_key_enabled
+boolean
+required
+deprecated
+Indicates whether the product requires a license key.
+metadata
+Metadata · object
+required
+Additional custom data associated with the product
+Show child attributes
+price
+One Time Price · object
+required
+Pricing information for the product.
+One Time Price
+Recurring Price
+Usage Based Price
+Show child attributes
+product_id
+string
+required
+Unique identifier for the product.
+tax_category
+enum<string>
+required
+Tax category associated with the product.
+Available options:
+digital_products,
+saas,
+e_book,
+edtech,
+live_tutoring
+updated_at
+string<date-time>
+required
+Timestamp when the product was last updated.
+addons
+string[] | null
+Available Addons for subscription products
+description
+string | null
+Description of the product, optional.
+digital_product_delivery
+null | Digital Product Delivery · object
+Digital-product-delivery payload, present on grants for digital_files
+entitlements. Each file carries a short-lived presigned download URL.
+Show child attributes
+image
+string | null
+URL of the product image, optional.
+license_key_activation_message
+string | null
+deprecated
+Message sent upon license key activation, if applicable.
+license_key_activations_limit
+integer<int32> | null
+deprecated
+Limit on the number of activations for the license key, if enabled.
+license_key_duration
+null | License Key Duration · object
+Duration of the license key validity, if enabled.
+Show child attributes
+name
+string | null
+Name of the product, optional.
+pricing_mode
+null | enum<string>
+Pricing mode for localized pricing. NULL means base-only (no localized rules apply).
+Available options:
+by_currency,
+by_country
+product_collection_id
+string | null
+The product collection ID this product belongs to, if any
+Last modified on March 25, 2026
+Was this page helpful?
+YesNo
+⌘I
+JavaScript
+JavaScript
+import DodoPayments from 'dodopayments';
+const client = new DodoPayments({
+bearerToken: process.env['DODO_PAYMENTS_API_KEY'], // This is the default and can be omitted
+});
+const product = await client.products.create({
+name: 'name',
+price: {
+currency: 'AED',
+price: 0,
+type: 'one_time_price',
+},
+tax_category: 'digital_products',
+});
+console.log(product.brand_id);
+import os
+from dodopayments import DodoPayments
+client = DodoPayments(
+bearer_token=os.environ.get("DODO_PAYMENTS_API_KEY"), # This is the default and can be omitted
+)
+product = client.products.create(
+name="name",
+price={
+"currency": "AED",
+"price": 0,
+"type": "one_time_price",
+},
+tax_category="digital_products",
+)
+print(product.brand_id)
+package main
+import (
+"context"
+"fmt"
+"github.com/dodopayments/dodopayments-go"
+"github.com/dodopayments/dodopayments-go/option"
+)
+func main() {
+client := dodopayments.NewClient(
+option.WithBearerToken("My Bearer Token"),
+)
+product, err := client.Products.New(context.TODO(), dodopayments.ProductNewParams{
+Name: dodopayments.F("name"),
+Price: dodopayments.F[dodopayments.PriceUnionParam](dodopayments.PriceOneTimePriceParam{
+Currency: dodopayments.F(dodopayments.CurrencyAed),
+Price: dodopayments.F(int64(0)),
+Type: dodopayments.F(dodopayments.PriceOneTimePriceTypeOneTimePrice),
+}),
+TaxCategory: dodopayments.F(dodopayments.TaxCategoryDigitalProducts),
+})
+if err != nil {
+panic(err.Error())
+}
+fmt.Printf("%+v\n", product.BrandID)
+}
+package com.dodopayments.api.example;
+import com.dodopayments.api.client.DodoPaymentsClient;
+import com.dodopayments.api.client.okhttp.DodoPaymentsOkHttpClient;
+import com.dodopayments.api.models.misc.Currency;
+import com.dodopayments.api.models.misc.TaxCategory;
+import com.dodopayments.api.models.products.Price;
+import com.dodopayments.api.models.products.Product;
+import com.dodopayments.api.models.products.ProductCreateParams;
+public final class Main {
+private Main() {}
+public static void main(String[] args) {
+DodoPaymentsClient client = DodoPaymentsOkHttpClient.fromEnv();
+ProductCreateParams params = ProductCreateParams.builder()
+.name("name")
+.price(Price.OneTimePrice.builder()
+.currency(Currency.AED)
+.price(0)
+.build())
+.taxCategory(TaxCategory.DIGITAL_PRODUCTS)
+.build();
+Product product = client.products().create(params);
+}
+}
+package com.dodopayments.api.example
+import com.dodopayments.api.client.DodoPaymentsClient
+import com.dodopayments.api.client.okhttp.DodoPaymentsOkHttpClient
+import com.dodopayments.api.models.misc.Currency
+import com.dodopayments.api.models.misc.TaxCategory
+import com.dodopayments.api.models.products.Price
+import com.dodopayments.api.models.products.Product
+import com.dodopayments.api.models.products.ProductCreateParams
+fun main() {
+val client: DodoPaymentsClient = DodoPaymentsOkHttpClient.fromEnv()
+val params: ProductCreateParams = ProductCreateParams.builder()
+.name("name")
+.price(Price.OneTimePrice.builder()
+.currency(Currency.AED)
+.price(0)
+.build())
+.taxCategory(TaxCategory.DIGITAL_PRODUCTS)
+.build()
+val product: Product = client.products().create(params)
+}
+require "dodopayments"
+dodo_payments = Dodopayments::Client.new(
+bearer_token: "My Bearer Token",
+environment: "test_mode" # defaults to "live_mode"
+)
+product = dodo_payments.products.create(
+name: "name",
+price: {currency: :AED, price: 0, type: :one_time_price},
+tax_category: :digital_products
+)
+puts(product)
+<?php
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+use Dodopayments\Client;
+use Dodopayments\Core\Exceptions\APIException;
+use Dodopayments\CreditEntitlements\CbbOverageBehavior;
+use Dodopayments\Misc\TaxCategory;
+use Dodopayments\Misc\Currency;
+use Dodopayments\Products\CbbProrationBehavior;
+use Dodopayments\Products\LocalizedPrices\PricingMode;
+use Dodopayments\Subscriptions\TimeInterval;
+$client = new Client(
+bearerToken: getenv('DODO_PAYMENTS_API_KEY') ?: 'My Bearer Token',
+environment: 'test_mode',
+);
+try {
+$product = $client->products->create(
+name: 'name',
+price: [
+'currency' => Currency::AED,
+'price' => 0,
+'type' => 'one_time_price',
+'discount' => 0,
+'discountBps' => 0,
+'payWhatYouWant' => true,
+'purchasingPowerParity' => true,
+'suggestedPrice' => 0,
+'taxInclusive' => true,
+],
+taxCategory: TaxCategory::DIGITAL_PRODUCTS,
+addons: ['string'],
+brandID: 'brand_id',
+creditEntitlements: [
+[
+'creditEntitlementID' => 'credit_entitlement_id',
+'creditsAmount' => 'credits_amount',
+'currency' => Currency::AED,
+'expiresAfterDays' => 0,
+'lowBalanceThresholdPercent' => 0,
+'maxRolloverCount' => 0,
+'overageBehavior' => CbbOverageBehavior::FORGIVE_AT_RESET,
+'overageEnabled' => true,
+'overageLimit' => 'overage_limit',
+'pricePerUnit' => 'price_per_unit',
+'prorationBehavior' => CbbProrationBehavior::PRORATE,
+'rolloverEnabled' => true,
+'rolloverPercentage' => 0,
+'rolloverTimeframeCount' => 0,
+'rolloverTimeframeInterval' => TimeInterval::DAY,
+'trialCredits' => 'trial_credits',
+'trialCreditsExpireAfterTrial' => true,
+],
+],
+description: 'description',
+digitalProductDelivery: [
+'externalURL' => 'external_url', 'instructions' => 'instructions'
+],
+entitlements: [['entitlementID' => 'entitlement_id']],
+licenseKeyActivationMessage: 'license_key_activation_message',
+licenseKeyActivationsLimit: 0,
+licenseKeyDuration: ['count' => 0, 'interval' => TimeInterval::DAY],
+licenseKeyEnabled: true,
+metadata: ['foo' => 'string'],
+pricingMode: PricingMode::BY_CURRENCY,
+);
+var_dump($product);
+} catch (APIException $e) {
+echo $e->getMessage();
+}
+using System;
+using DodoPayments.Client;
+using DodoPayments.Client.Models.Misc;
+using DodoPayments.Client.Models.Products;
+DodoPaymentsClient client = new();
+ProductCreateParams parameters = new()
+{
+Name = "name",
+Price = new OneTimePrice()
+{
+Currency = Currency.Aed,
+PriceValue = 0,
+Discount = 0,
+DiscountBps = 0,
+PayWhatYouWant = true,
+PurchasingPowerParity = true,
+SuggestedPrice = 0,
+TaxInclusive = true,
+},
+TaxCategory = TaxCategory.DigitalProducts,
+};
+var product = await client.Products.Create(parameters);
+Console.WriteLine(product);
+use dodopayments::Client;
+#[tokio::main]
+async fn main() -> dodopayments::Result<()> {
+let client = Client::from_env()?;
+let result = client
+.products()
+.create()
+.body(dodopayments::models::ProductsCreateParams {
+name: Some("name".to_string()),
+price: Some(Box::new(dodopayments::models::Price::Variant0(serde_json::json!({"currency":"AED","price":0,"type":"one_time_price"})))),
+tax_category: Some(Box::new(dodopayments::models::TaxCategory::DigitalProducts)),
+..Default::default()
+})
+.await?;
+println!("{result:?}");
+Ok(())
+}
+curl --request POST \
+--url https://test.dodopayments.com/products \
+--header 'Authorization: Bearer <token>' \
+--header 'Content-Type: application/json' \
+--data '
+{
+"name": "<string>",
+"price": {
+"price": 123,
+"type": "one_time_price",
+"discount": 123,
+"discount_bps": 123,
+"pay_what_you_want": true,
+"purchasing_power_parity": true,
+"suggested_price": 123,
+"tax_inclusive": true
+},
+"addons": [
+"<string>"
+],
+"brand_id": "<string>",
+"credit_entitlements": [
+{
+"credit_entitlement_id": "<string>",
+"credits_amount": "<string>",
+"expires_after_days": 123,
+"low_balance_threshold_percent": 123,
+"max_rollover_count": 123,
+"overage_enabled": true,
+"overage_limit": "<string>",
+"price_per_unit": "<string>",
+"rollover_enabled": true,
+"rollover_percentage": 123,
+"rollover_timeframe_count": 123,
+"trial_credits": "<string>",
+"trial_credits_expire_after_trial": true
+}
+],
+"description": "<string>",
+"digital_product_delivery": {
+"external_url": "<string>",
+"instructions": "<string>"
+},
+"entitlements": [
+{
+"entitlement_id": "<string>"
+}
+],
+"license_key_activation_message": "<string>",
+"license_key_activations_limit": 123,
+"license_key_duration": {
+"count": 123
+},
+"license_key_enabled": true,
+"metadata": {}
+}
+'
+200
+{
+"brand_id": "<string>",
+"business_id": "<string>",
+"created_at": "",
+"credit_entitlements": [
+{
+"credit_entitlement_id": "<string>",
+"credit_entitlement_name": "<string>",
+"credit_entitlement_unit": "<string>",
+"credits_amount": "<string>",
+"id": "3c90c3cc-0d44-4b50-8888-8dd25736052a",
+"overage_behavior": "forgive_at_reset",
+"overage_enabled": true,
+"proration_behavior": "prorate",
+"rollover_enabled": true,
+"trial_credits_expire_after_trial": true,
+"currency": "AED",
+"expires_after_days": 123,
+"low_balance_threshold_percent": 123,
+"max_rollover_count": 123,
+"overage_limit": "<string>",
+"price_per_unit": "<string>",
+"rollover_percentage": 123,
+"rollover_timeframe_count": 123,
+"rollover_timeframe_interval": "Day",
+"trial_credits": "<string>"
+}
+],
+"entitlements": [
+{
+"id": "<string>",
+"integration_config": {
+"feature_id": "<string>",
+"feature_type": "boolean"
+},
+"integration_type": "discord",
+"name": "<string>",
+"description": "<string>"
+}
+],
+"is_recurring": true,
+"license_key_enabled": true,
+"metadata": {},
+"price": {
+"currency": "AED",
+"price": 123,
+"type": "one_time_price",
+"discount": 123,
+"discount_bps": 123,
+"pay_what_you_want": true,
+"purchasing_power_parity": true,
+"suggested_price": 123,
+"tax_inclusive": true
+},
+"product_id": "<string>",
+"tax_category": "digital_products",
+"updated_at": "",
+"addons": [
+"<string>"
+],
+"description": "<string>",
+"digital_product_delivery": {
+"files": [
+{
+"download_url": "<string>",
+"expires_in": 123,
+"file_id": "<string>",
+"filename": "<string>",
+"content_type": "<string>",
+"file_size": 123
+}
+],
+"external_url": "<string>",
+"instructions": "<string>"
+},
+"image": "<string>",
+"license_key_activation_message": "<string>",
+"license_key_activations_limit": 123,
+"license_key_duration": {
+"count": 123,
+"interval": "Day"
+},
+"name": "<string>",
+"pricing_mode": "by_currency",
+"product_collection_id": "<string>"
+}

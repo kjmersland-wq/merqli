@@ -1,0 +1,11 @@
+The Webhooks API allows you to manage webhook endpoints that receive event notifications from Mollie.
+Webhooks enable your integration to stay up to date with API activity without needing to poll the API. When subscribed events occur, Mollie sends a notification to your configured endpoint so your application can retrieve the latest state and react accordingly.
+Mollie also supports signed webhooks, for scenarios where event payloads are delivered directly.
+Updated 6 months ago
+Did this page help you?
+Yes
+No
+Updated 6 months ago
+Did this page help you?
+Yes
+No

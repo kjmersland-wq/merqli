@@ -1,0 +1,90 @@
+{
+ "https://polar.sh/docs/api-reference/2026-10/webhooks/create-webhook-endpoint": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "8b84bdf1b829d44dbb595a8a31a31a518eac295628336b880e45fa08a6f3ec63",
+  "text_file": "19745d8d23f0.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/api-reference/introduction": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "aee18d9af535087bf58ce8e42ca02697ec3cbaaa448ce0082b313f46004150aa",
+  "text_file": "d2865e30d561.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/integrate/oat": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "dcb08b969b70a2bc91955e2eae00da786080e54c1b4d75186a799180d8bc49c7",
+  "text_file": "8738f23f4342.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/integrate/oauth2/introduction": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "c1457ba2474bfd9737aacdfd575c05d526db092fa5eba8d1c4cb46c455fdb803",
+  "text_file": "9adf74f38ba3.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/integrate/oauth2/setup": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "767fa7fd50283e9ad2f96ea9d2c66482e9a80b1266578d9731680ac0446ff0bb",
+  "text_file": "941b46a2670c.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/integrate/sandbox": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "65aa7fa16f2dade354a286cbc6dba408830ac1900d2bbf7ace04fd9528a46a06",
+  "text_file": "77b692a5744d.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/integrate/webhooks/endpoints": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "432c63e56a4f0e314bf2338af0410bd45b730f2c422a1a0413887df5a9f93676",
+  "text_file": "e5ba5345eb82.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/merchant-of-record/fees": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "79e9188697de1c69dbe255ab48c434ff6d30a30455d3b3653b3d9c3e8e302248",
+  "text_file": "72a962468f6e.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/merchant-of-record/introduction": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "20e98c80d427b3a2d514190d776ff7821a9a2ad11c7a8eb67690cbdcdb5c480c",
+  "text_file": "d227c2134f1d.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/merchant-of-record/review-checklist": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "a5d022a19ca6453bbc8d59a931900f4022312d739a32cd18e6a6593789dcb8ae",
+  "text_file": "831f09684294.txt",
+  "unwatchable": false
+ },
+ "https://polar.sh/docs/merchant-of-record/supported-countries": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "27cfdba4eac868e271becdd5904f22b7a347779d8683d8a2b87af42b7c8ec958",
+  "text_file": "e2da358aef78.txt",
+  "unwatchable": false
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "https://docs.mollie.com/reference/authentication": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "963ab0badf4f0aab925edec8edc1f408ab11e2ee77fff7dec93d206b7f5253ce",
+  "text_file": "a390b0410cd2.txt",
+  "unwatchable": false
+ },
+ "https://docs.mollie.com/reference/create-payment": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "9168456d3dd7c4d676429a3b0ec7347043707a29e8ca470193d4f549e0c48c9d",
+  "text_file": "9440beb12a4f.txt",
+  "unwatchable": false
+ },
+ "https://docs.mollie.com/reference/create-webhook": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "256a36129c8aa4c0c893dc96738080515c98399dcdf68260bb8c759f45d73e51",
+  "text_file": "843ec3fa4e7d.txt",
+  "unwatchable": false
+ },
+ "https://docs.mollie.com/reference/webhooks-api": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "997a53df7898ff60f2cf7a0d4ea6616f1ee59d3df066f64155edbc3eb99c32f6",
+  "text_file": "2bf598258d63.txt",
+  "unwatchable": false
+ },
+ "https://help.mollie.com/hc/en-us/articles/115000481665-What-documents-do-I-need-to-set-up-my-Mollie-account": {
+  "consecutive_failures": 1,
+  "fetched_at": null,
+  "last_error": "http_403",
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": false
+ },
+ "https://help.mollie.com/hc/en-us/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country": {
+  "consecutive_failures": 1,
+  "fetched_at": null,
+  "last_error": "http_403",
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": false
+ },
+ "https://www.mollie.com/pl/pricing": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "ed11ae54a6ea21a8a3a3fa0bae1d51e21dac0e60d6099237767f391276cd9e67",
+  "text_file": "301668d7ae0e.txt",
+  "unwatchable": false
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "https://docs.dodopayments.com/api-reference/checkout-sessions/create": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "62b9c7d99de52feadf6d8e5c7247039865c693f5d4abe870966e47662a13e705",
+  "text_file": "35ee81eadae1.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/api-reference/introduction": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "cf40578ea081311e15fbe8a4bd601a60e287512425d89b4250ec804fd3b37a63",
+  "text_file": "f6a9e193fadc.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/api-reference/products/post-products": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "748993adef68b2bc9068cf38b47bb65112de7e1b46b12d19e7a718f141236830",
+  "text_file": "2a86ca2e08ca.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/api-reference/webhooks/create-webhook": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "0b70c347ee0ecd566badba5e994806c0c6ad425038800aa5ae9470e561458a68",
+  "text_file": "5b72261f05aa.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/api-reference/webhooks/get-webhook-signing-key": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "28682e09a105a166d8458cc28f5dd59e0f5b4d872e568ee007254c1d4689f220",
+  "text_file": "78956c920ca5.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/developer-resources/webhooks": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "7ac78a5fa7d359b1842eaccdf00df7644426804373213ea7edb383f6a41d3456",
+  "text_file": "f8a2defc8ec6.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/features/connected-apps": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "5d7192459a391b2c89b0d709c1b9af4de81aeb7705966f2b060f4e6576edb971",
+  "text_file": "2162708e570f.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "8b8903f03ae23cfcfc20650849d5c507b294da41e9c53aa6e5745318c2bd2961",
+  "text_file": "531029018a1b.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/miscellaneous/merchant-acceptance": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "e95e61a16f7072808cb9c2e5635ca1006adb1b5683a7a777bfcb527fb44f3866",
+  "text_file": "880f424ea120.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/miscellaneous/test-mode-vs-live-mode": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "fef7e22a72417bd127da36b792a9545ffe7206265983363046b120339e5ebd8c",
+  "text_file": "518900360b58.txt",
+  "unwatchable": false
+ },
+ "https://docs.dodopayments.com/miscellaneous/verification-process": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "bd7178ae7378e715a297c43cf64720057345a9452f893c9b10ae7b0f3d550086",
+  "text_file": "528d983a429a.txt",
+  "unwatchable": false
+ },
+ "https://dodopayments.com/pricing": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "940347445b2e00ef5cecaf7450ae48ac9fe3361443e85cb241188b4f8648b366",
+  "text_file": "e286a68e1720.txt",
+  "unwatchable": false
+ }
+}

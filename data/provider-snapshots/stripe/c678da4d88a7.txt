@@ -1,0 +1,64 @@
+Stripe global availability
+Accept global payments, send payouts, and manage your business online.
+Stripe is currently supported in the following countries/regions, with more to come. Once Stripe is supported in your country/region, you’ll be able to sell to customers anywhere in the world.
+Australia
+Austria
+Belgium
+Brazil
+Bulgaria
+Canada
+Côte d'Ivoire
+Extended network
+Croatia
+Cyprus
+Czech Republic
+Denmark
+Estonia
+Finland
+France
+Germany
+Ghana
+Extended network
+Gibraltar
+Greece
+Hong Kong
+Hungary
+India
+Preview
+Indonesia
+Preview
+Ireland
+Italy
+Japan
+Kenya
+Extended network
+Latvia
+Liechtenstein
+Lithuania
+Luxembourg
+Malaysia
+Malta
+Mexico
+Netherlands
+New Zealand
+Nigeria
+Extended network
+Norway
+Poland
+Portugal
+Romania
+Singapore
+Slovakia
+Slovenia
+South Africa
+Extended network
+Spain
+Sweden
+Switzerland
+Thailand
+United Arab Emirates
+United Kingdom
+United States
+Use Stripe Treasury with stablecoins to manage your money globally—accessible from the USA and 100+ additional countries/regions. Payments not supported yet.
+Create an account and start accepting payments—no contracts or banking details required. Or, contact us to design a custom package for your business.
+Incorporate a US company from anywhere in the world with just a few clicks. You'll be able to open a US bank account, accept payments, and fundraise in two business days.

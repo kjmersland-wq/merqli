@@ -1,0 +1,319 @@
+What is a merchant of record (MoR)?
+A guide for software makers
+The legal seller behind every sale: What it does, how it compares, and how to pick one
+If you sell through Stripe or PayPal on your own account, you’re the legal seller on every sale. That works on day one. It gets expensive the first time a tax authority asks for VAT you never collected, or your processor holds your payouts after a few chargebacks.
+A merchant of record (MoR) takes that role off your hands. This guide explains how an MoR works, how it differs from a payment processor, a seller of record, and a PayFac, and how to choose one for your software.
+Key takeaways
+The MoR is the legal sellerIts name is on the invoice and card statement, so sales tax, VAT, chargebacks, and payment compliance are its liability, not yours.
+Every sale is two transactionsThe customer pays the MoR; the MoR remits the tax, keeps its fee, and pays you the rest.
+A processor is not an MoROn Stripe, payments, billing, and tax calculation cost 4.1% + 30¢ per US subscription charge, and you still file the tax and carry the liability.
+Standard Stripe and PayPal leave you as the MoRStripe Managed Payments is an MoR, but only through Stripe Checkout or Payment Links, at 3.5% on top of payment fees.
+You can owe tax from your first saleSellers outside the EU owe VAT on EU consumer sales with no threshold. Most US states tax you once you pass economic nexus, commonly $100,000 in sales.
+Choose by what you sell, not by headline fee.Published MoR rates run from 3.4% + 30¢ to 5% + 50¢, so check what each one includes: licensing, subscriptions, and extra fees.
+What is a merchant of record?
+A merchant of record (MoR) is the business legally responsible for selling a product to the customer. It takes the payment, collects and remits sales tax or VAT, and answers for refunds, chargebacks, and fraud.
+For a software maker, the question is who plays that role: you or a third party.
+Option 1
+You
+If you sell under your own business through a processor like Stripe, you are the MoR. You register for tax, file returns, and handle disputes yourself.
+Option 2
+A third party
+An outsourced MoR resells your software to your customer under its own name, then pays you your share. Because it’s the seller on the invoice, the tax and dispute obligations move to the MoR.
+How does a merchant of record work?
+When a customer buys your software through an MoR, the money moves twice: first from the customer to the MoR, then from the MoR to you.
+1
+Customer to MoR
+The MoR adds the right tax, charges the card, and issues the invoice. Its name appears on the card statement, so banks, card networks, and tax authorities treat it as the seller.
+2
+MoR to you
+The MoR sets the tax aside to pay the authorities, deducts its fee, and pays out your earnings on a schedule. On your side, that’s one invoice to the MoR per payout.
+Traditional sale
+Customer
+You (you handle tax, payments, and disputes)
+Merchant of record
+Customer
+MoR (it handles tax, payments, and disputes)
+You
+What happens during a purchase
+The customer checks out
+They pick a plan in the MoR’s checkout, embedded on your site or opened from a link. The checkout adds sales tax or VAT for the buyer’s location before they pay.
+The MoR screens and charges the card
+Card details go straight to the MoR and its processor and never touch your servers. The MoR screens the order for fraud, then asks the card network, such as Visa or Mastercard, to approve the payment. Once it’s approved, the MoR collects the money into its own account, under its own name.
+The customer gets a receipt
+The MoR emails the customer a receipt with a tax invoice. You see the sale and your earnings in your dashboard.
+After the sale
+The MoR pays the tax to the right tax authority and answers any chargeback that comes in later. Your earnings come with your next payout.
+What is a merchant of record responsible for?
+When you outsource the role, the MoR takes over seven jobs, and the legal liability for each one moves with it.
+Payment processing
+Accepts cards, PayPal, and other payment methods, converts currencies, and pays out your earnings on a schedule.
+Sales tax and VAT
+Works out the tax due from the buyer’s location, registers where required, files returns, and pays the tax authorities.
+Payment compliance
+Keeps card data PCI DSS compliant, runs identity (KYC) and anti-money-laundering (AML) checks, and follows consumer rules such as refund rights.
+Fraud prevention
+Screens every order and blocks stolen cards and card-testing attacks before they turn into chargebacks.
+Chargebacks and refunds
+Hiring and training people to manage payments, support refunds, deal with chargebacks, and chase tax filings can quickly eat into your margins. An MoR acts as an extension of your team (without adding to your payroll).
+Invoicing
+Issues a tax-compliant invoice for every sale, in the buyer’s name and with their VAT number on business sales.
+Reporting
+Records every sale, refund, and tax amount, so your bookkeeping comes down to one statement for each payout.
+What stays with you
+Your product and support for it
+Your pricing and plans
+Your customer relationships and data
+Income or corporate tax on what the MoR pays you.
+(The MoR handles the tax on each sale; the tax on your profit is still yours.)
+Merchant of record vs payment processor
+A payment processor moves money from the customer’s card to your account, and you stay the legal seller. A merchant of record sells the product itself and takes legal responsibility for the sale.
+CapabilityPayment processor
+(Stripe, US pricing)Merchant of record
+Accepts card payments
+2.9% + 30¢ for US cards, +1.5% international, +1% currency conversion
+Included in the MoR fee
+Legal seller of record
+You
+The MoR
+Invoicing
+Stripe Invoicing, 0.4% per paid invoice
+Included
+Tax calculation
+Stripe Tax Basic, 0.5% per transaction where you're registered
+Included
+Tax registration and filing
+You, or Stripe Tax Complete from $90/month, 1-year contract
+The MoR
+Tax liability
+You
+The MoR
+Fraud prevention
+Basic included; Radar for Fraud Teams from $0.05 per screened transaction
+Included
+Chargeback defense
+You respond; $15 per dispute received
+The MoR responds
+Subscription billing
+Stripe Billing, 0.7% of billing volume
+Included with most MoRs
+Software licensing
+Build it yourself
+Included with Freemius; varies by MoR
+Marketing automation
+(renewal reminders, cart recovery emails, dunning)
+Build it yourself
+Included with Freemius; varies by MoR
+Localization
+Not included
+Included with Freemius; varies by MoR
+Prices from Stripe’s US pricing page, November 2026.
+On a US card subscription, Stripe Payments (2.9% + 30¢), Billing (0.7%), and Tax Basic (0.5%) add up to 4.1% + 30¢ per charge. International cards add another 1.5%, and tax registration, filing, and liability still sit with you. Per transaction, a processor usually costs less than an MoR. The MoR fee pays for the work and risk it takes off your plate.
+Merchant of record vs seller of record
+In most software sales, seller of record and merchant of record mean the same thing: the business legally selling to the customer.
+The terms split on marketplaces. There, the platform can act as the merchant of record: it takes the payment, collects tax, and handles disputes. The individual vendor is named as the seller on the listing or invoice.
+When you sell through an MoR such as Freemius, the MoR is both: the seller on the invoice and the merchant on the card transaction.
+What's the difference between a payment facilitator and a merchant of record?
+A payment facilitator (PayFac) gets you set up to accept cards. A merchant of record takes over the sale itself.
+Accepting cards normally means opening your own merchant account with a bank, which involves underwriting and weeks of paperwork. A PayFac skips that step: it holds one master merchant account and signs you up underneath it as a sub-merchant, often in minutes. Stripe, PayPal, and Square all work this way.
+That shortcut covers payments only. You’re still the seller on every transaction, so sales tax, VAT, refunds, disputes, and consumer rules remain yours. And because you sell under the PayFac’s master account, its risk team can hold your payouts or close your account if your dispute rate climbs.
+A merchant of record goes a step further: it becomes the seller, so those obligations are its responsibility, and disputes count against its account, not yours.
+PayFac
+(Stripe, US pricing)Merchant of record
+Who the customer buys from
+You
+The MoR
+Who owes sales tax and VAT
+You
+The MoR
+Who answers chargebacks
+You
+The MoR
+Whose account carries the dispute risk
+Yours
+The MoR's
+Is Stripe a merchant of record?
+Not by default. On a standard Stripe account, Stripe processes your payments and you stay the merchant of record. Only one Stripe product, Managed Payments, makes Stripe the seller, and only for sales that qualify.
+ProductMerchant of record
+(Stripe, US pricing)What it means for you
+Stripe Payments, Billing and Tax
+You
+Stripe Tax can calculate and file tax, but the liability stays with you.
+Stripe Managed Payments
+Stripe, through its Link brand
+Stripe Checkout and Payment Links only, for businesses in supported countries. Covers tax for buyers in 75+ countries at 3.5% on top of payment fees. Buyers see LINK.COM on their statement.
+Stripe Connect
+The platform or each connected seller
+A toolkit for marketplaces. The platform decides which of them is the merchant; Stripe never takes the role.
+PayPal checkout
+You
+PayPal processes the payment; tax, refunds, and disputes stay with you.
+If you want an MoR without leaving Stripe, Managed Payments is the only route, and only if your checkout, country, and products qualify.
+For a deeper look, read Stripe merchant of record: What it means for your SaaS, or compare Freemius vs Stripe.
+Who needs a merchant of record?
+A merchant of record starts to make sense as soon as you sell to customers in other countries. Each country can expect you to collect and pay its sales tax or VAT, often from your first sale there.
+What an MoR saves you depends on what you sell:
+WordPress plugins and themes
+WordPress.org hosts your free version, but nobody sells the Pro version for you. Sell it through Easy Digital Downloads or WooCommerce on your own site, and you’re the seller: VAT and sales tax on every license and every yearly renewal are yours. Many buyers are agencies, and they expect a VAT invoice with their VAT number.
+With an MoR: It becomes the seller and handles that tax, business invoices included. Freemius also issues license keys and delivers plugin updates.
+SaaS
+A processor like Stripe collects your subscription payments, but you’re still the seller on every charge. Each monthly or yearly renewal is a new taxable sale. The rules also vary: some US states tax SaaS and others don’t, and a mid-cycle upgrade changes the tax on the next bill. Getting every charge right, in every country you sell to, is on you.
+With an MoR: It applies the right rule to every charge and files the returns. Freemius also runs your subscriptions, proration, and failed-payment recovery.
+Desktop and mobile apps
+The App Store and Google Play sell your app for you, but keep 15–30% of every sale. If you sell from your own website to keep that cut, or your desktop app was never in a store, you’re the seller. Tax, refunds, and chargebacks in every country you sell to are yours.
+With an MoR: It takes the store’s place as the seller, for a much smaller cut: Freemius charges 3.8% + 50¢ plus gateway fees, against the stores’ 15–30%.. Freemius also issues license keys and limits how many devices each one can activate.
+AI apps
+Apps built with Lovable, Bolt, or Cursor often go global on day one: one post on X or Product Hunt can bring paying users from dozens of countries in a week. Most of these builders have no tax registrations or accounting in place yet, and credit-based or usage-based pricing adds billing work on top.
+With an MoR: You can charge from launch day without registering for tax anywhere first. With Freemius, one prompt in Lovable, Cursor, or Claude Code adds checkout and subscriptions to your app.
+Signs it’s time to switch to a merchant of record
+The product type sets your starting point. These five signs tell you when to make the move:
+More of your sales come from abroad. Each new market brings its own tax rules, currencies, and payment methods. An MoR handles all three for every country you sell to.
+You’re moving to subscriptions. Recurring billing adds failed payments, dunning, plan changes, and proration. MoRs built for software include tools that handle all four.
+Your DIY stack keeps breaking. A checkout, licensing, payments, tax, and reporting setup pieced together from separate tools works early on. Over time, updates break it and you spend more time fixing it than building your product. An MoR runs all of it in one place and maintains it for you.
+You’re worried about tax and compliance mistakes. VAT, US sales tax, and PCI compliance each carry penalties when something goes wrong. Because the MoR is the seller of record, it answers for those mistakes, not you.
+Admin is eating time you’d rather spend on the product. Payments, refunds, chargebacks, and tax filings either take your time or need a hire. With an MoR, its team does that work, and the cost is part of the fee per sale.
+The benefits of using a merchant of record
+The biggest benefit is that tax, disputes, and payment compliance become the MoR’s legal problem instead of yours. The five benefits below all follow from that.
+Sell globally from day one
+Without an MoR, every new market raises the same questions: do you owe tax there, which currency should you price in, and which payment methods do buyers expect? That’s why it’s tempting to sell only in your own country at first.
+An MoR answers those questions for you, because it is the seller in every market. You can take a payment from a buyer in Germany, Canada, or Australia on your first day without registering for tax there or opening a local payment account.
+Freemius checkout accepts cards, PayPal, and iDEAL, shows prices in nine currencies (USD, EUR, GBP, CAD, AUD, CHF, PLN, ILS, and RSD), and runs in ten languages, including right-to-left Hebrew. Japanese and Arabic are in beta.
+VAT and sales tax handled for you
+Every country sets its own tax rates, thresholds, and filing calendar. The rules apply to renewals, upgrades, and refunds as much as to first sales. If you handle it yourself, you register, file returns, and pay in each place you owe tax.
+An MoR does that work under its own registrations. It charges VAT at the buyer’s country rate, validates EU and UK VAT numbers so business buyers get the reverse charge, and files and pays the returns. In the US, it tracks economic nexus state by state and collects sales tax where it’s owed. When rates or rules change, the MoR applies the change, and you don’t have to do anything.
+Before moving to Freemius, Robert Abela, founder of Melapress, sold through Easy Digital Downloads and spent about six hours every Saturday on invoices, VAT, and taxes. Now he issues one invoice for each monthly payout, and his Saturdays are his own again.
+Your payment account is protected
+On your own Stripe or PayPal account, every dispute counts against you. If your dispute rate climbs above 0.75%, Stripe treats it as excessive and can hold your payouts or close your account. New products are the most exposed: at 100 sales a month, a single dispute puts you at 1%.
+Not every dispute starts with a fraudster. A bug that stops your download email can lead customers who never got the product to file a chargeback. Bots testing stolen cards with small purchases add to the count, too.
+With an MoR, the processor account and the dispute rate are the MoR’s, not yours. It screens orders for fraud and answers disputes with evidence, so one bad week doesn’t take your checkout offline.
+A subscription engine you don’t have to build
+Subscriptions need more than a recurring charge: proration when customers switch plans, renewal reminders, trials, card updates, and retries when a payment fails. On a processor, each of those is code you write and maintain.
+An MoR built for software includes them. Freemius handles upgrades and downgrades with proration, free trials of 7, 14, or 30 days, multi-seat plans, renewal reminders, and failed-payment recovery that sends customers a link to update their card or PayPal details. Recovery costs nothing extra.
+Fewer lost checkouts
+According to Baymard Institute, about seven in ten online carts are abandoned. A checkout you build yourself starts with none of the tools to win those buyers back.
+Freemius checkout is tested continuously for conversion. It also recovers abandoned carts by default: three emails, sent an hour, a day, and three days after a buyer leaves, plus an exit-intent coupon. On average, cart recovery adds 7.5% to revenue compared with checkouts that don’t use it, with no setup.
+Get started with Freemius
+How to choose a merchant of record
+Choose the MoR built for what you sell and the stage you’re at. The headline fee matters less than what you’d otherwise build, buy, and maintain yourself.
+{01}
+Company size and stage
+Does the MoR work with businesses at your stage, or mostly with large companies?
+Is there a minimum revenue you need to qualify?
+Can you finish onboarding and integration before your launch date?
+{02}
+Build for sowtware
+Does it issue license keys and limit how many devices each key can activate?
+Does it deliver plugin or app updates to licensed customers?
+Does it have tools for your product type: SaaS, WordPress plugins, desktop apps, or AI apps?
+{03}
+Integration
+Is there an SDK for your stack?
+How good are the docs?
+Does a typical integration take days or weeks?
+How fast does support answer, both while you integrate and after launch?
+{04}
+Subscriptions and checkout
+Does it handle proration, trials, and plan upgrades and downgrades?
+Does it recover failed payments with retries, dunning emails, and card updates?
+Can you A/B test the checkout?
+Does the checkout support the currencies and payment methods your buyers use?
+{05}
+Tax compliance
+Does it cover 100 or more tax jurisdictions?
+When tax rates or rules change, does it apply the change without any work on your side?
+Does it handle the VAT reverse charge and exemptions for business buyers?
+{06}
+Business terms
+Are all the fees published, including gateway, payout, and currency conversion fees?
+How much notice do you get before the terms change?
+Do you own your customer data, and can you export it if you leave?
+{07}
+Help with growth
+Does the MoR share conversion benchmarks from similar products?
+Does it help you test pricing or checkout changes?
+Has it shipped features its customers asked for recently?
+Merchant of record providers compared
+Here’s how the main MoRs for software compare on published fees and licensing.
+ProductPublished base fee
+(Stripe, US pricing)Best fitLicense keys
+3.8% + 50¢ + gateway fees, down to 0.5% above $100,000/month; +2.3% for WordPress
+SaaS, WordPress plugins and themes, apps, AI apps
+Yes
+5% + 50¢ per checkout transaction
+Established SaaS and apps
+Not built in
+(until Mar 31, 2027)
+5% + 50¢, plus fees on some payments
+Not accepting new makers, moving to Stripe Managed Payments
+Yes
+5% + 50¢ free plan; 3.4–3.8% + 30–40¢ on $20–$400/month plans; +1.5% non-US cards
+Developers, usage-based billing
+Yes
+Managed payments
+3.5% on top of Stripe Billing fees
+Existing Stripe users on Stripe Checkout
+No
+If you sell software with licenses and subscriptions, compare the all-in cost per sale, and add the cost of building anything a provider leaves out, such as license keys.
+Weighing other options? See how Freemius compares with PayPro Global, Dodo Payments, and Gumroad.
+Common myths about merchant of record solutions
+Myth:
+I'll sacrifice control over my customer relationships.
+Reality:
+You own 100% of your customer data and communication channels. The MoR's name is on the invoice, but you keep the customer list, send your own emails, and run your own support.
+Myth:
+It's more expensive than building my own solution.
+Reality:
+A processor costs less per transaction, but the gap closes once you add what it leaves out: tax registration and filing, $15 per chargeback, and the developer time to build licensing and subscriptions.
+Myth:
+Who cares about taxes? I'll deal with it when I get big enough.
+Reality:
+Tax liability begins with your first sale, not when you "get big enough." While authorities may not pursue you immediately, many can collect years of unpaid taxes retroactively, plus interest and penalties. In the EU, sellers outside the EU owe VAT from their first sale to a consumer, with no threshold. US states like Maryland and New York might only act after you cross economic nexus thresholds, but they'll examine your entire sales history once they do.
+Back taxes, interest, and penalties add up, so the longer you wait, the bigger the bill.
+Myth:
+I can just connect Stripe or PayPal and handle the rest.
+Reality:
+A processor moves the money. Tax registration, filing, and liability, chargeback responses, and licensing are still on you.
+Myth:
+I can handle tax compliance myself.
+Reality:
+Every country sets its own thresholds, filing deadlines, and penalties, and they change. Without a tax specialist, tracking every change is on you.
+Is Freemius a merchant of record?
+Yes. Freemius is the merchant of record for every sale made through its checkout. It resells your software, collects and remits sales tax and VAT, and handles fraud, refunds, and chargebacks.
+What's covered
+Card and PayPal payments, US sales tax, EU and UK VAT, invoices, PCI DSS, fraud screening, and disputes. Also included: licensing, subscriptions and dunning, cart recovery, the customer portal, and the affiliate platform.
+What isn't covered
+Your own income tax, support for your product, and sales you make outside Freemius.
+Pricing: 3.8% + 50¢ plus gateway fees per transaction, with no setup or monthly fees.
+The rate drops as monthly sales grow, down to 0.5% above $100,000, and WordPress products add 2.3%. See full pricing and makers selling with Freemius.
+How to get started
+Sign up with your Google or GitHub account
+1
+Set up your plans, prices, and checkout
+2
+Integrate with an SDK, the Checkout JS API, or AI Agent Skills
+3
+Add the checkout to your site or share a checkout link
+4
+Launch and sell worldwide with tax handled
+5
+Moving from another platform? Freemius migrates products, licenses, customers, and subscriptions at no charge.
+Merchant of record FAQ
+What does it mean to be the merchant of record?
+It means you are the legal seller. Your business name appears on the invoice and card statement, and you’re responsible for tax, refunds, chargebacks, and payment compliance on the sale.
+What's the difference between a merchant of record and a payment service provider?
+A payment service provider (PSP) processes the payment for you. Stripe and PayPal are both PSPs. A merchant of record sells the product to your customer and takes the legal and tax responsibility for the sale.
+Is a seller of record the same as a merchant of record?
+Usually, yes. Both mean the business legally selling to the customer. They differ on some marketplaces, where the platform acts as merchant of record and the vendor is named as seller.
+Does Stripe act as a merchant of record?
+Not on standard Stripe accounts, where you remain the merchant of record. Stripe Managed Payments makes Stripe the merchant of record for eligible sales through Stripe Checkout and Payment Links, at 3.5% on top of payment fees.
+How much does a merchant of record cost?
+Published rates run from 3.4% + 30¢ (Polar’s top paid plan) to 5% + 50¢ (Paddle and Lemon Squeezy). Freemius charges 3.8% + 50¢ plus gateway fees, with no setup or monthly fees. The rate drops as your monthly sales grow, down to 0.5% on sales above $100,000. Some providers add gateway, international, or payout fees. Compare the full cost of a sale.
+Is Freemius suitable for SaaS or only for plugins and themes?
+Freemius works for SaaS too. It started in the WordPress ecosystem, but its APIs, webhooks, and SDK-free setup support any type of software product: desktop apps, SaaS, browser extensions, and AI apps.
+Can I switch to a merchant of record like Freemius if I already have customers?
+Yes. Freemius migrates existing customers, licenses, and active subscriptions with hands-on help, and subscriptions keep renewing after the move.
+Do I need a registered company to use a merchant of record?
+Not always. In most countries you can sell through Freemius as a self-employed individual without forming a company first.
+Sell your software without becoming a tax expert
+Freemius takes on tax, payments, and disputes as your merchant of record, so you can get back to the product. You pay only when you sell, with no setup or monthly fees.
+Start selling
+Talk to the founder

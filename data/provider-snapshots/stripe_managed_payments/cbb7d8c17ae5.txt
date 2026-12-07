@@ -1,0 +1,225 @@
+Sell globally without the complexity
+Focus on growth while Stripe Managed Payments handles tax, fraud, disputes, and more as your merchant of record.
+Start nowContact sales
+Global payment optimization
+Improve international payment performance
+Tax collection and remittance
+Automated in 80+ countries
+Fraud and risk protection
+38% average reduction in fraud
+Dispute handling
+Disputes handled on your behalf
+Customer support
+24/7 multilingual support
+Streamlined tax compliance in 80+ countries
+Shift tax responsibility
+Localized checkout across web and in-app payments
+Convert more customers
+Automated fraud prevention and dispute management
+Reduce overhead
+Flexible merchant of record coverage
+Customize your setup
+The opportunity
+Selling globally takes more than accepting payments. The infrastructure required to enter, localize, and stay compliant in each market can be a barrier to growth.
+Launching in a new market should be a growth opportunity, but it can become a costly lift. Handling tax registrations and filings; localizing checkout; and standing up processes for fraud, disputes, and customer support can slow expansion and make growth more expensive.
+Stripe Managed Payments handles tax compliance, checkout, fraud, disputes, and customer support for digital goods businesses. Built on Stripe’s payments infrastructure, it gives you the reliability, performance, and flexibility to scale with less operational overhead.
+Shift your tax responsibility.Managed Payments handles global sales tax, VAT, GST, and post-sale compliance.
+Offload tax management
+Transfer responsibility for tax compliance across 80+ countries and 35 product categories—no registrations or filings on your end.
+Automate tax operations
+Let Managed Payments handle automatic tax calculation, collections, and remittance in all supported countries.
+Stay compliant as rules change
+Maintain compliance across countries with ongoing monitoring of tax rule changes.
+Customer purchases a product
+Managed Payments
+Calculates, collects, and remits taxes
+Handles tax registrations in supported markets
+Maintains compliance
+Receive your payout from Stripe
+Grow global revenue
+Increase conversion with localized checkout, and streamline post-purchase support through Link, Stripe’s consumer platform.
+Convert more global customers.
+Use AI-powered, built-in optimizations from Stripe Checkout to localize the buying experience for your customers across 30+ languages and 135+ currencies.
+Grow cross-border revenue.
+Automatically localize prices in 150+ countries with Adaptive Pricing, so customers can pay in their local currency while Stripe handles exchange rates and currency conversion.
+Streamline post-purchase support.
+Let your customers manage purchases, update payment methods, handle subscriptions, and access 24/7 multilingual support in their Link account.
+checkout.stripe.com
+ElementaraAI
+Subscribe to ElementaraAI
+£75.08/ per month
+USD
+GBP
+Team Plan
+Billed monthly
+£75.08
+See details
+Subtotal£75.08
+Add promotion code
+TaxEnter address to calculate
+Total due today£75.08
+Contact information
+Email
+email@example.com
+Payment method
+Card
+Klarna
+Save my information for faster checkout
+Pay securely on ElementaraAI and everywhere Link is accepted.
+Subscribe
+Sold through
+2%–3%average conversion increase after adopting Stripe’s optimized payment surfaces
+17.8%average cross-border revenue lift after localizing prices with Adaptive Pricing
+16languages supported by Link’s 24/7 customer support
+Reduce overhead and get paid faster.
+Managed Payments handles fraud and disputes automatically while delivering faster payouts as you expand to new markets.
+Fraud
+Fraudulent disputes
+0.06%
+Early fraud warnings
+0.02%
+Total fraud rate
+0.08%
+180K
+140K
+100K
+0
+Fraud prevention
+Get real-time fraud prevention that automatically detects and blocks fraudulent transactions. Businesses using Stripe see a 38% reduction in fraud on average.
+Learn more
+$64
+Dispute won
+Credit not processed
+$40
+Dispute won
+Noncompliant
+$132
+Dispute won
+General
+$231
+Dispute won
+Product unacceptable
+$231
+Smart disputes is working...
+Noncompliant
+Dispute management
+Save time by letting Managed Payments counter disputes on your behalf. Businesses using Stripe’s automated dispute solutions recover on average 18% more payment volume.
+Learn more
+Balances$1,025.51
+Pay out
+Add funds
+Manage payouts
+RecommendationSettle and pay out funds in CAD, EUR, or GBP.
+Balance summary
+Payments type
+Amount
+Incoming
+$0.00
+Available
+$12,025.51
+Faster payouts
+Access funds faster as you expand into new markets. Managed Payments can deliver payouts up to 4x faster than the monthly cycles typical of other providers.
+Learn more
+Choose your merchant of record coverage.
+Customize where and when to use Managed Payments—for your entire business or specific markets, products, and transactions.
+Transaction-level control.
+Configure Managed Payments at the transaction level, applying it selectively to specific markets or products while maintaining your existing setup elsewhere.
+Minimal setup required.
+Enable or disable Managed Payments with just a few clicks, without disrupting existing payment flows.
+Search
+Payments
+$132.00USDSucceededManaged Payments
+Charged to Stacy Wilson using Visa •••• 3077
+Recent activity
+Payment succeeded for $132.00
+Payment started
+dashboard.stripe.com
+Queried
+Home
+Balances
+Transactions
+Directory
+Product catalog
+Products
+Connect
+Payments
+Billing
+Reporting
+More
+Search
+Transactions
+PaymentsCheck depositsCollected feesTransfers to connected accountsNo-cost orders
+Date and timeCurrencyPayment methodManaged PaymentsExport
+AmountPayment methodDateRefunded date
+$660.06USDSucceeded•••• 4949Sep 23, 8:01 AM—
+$42.25USDSucceeded•••• 0876Sep 20, 4:06 PM—
+$391.34USDSucceeded•••• 10005Sep 7, 9:15 AM—
+$549.00USDRefunded•••• 0816Aug 25, 11:40 AMJun 17, 2:22 PM
+$123.87USDFailed•••• 7662Jul 21, 10:23 AM—
+$474.57USDSucceeded•••• 10005Jul 6, 7:45 PM—
+$753.83USDSucceeded•••• 0876Jun 17, 2:22 PM—
+$787.83USDSucceeded•••• 7662May 29, 3:43 PM—
+$60.42USDCanceled•••• 7662May 4, 12:05 PM—
+$93.19USDSucceeded•••• 0876Apr 17, 11:23 PM—
+Built for your global growth strategy.Scale quickly with the flexibility and control you need for every stage of expansion.
+Launch globally from day one
+Offer software subscriptions, digital content, or virtual goods to customers in supported countries without establishing local entities or navigating tax regulations.
+Test and validate new markets
+Test market potential and customer fit before scaling, with Managed Payments handling compliance and payment requirements.
+Optimize by region
+Implement a hybrid approach by using Stripe’s merchant of record solution selectively and maintaining your existing setup for regions where direct control is preferred.
+Maximize your in-app revenue
+Redirect app users to a web-based checkout optimized for conversion and designed to feel native. Save on payment costs while maintaining operational efficiency with Managed Payments.
+Accept in-app payments
+ElementaraAI
+ElementaraAI
+Details
+Pay ElementaraAI
+$20.00per month
+Pay with•••• 5432
+Or pay another way
+checkout.stripe.com
+With Stripe, developers will have more flexibility and choice in how they manage payments across mobile, web, and PC. The seamless way Stripe handles fraud, disputes, and taxes behind the scenes will deliver the kind of developer-first experience we’re committed to providing.
+Mark Feldman, SVP Strategic Partnership and Corporate Development, Unity
+Managed Payments lets our customers launch app-to-web checkout flows in minutes without any coding. And the best part? They don't have to worry about taxes or compliance at all.
+Jake Mor, CEO, Superwall
+Get started in minutes
+Go live instantly using payment links, or add one line of code to Checkout. Stay live on a reliable platform with 99.999% historical uptime.
+Explore the docs
+12345678910111213
+const session = await stripe.checkout.sessions.create({ line_items: [ { price: '{{PRICE_ID}}', quantity: 1, }, ], managed_payments: { enabled: true, }, mode: 'subscription', success_url: 'https://localhost:4242/success',});
+Frequently asked questions
+Learn more about Managed Payments.
+What businesses should use Managed Payments?
+Managed Payments is designed for businesses selling digital products and software subscriptions. It’s ideal for:
+​
+SaaS subscriptions, digital content, and virtual goods
+​
+Teams expanding into new countries or selling globally from day one
+​
+App developers moving purchases from app stores to the web
+​
+Businesses that want to shift tax liability, fraud, disputes, and customer support to Stripe
+What is the pricing for Managed Payments?
+Managed Payments adds 3.5% per successful transaction to your standard Stripe processing fees. This fee includes global indirect tax (sales, VAT, GST), fraud prevention, dispute responses, and transaction‑level support through Link. Optional products like Billing and local payment methods are separate. There are no setup fees or monthly minimums—pay only for what you use.
+How does Managed Payments work with other Stripe products?
+Managed Payments works natively with the Checkout page, payment links, and Billing for one-time and subscription purchases. You can use Stripe Sigma for advanced analytics.
+For existing Stripe users, Managed Payments integrates seamlessly with your existing Stripe setup. The key difference is that Stripe (via Link) becomes the merchant of record for Managed Payments transactions, handling global indirect tax (sales, VAT, GST), fraud prevention, dispute responses, and transaction‑level support through Link
+How does Stripe Tax compare to Stripe Managed Payments?
+With Tax, businesses remain the merchant of record and keep tax liability. Tax automates tax calculation and helps with registration and filing, and your business is responsible for remittance and audits.
+With Managed Payments, Stripe (via Link) becomes the merchant of record and is responsible for global indirect tax (sales, VAT, GST) on these transactions in supported jurisdictions—including calculation, collection, filing, and remittance. We also handle fraud protection, dispute responses, and transaction-level customer support.
+Can I use Managed Payments selectively for certain markets or products?
+Yes, you can enable Managed Payments at the transaction level, choosing exactly when and where to use it. Many businesses keep direct processing in their home market and use Managed Payments for international expansion, or apply it only to specific product lines. This hybrid approach lets you optimize for performance and cost without rebuilding your entire payment system. You can start with a test market, measure the results, and expand based on what works best for your business.
+What is Link, and how does it work with Managed Payments?
+Link is Stripe’s consumer platform that powers the customer experience for Managed Payments transactions. Customers interact with Link at checkout, on receipts and statements, and after purchase. In their Link account, customers can manage orders and subscriptions, update payment methods, and access support.
+What businesses need to know about merchant of record solutions
+Learn about the merchant of record model, key responsibilities, and the wide-ranging benefits for businesses.
+Read the guide
+Industry updates
+What a merchant of record does (and why it matters)
+Ready to get started?
+Start selling globally with Managed Payments today. Or talk to our sales team to learn how Managed Payments can be customized for your specific business needs.
+Start nowContact sales
+Pricing that scales with you
+Pay only for what you use with our straightforward fee structure.
+See pricing

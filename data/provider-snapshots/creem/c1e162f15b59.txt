@@ -1,0 +1,1525 @@
+Creates a product, or updates the one with the same external_id.
+cURL
+curl --request POST \
+--url https://api.creem.io/v1/products \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <api-key>' \
+--data '
+{
+"name": "<string>",
+"description": "<string>",
+"image_url": "https://picsum.photos/200/300",
+"image_urls": [
+"https://picsum.photos/200/300",
+"https://picsum.photos/200/301"
+],
+"price": 400,
+"currency": "USD",
+"billing_type": "recurring",
+"billing_period": "every-month",
+"recurring_interval": "week",
+"recurring_interval_count": 1,
+"tax_mode": "inclusive",
+"business_net_pricing": false,
+"tax_category": "saas",
+"pay_what_you_want": false,
+"suggested_price": 1500,
+"trial_period_days": 7,
+"trial_price": 100,
+"default_success_url": "https://example.com/?status=successful",
+"external_id": "pro-monthly",
+"metadata": {
+"plan": "pro"
+},
+"custom_fields": [
+{
+"type": "text",
+"key": "companyName",
+"label": "Company Name",
+"optional": true,
+"text": {
+"max_length": 200,
+"min_length": 1
+},
+"checkbox": {
+"label": "I agree to the [terms and conditions](https://example.com/terms)"
+}
+}
+],
+"custom_field": [
+{
+"type": "text",
+"key": "companyName",
+"label": "Company Name",
+"optional": true,
+"text": {
+"max_length": 200,
+"min_length": 1
+},
+"checkbox": {
+"label": "I agree to the [terms and conditions](https://example.com/terms)"
+}
+}
+],
+"abandoned_cart_recovery_enabled": true,
+"cancel_reason_email_enabled": true,
+"usage_prices": [
+{
+"unit_price": 0.002,
+"settlement_mode": "prepaid",
+"id": "price_abc123",
+"meter_id": "mtr_abc123",
+"meter_external_id": "api-calls",
+"free_allowance": 1000,
+"cap": 50000,
+"target_account": "per_unit",
+"target_account_name": "images",
+"trial_usage_mode": "free"
+}
+],
+"features": [
+{
+"type": "customerCredits",
+"description": "500 image credits",
+"customer_credits": {
+"amount": "100",
+"unit_label": "tokens",
+"bucket_name": "images",
+"requires_moderation": false,
+"resets_each_period": false
+},
+"id": "feat_abc123",
+"external_id": "pro-credits"
+}
+],
+"status": "active"
+}
+'
+import requests
+url = "https://api.creem.io/v1/products"
+payload = {
+"name": "<string>",
+"description": "<string>",
+"image_url": "https://picsum.photos/200/300",
+"image_urls": ["https://picsum.photos/200/300", "https://picsum.photos/200/301"],
+"price": 400,
+"currency": "USD",
+"billing_type": "recurring",
+"billing_period": "every-month",
+"recurring_interval": "week",
+"recurring_interval_count": 1,
+"tax_mode": "inclusive",
+"business_net_pricing": False,
+"tax_category": "saas",
+"pay_what_you_want": False,
+"suggested_price": 1500,
+"trial_period_days": 7,
+"trial_price": 100,
+"default_success_url": "https://example.com/?status=successful",
+"external_id": "pro-monthly",
+"metadata": { "plan": "pro" },
+"custom_fields": [
+{
+"type": "text",
+"key": "companyName",
+"label": "Company Name",
+"optional": True,
+"text": {
+"max_length": 200,
+"min_length": 1
+},
+"checkbox": { "label": "I agree to the [terms and conditions](https://example.com/terms)" }
+}
+],
+"custom_field": [
+{
+"type": "text",
+"key": "companyName",
+"label": "Company Name",
+"optional": True,
+"text": {
+"max_length": 200,
+"min_length": 1
+},
+"checkbox": { "label": "I agree to the [terms and conditions](https://example.com/terms)" }
+}
+],
+"abandoned_cart_recovery_enabled": True,
+"cancel_reason_email_enabled": True,
+"usage_prices": [
+{
+"unit_price": 0.002,
+"settlement_mode": "prepaid",
+"id": "price_abc123",
+"meter_id": "mtr_abc123",
+"meter_external_id": "api-calls",
+"free_allowance": 1000,
+"cap": 50000,
+"target_account": "per_unit",
+"target_account_name": "images",
+"trial_usage_mode": "free"
+}
+],
+"features": [
+{
+"type": "customerCredits",
+"description": "500 image credits",
+"customer_credits": {
+"amount": "100",
+"unit_label": "tokens",
+"bucket_name": "images",
+"requires_moderation": False,
+"resets_each_period": False
+},
+"id": "feat_abc123",
+"external_id": "pro-credits"
+}
+],
+"status": "active"
+}
+headers = {
+"x-api-key": "<api-key>",
+"Content-Type": "application/json"
+}
+response = requests.post(url, json=payload, headers=headers)
+print(response.text)
+const options = {
+method: 'POST',
+headers: {'x-api-key': '<api-key>', 'Content-Type': 'application/json'},
+body: JSON.stringify({
+name: '<string>',
+description: '<string>',
+image_url: 'https://picsum.photos/200/300',
+image_urls: ['https://picsum.photos/200/300', 'https://picsum.photos/200/301'],
+price: 400,
+currency: 'USD',
+billing_type: 'recurring',
+billing_period: 'every-month',
+recurring_interval: 'week',
+recurring_interval_count: 1,
+tax_mode: 'inclusive',
+business_net_pricing: false,
+tax_category: 'saas',
+pay_what_you_want: false,
+suggested_price: 1500,
+trial_period_days: 7,
+trial_price: 100,
+default_success_url: 'https://example.com/?status=successful',
+external_id: 'pro-monthly',
+metadata: {plan: 'pro'},
+custom_fields: [
+{
+type: 'text',
+key: 'companyName',
+label: 'Company Name',
+optional: true,
+text: {max_length: 200, min_length: 1},
+checkbox: {label: 'I agree to the [terms and conditions](https://example.com/terms)'}
+}
+],
+custom_field: [
+{
+type: 'text',
+key: 'companyName',
+label: 'Company Name',
+optional: true,
+text: {max_length: 200, min_length: 1},
+checkbox: {label: 'I agree to the [terms and conditions](https://example.com/terms)'}
+}
+],
+abandoned_cart_recovery_enabled: true,
+cancel_reason_email_enabled: true,
+usage_prices: [
+{
+unit_price: 0.002,
+settlement_mode: 'prepaid',
+id: 'price_abc123',
+meter_id: 'mtr_abc123',
+meter_external_id: 'api-calls',
+free_allowance: 1000,
+cap: 50000,
+target_account: 'per_unit',
+target_account_name: 'images',
+trial_usage_mode: 'free'
+}
+],
+features: [
+{
+type: 'customerCredits',
+description: '500 image credits',
+customer_credits: {
+amount: '100',
+unit_label: 'tokens',
+bucket_name: 'images',
+requires_moderation: false,
+resets_each_period: false
+},
+id: 'feat_abc123',
+external_id: 'pro-credits'
+}
+],
+status: 'active'
+})
+};
+fetch('https://api.creem.io/v1/products', options)
+.then(res => res.json())
+.then(res => console.log(res))
+.catch(err => console.error(err));
+<?php
+$curl = curl_init();
+curl_setopt_array($curl, [
+CURLOPT_URL => "https://api.creem.io/v1/products",
+CURLOPT_RETURNTRANSFER => true,
+CURLOPT_ENCODING => "",
+CURLOPT_MAXREDIRS => 10,
+CURLOPT_TIMEOUT => 30,
+CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+CURLOPT_CUSTOMREQUEST => "POST",
+CURLOPT_POSTFIELDS => json_encode([
+'name' => '<string>',
+'description' => '<string>',
+'image_url' => 'https://picsum.photos/200/300',
+'image_urls' => [
+'https://picsum.photos/200/300',
+'https://picsum.photos/200/301'
+],
+'price' => 400,
+'currency' => 'USD',
+'billing_type' => 'recurring',
+'billing_period' => 'every-month',
+'recurring_interval' => 'week',
+'recurring_interval_count' => 1,
+'tax_mode' => 'inclusive',
+'business_net_pricing' => false,
+'tax_category' => 'saas',
+'pay_what_you_want' => false,
+'suggested_price' => 1500,
+'trial_period_days' => 7,
+'trial_price' => 100,
+'default_success_url' => 'https://example.com/?status=successful',
+'external_id' => 'pro-monthly',
+'metadata' => [
+'plan' => 'pro'
+],
+'custom_fields' => [
+[
+'type' => 'text',
+'key' => 'companyName',
+'label' => 'Company Name',
+'optional' => true,
+'text' => [
+'max_length' => 200,
+'min_length' => 1
+],
+'checkbox' => [
+'label' => 'I agree to the [terms and conditions](https://example.com/terms)'
+]
+]
+],
+'custom_field' => [
+[
+'type' => 'text',
+'key' => 'companyName',
+'label' => 'Company Name',
+'optional' => true,
+'text' => [
+'max_length' => 200,
+'min_length' => 1
+],
+'checkbox' => [
+'label' => 'I agree to the [terms and conditions](https://example.com/terms)'
+]
+]
+],
+'abandoned_cart_recovery_enabled' => true,
+'cancel_reason_email_enabled' => true,
+'usage_prices' => [
+[
+'unit_price' => 0.002,
+'settlement_mode' => 'prepaid',
+'id' => 'price_abc123',
+'meter_id' => 'mtr_abc123',
+'meter_external_id' => 'api-calls',
+'free_allowance' => 1000,
+'cap' => 50000,
+'target_account' => 'per_unit',
+'target_account_name' => 'images',
+'trial_usage_mode' => 'free'
+]
+],
+'features' => [
+[
+'type' => 'customerCredits',
+'description' => '500 image credits',
+'customer_credits' => [
+'amount' => '100',
+'unit_label' => 'tokens',
+'bucket_name' => 'images',
+'requires_moderation' => false,
+'resets_each_period' => false
+],
+'id' => 'feat_abc123',
+'external_id' => 'pro-credits'
+]
+],
+'status' => 'active'
+]),
+CURLOPT_HTTPHEADER => [
+"Content-Type: application/json",
+"x-api-key: <api-key>"
+],
+]);
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+if ($err) {
+echo "cURL Error #:" . $err;
+} else {
+echo $response;
+}
+package main
+import (
+"fmt"
+"strings"
+"net/http"
+"io"
+)
+func main() {
+url := "https://api.creem.io/v1/products"
+payload := strings.NewReader("{\n \"name\": \"<string>\",\n \"description\": \"<string>\",\n \"image_url\": \"https://picsum.photos/200/300\",\n \"image_urls\": [\n \"https://picsum.photos/200/300\",\n \"https://picsum.photos/200/301\"\n ],\n \"price\": 400,\n \"currency\": \"USD\",\n \"billing_type\": \"recurring\",\n \"billing_period\": \"every-month\",\n \"recurring_interval\": \"week\",\n \"recurring_interval_count\": 1,\n \"tax_mode\": \"inclusive\",\n \"business_net_pricing\": false,\n \"tax_category\": \"saas\",\n \"pay_what_you_want\": false,\n \"suggested_price\": 1500,\n \"trial_period_days\": 7,\n \"trial_price\": 100,\n \"default_success_url\": \"https://example.com/?status=successful\",\n \"external_id\": \"pro-monthly\",\n \"metadata\": {\n \"plan\": \"pro\"\n },\n \"custom_fields\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"custom_field\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"abandoned_cart_recovery_enabled\": true,\n \"cancel_reason_email_enabled\": true,\n \"usage_prices\": [\n {\n \"unit_price\": 0.002,\n \"settlement_mode\": \"prepaid\",\n \"id\": \"price_abc123\",\n \"meter_id\": \"mtr_abc123\",\n \"meter_external_id\": \"api-calls\",\n \"free_allowance\": 1000,\n \"cap\": 50000,\n \"target_account\": \"per_unit\",\n \"target_account_name\": \"images\",\n \"trial_usage_mode\": \"free\"\n }\n ],\n \"features\": [\n {\n \"type\": \"customerCredits\",\n \"description\": \"500 image credits\",\n \"customer_credits\": {\n \"amount\": \"100\",\n \"unit_label\": \"tokens\",\n \"bucket_name\": \"images\",\n \"requires_moderation\": false,\n \"resets_each_period\": false\n },\n \"id\": \"feat_abc123\",\n \"external_id\": \"pro-credits\"\n }\n ],\n \"status\": \"active\"\n}")
+req, _ := http.NewRequest("POST", url, payload)
+req.Header.Add("x-api-key", "<api-key>")
+req.Header.Add("Content-Type", "application/json")
+res, _ := http.DefaultClient.Do(req)
+defer res.Body.Close()
+body, _ := io.ReadAll(res.Body)
+fmt.Println(string(body))
+}
+HttpResponse<String> response = Unirest.post("https://api.creem.io/v1/products")
+.header("x-api-key", "<api-key>")
+.header("Content-Type", "application/json")
+.body("{\n \"name\": \"<string>\",\n \"description\": \"<string>\",\n \"image_url\": \"https://picsum.photos/200/300\",\n \"image_urls\": [\n \"https://picsum.photos/200/300\",\n \"https://picsum.photos/200/301\"\n ],\n \"price\": 400,\n \"currency\": \"USD\",\n \"billing_type\": \"recurring\",\n \"billing_period\": \"every-month\",\n \"recurring_interval\": \"week\",\n \"recurring_interval_count\": 1,\n \"tax_mode\": \"inclusive\",\n \"business_net_pricing\": false,\n \"tax_category\": \"saas\",\n \"pay_what_you_want\": false,\n \"suggested_price\": 1500,\n \"trial_period_days\": 7,\n \"trial_price\": 100,\n \"default_success_url\": \"https://example.com/?status=successful\",\n \"external_id\": \"pro-monthly\",\n \"metadata\": {\n \"plan\": \"pro\"\n },\n \"custom_fields\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"custom_field\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"abandoned_cart_recovery_enabled\": true,\n \"cancel_reason_email_enabled\": true,\n \"usage_prices\": [\n {\n \"unit_price\": 0.002,\n \"settlement_mode\": \"prepaid\",\n \"id\": \"price_abc123\",\n \"meter_id\": \"mtr_abc123\",\n \"meter_external_id\": \"api-calls\",\n \"free_allowance\": 1000,\n \"cap\": 50000,\n \"target_account\": \"per_unit\",\n \"target_account_name\": \"images\",\n \"trial_usage_mode\": \"free\"\n }\n ],\n \"features\": [\n {\n \"type\": \"customerCredits\",\n \"description\": \"500 image credits\",\n \"customer_credits\": {\n \"amount\": \"100\",\n \"unit_label\": \"tokens\",\n \"bucket_name\": \"images\",\n \"requires_moderation\": false,\n \"resets_each_period\": false\n },\n \"id\": \"feat_abc123\",\n \"external_id\": \"pro-credits\"\n }\n ],\n \"status\": \"active\"\n}")
+.asString();
+require 'uri'
+require 'net/http'
+url = URI("https://api.creem.io/v1/products")
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+request = Net::HTTP::Post.new(url)
+request["x-api-key"] = '<api-key>'
+request["Content-Type"] = 'application/json'
+request.body = "{\n \"name\": \"<string>\",\n \"description\": \"<string>\",\n \"image_url\": \"https://picsum.photos/200/300\",\n \"image_urls\": [\n \"https://picsum.photos/200/300\",\n \"https://picsum.photos/200/301\"\n ],\n \"price\": 400,\n \"currency\": \"USD\",\n \"billing_type\": \"recurring\",\n \"billing_period\": \"every-month\",\n \"recurring_interval\": \"week\",\n \"recurring_interval_count\": 1,\n \"tax_mode\": \"inclusive\",\n \"business_net_pricing\": false,\n \"tax_category\": \"saas\",\n \"pay_what_you_want\": false,\n \"suggested_price\": 1500,\n \"trial_period_days\": 7,\n \"trial_price\": 100,\n \"default_success_url\": \"https://example.com/?status=successful\",\n \"external_id\": \"pro-monthly\",\n \"metadata\": {\n \"plan\": \"pro\"\n },\n \"custom_fields\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"custom_field\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"abandoned_cart_recovery_enabled\": true,\n \"cancel_reason_email_enabled\": true,\n \"usage_prices\": [\n {\n \"unit_price\": 0.002,\n \"settlement_mode\": \"prepaid\",\n \"id\": \"price_abc123\",\n \"meter_id\": \"mtr_abc123\",\n \"meter_external_id\": \"api-calls\",\n \"free_allowance\": 1000,\n \"cap\": 50000,\n \"target_account\": \"per_unit\",\n \"target_account_name\": \"images\",\n \"trial_usage_mode\": \"free\"\n }\n ],\n \"features\": [\n {\n \"type\": \"customerCredits\",\n \"description\": \"500 image credits\",\n \"customer_credits\": {\n \"amount\": \"100\",\n \"unit_label\": \"tokens\",\n \"bucket_name\": \"images\",\n \"requires_moderation\": false,\n \"resets_each_period\": false\n },\n \"id\": \"feat_abc123\",\n \"external_id\": \"pro-credits\"\n }\n ],\n \"status\": \"active\"\n}"
+response = http.request(request)
+puts response.read_body
+200
+{
+"id": "<string>",
+"mode": "test",
+"object": "<string>",
+"name": "<string>",
+"description": "This is a sample product description.",
+"price": 400,
+"currency": "USD",
+"billing_type": "recurring",
+"billing_period": "every-month",
+"status": "active",
+"tax_mode": "inclusive",
+"tax_category": "saas",
+"external_id": "pro-monthly",
+"metadata": {
+"plan": "pro"
+},
+"created_at": "",
+"updated_at": "",
+"write_result": {
+"result": "updated",
+"dry_run": false,
+"changes": [
+{
+"path": "price",
+"from": 2900,
+"to": 3900,
+"impact": {
+"total": 12,
+"by_status": {
+"active": 9,
+"trialing": 1,
+"past_due": 1,
+"scheduled_cancel": 0,
+"paused": 1,
+"unpaid": 0
+},
+"unsettled_postpaid_usage": 0,
+"auto_recharge_consents": 3
+}
+}
+],
+"warnings": [
+{
+"code": "usage_prices_shared",
+"path": "currency",
+"key": "<string>",
+"impact": {
+"total": 12,
+"by_status": {
+"active": 9,
+"trialing": 1,
+"past_due": 1,
+"scheduled_cancel": 0,
+"paused": 1,
+"unpaid": 0
+}
+}
+}
+],
+"price_version": {
+"created": true,
+"previous_price_id": "pprice_old",
+"new_price_id": "pprice_new",
+"subscriptions_on_older_prices": {
+"total": 12,
+"by_status": {
+"active": 9,
+"trialing": 1,
+"past_due": 1,
+"scheduled_cancel": 0,
+"paused": 1,
+"unpaid": 0
+}
+}
+}
+},
+"image_url": "https://example.com/image.jpg",
+"image_urls": [
+"https://example.com/image.jpg"
+],
+"features": [
+{
+"id": "feat_abc123",
+"type": "licenseKey",
+"description": "Access to premium course materials.",
+"external_id": "pro-credits",
+"customer_credits": {
+"amount": "100",
+"unit_label": "tokens",
+"bucket_name": "images",
+"requires_moderation": false,
+"resets_each_period": false
+},
+"license_key": {
+"activation_limit": 3,
+"expiry": {
+"interval": "year",
+"interval_count": 1
+}
+},
+"private_note": "Thanks for your purchase! Your access code is XYZ123.",
+"file": {
+"files": [
+{
+"id": "file_4dGTkmBdnTnU9vV3KZ2Hcz",
+"file_name": "ebook.pdf",
+"type": "application/pdf",
+"size": 1024000,
+"sha256": "n4bQgYhMfWWaL+qgxVrQFaO/TxsrC4Is0V1sFbDwCgg="
+}
+]
+}
+}
+],
+"usage_prices": [
+{
+"id": "price_abc123",
+"meter_id": "mtr_abc123",
+"unit_price": 0.002,
+"free_allowance": 1000,
+"settlement_mode": "prepaid",
+"target_account": "per_unit",
+"trial_usage_mode": "free",
+"cap": 50000,
+"target_account_name": "images"
+}
+],
+"recurring_interval": "month",
+"recurring_interval_count": 3,
+"trial_period_days": 7,
+"trial_price": 100,
+"pay_what_you_want": true,
+"suggested_price": 2500,
+"business_net_pricing": false,
+"product_url": "https://creem.io/product/prod_123123123123",
+"default_success_url": "https://example.com/?status=successful",
+"custom_fields": [
+{
+"type": "text",
+"key": "<string>",
+"label": "<string>",
+"optional": true,
+"text": {
+"max_length": 123,
+"minimum_length": 123,
+"value": "<string>"
+},
+"checkbox": {
+"label": "<string>",
+"value": true
+}
+}
+],
+"abandoned_cart_recovery_enabled": true,
+"cancel_reason_email_enabled": true
+}
+POST
+https://api.creem.iohttps://test-api.creem.io
+/
+v1
+/
+products
+Try it
+Creates a product, or updates the one with the same external_id.
+cURL
+curl --request POST \
+--url https://api.creem.io/v1/products \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <api-key>' \
+--data '
+{
+"name": "<string>",
+"description": "<string>",
+"image_url": "https://picsum.photos/200/300",
+"image_urls": [
+"https://picsum.photos/200/300",
+"https://picsum.photos/200/301"
+],
+"price": 400,
+"currency": "USD",
+"billing_type": "recurring",
+"billing_period": "every-month",
+"recurring_interval": "week",
+"recurring_interval_count": 1,
+"tax_mode": "inclusive",
+"business_net_pricing": false,
+"tax_category": "saas",
+"pay_what_you_want": false,
+"suggested_price": 1500,
+"trial_period_days": 7,
+"trial_price": 100,
+"default_success_url": "https://example.com/?status=successful",
+"external_id": "pro-monthly",
+"metadata": {
+"plan": "pro"
+},
+"custom_fields": [
+{
+"type": "text",
+"key": "companyName",
+"label": "Company Name",
+"optional": true,
+"text": {
+"max_length": 200,
+"min_length": 1
+},
+"checkbox": {
+"label": "I agree to the [terms and conditions](https://example.com/terms)"
+}
+}
+],
+"custom_field": [
+{
+"type": "text",
+"key": "companyName",
+"label": "Company Name",
+"optional": true,
+"text": {
+"max_length": 200,
+"min_length": 1
+},
+"checkbox": {
+"label": "I agree to the [terms and conditions](https://example.com/terms)"
+}
+}
+],
+"abandoned_cart_recovery_enabled": true,
+"cancel_reason_email_enabled": true,
+"usage_prices": [
+{
+"unit_price": 0.002,
+"settlement_mode": "prepaid",
+"id": "price_abc123",
+"meter_id": "mtr_abc123",
+"meter_external_id": "api-calls",
+"free_allowance": 1000,
+"cap": 50000,
+"target_account": "per_unit",
+"target_account_name": "images",
+"trial_usage_mode": "free"
+}
+],
+"features": [
+{
+"type": "customerCredits",
+"description": "500 image credits",
+"customer_credits": {
+"amount": "100",
+"unit_label": "tokens",
+"bucket_name": "images",
+"requires_moderation": false,
+"resets_each_period": false
+},
+"id": "feat_abc123",
+"external_id": "pro-credits"
+}
+],
+"status": "active"
+}
+'
+import requests
+url = "https://api.creem.io/v1/products"
+payload = {
+"name": "<string>",
+"description": "<string>",
+"image_url": "https://picsum.photos/200/300",
+"image_urls": ["https://picsum.photos/200/300", "https://picsum.photos/200/301"],
+"price": 400,
+"currency": "USD",
+"billing_type": "recurring",
+"billing_period": "every-month",
+"recurring_interval": "week",
+"recurring_interval_count": 1,
+"tax_mode": "inclusive",
+"business_net_pricing": False,
+"tax_category": "saas",
+"pay_what_you_want": False,
+"suggested_price": 1500,
+"trial_period_days": 7,
+"trial_price": 100,
+"default_success_url": "https://example.com/?status=successful",
+"external_id": "pro-monthly",
+"metadata": { "plan": "pro" },
+"custom_fields": [
+{
+"type": "text",
+"key": "companyName",
+"label": "Company Name",
+"optional": True,
+"text": {
+"max_length": 200,
+"min_length": 1
+},
+"checkbox": { "label": "I agree to the [terms and conditions](https://example.com/terms)" }
+}
+],
+"custom_field": [
+{
+"type": "text",
+"key": "companyName",
+"label": "Company Name",
+"optional": True,
+"text": {
+"max_length": 200,
+"min_length": 1
+},
+"checkbox": { "label": "I agree to the [terms and conditions](https://example.com/terms)" }
+}
+],
+"abandoned_cart_recovery_enabled": True,
+"cancel_reason_email_enabled": True,
+"usage_prices": [
+{
+"unit_price": 0.002,
+"settlement_mode": "prepaid",
+"id": "price_abc123",
+"meter_id": "mtr_abc123",
+"meter_external_id": "api-calls",
+"free_allowance": 1000,
+"cap": 50000,
+"target_account": "per_unit",
+"target_account_name": "images",
+"trial_usage_mode": "free"
+}
+],
+"features": [
+{
+"type": "customerCredits",
+"description": "500 image credits",
+"customer_credits": {
+"amount": "100",
+"unit_label": "tokens",
+"bucket_name": "images",
+"requires_moderation": False,
+"resets_each_period": False
+},
+"id": "feat_abc123",
+"external_id": "pro-credits"
+}
+],
+"status": "active"
+}
+headers = {
+"x-api-key": "<api-key>",
+"Content-Type": "application/json"
+}
+response = requests.post(url, json=payload, headers=headers)
+print(response.text)
+const options = {
+method: 'POST',
+headers: {'x-api-key': '<api-key>', 'Content-Type': 'application/json'},
+body: JSON.stringify({
+name: '<string>',
+description: '<string>',
+image_url: 'https://picsum.photos/200/300',
+image_urls: ['https://picsum.photos/200/300', 'https://picsum.photos/200/301'],
+price: 400,
+currency: 'USD',
+billing_type: 'recurring',
+billing_period: 'every-month',
+recurring_interval: 'week',
+recurring_interval_count: 1,
+tax_mode: 'inclusive',
+business_net_pricing: false,
+tax_category: 'saas',
+pay_what_you_want: false,
+suggested_price: 1500,
+trial_period_days: 7,
+trial_price: 100,
+default_success_url: 'https://example.com/?status=successful',
+external_id: 'pro-monthly',
+metadata: {plan: 'pro'},
+custom_fields: [
+{
+type: 'text',
+key: 'companyName',
+label: 'Company Name',
+optional: true,
+text: {max_length: 200, min_length: 1},
+checkbox: {label: 'I agree to the [terms and conditions](https://example.com/terms)'}
+}
+],
+custom_field: [
+{
+type: 'text',
+key: 'companyName',
+label: 'Company Name',
+optional: true,
+text: {max_length: 200, min_length: 1},
+checkbox: {label: 'I agree to the [terms and conditions](https://example.com/terms)'}
+}
+],
+abandoned_cart_recovery_enabled: true,
+cancel_reason_email_enabled: true,
+usage_prices: [
+{
+unit_price: 0.002,
+settlement_mode: 'prepaid',
+id: 'price_abc123',
+meter_id: 'mtr_abc123',
+meter_external_id: 'api-calls',
+free_allowance: 1000,
+cap: 50000,
+target_account: 'per_unit',
+target_account_name: 'images',
+trial_usage_mode: 'free'
+}
+],
+features: [
+{
+type: 'customerCredits',
+description: '500 image credits',
+customer_credits: {
+amount: '100',
+unit_label: 'tokens',
+bucket_name: 'images',
+requires_moderation: false,
+resets_each_period: false
+},
+id: 'feat_abc123',
+external_id: 'pro-credits'
+}
+],
+status: 'active'
+})
+};
+fetch('https://api.creem.io/v1/products', options)
+.then(res => res.json())
+.then(res => console.log(res))
+.catch(err => console.error(err));
+<?php
+$curl = curl_init();
+curl_setopt_array($curl, [
+CURLOPT_URL => "https://api.creem.io/v1/products",
+CURLOPT_RETURNTRANSFER => true,
+CURLOPT_ENCODING => "",
+CURLOPT_MAXREDIRS => 10,
+CURLOPT_TIMEOUT => 30,
+CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+CURLOPT_CUSTOMREQUEST => "POST",
+CURLOPT_POSTFIELDS => json_encode([
+'name' => '<string>',
+'description' => '<string>',
+'image_url' => 'https://picsum.photos/200/300',
+'image_urls' => [
+'https://picsum.photos/200/300',
+'https://picsum.photos/200/301'
+],
+'price' => 400,
+'currency' => 'USD',
+'billing_type' => 'recurring',
+'billing_period' => 'every-month',
+'recurring_interval' => 'week',
+'recurring_interval_count' => 1,
+'tax_mode' => 'inclusive',
+'business_net_pricing' => false,
+'tax_category' => 'saas',
+'pay_what_you_want' => false,
+'suggested_price' => 1500,
+'trial_period_days' => 7,
+'trial_price' => 100,
+'default_success_url' => 'https://example.com/?status=successful',
+'external_id' => 'pro-monthly',
+'metadata' => [
+'plan' => 'pro'
+],
+'custom_fields' => [
+[
+'type' => 'text',
+'key' => 'companyName',
+'label' => 'Company Name',
+'optional' => true,
+'text' => [
+'max_length' => 200,
+'min_length' => 1
+],
+'checkbox' => [
+'label' => 'I agree to the [terms and conditions](https://example.com/terms)'
+]
+]
+],
+'custom_field' => [
+[
+'type' => 'text',
+'key' => 'companyName',
+'label' => 'Company Name',
+'optional' => true,
+'text' => [
+'max_length' => 200,
+'min_length' => 1
+],
+'checkbox' => [
+'label' => 'I agree to the [terms and conditions](https://example.com/terms)'
+]
+]
+],
+'abandoned_cart_recovery_enabled' => true,
+'cancel_reason_email_enabled' => true,
+'usage_prices' => [
+[
+'unit_price' => 0.002,
+'settlement_mode' => 'prepaid',
+'id' => 'price_abc123',
+'meter_id' => 'mtr_abc123',
+'meter_external_id' => 'api-calls',
+'free_allowance' => 1000,
+'cap' => 50000,
+'target_account' => 'per_unit',
+'target_account_name' => 'images',
+'trial_usage_mode' => 'free'
+]
+],
+'features' => [
+[
+'type' => 'customerCredits',
+'description' => '500 image credits',
+'customer_credits' => [
+'amount' => '100',
+'unit_label' => 'tokens',
+'bucket_name' => 'images',
+'requires_moderation' => false,
+'resets_each_period' => false
+],
+'id' => 'feat_abc123',
+'external_id' => 'pro-credits'
+]
+],
+'status' => 'active'
+]),
+CURLOPT_HTTPHEADER => [
+"Content-Type: application/json",
+"x-api-key: <api-key>"
+],
+]);
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+if ($err) {
+echo "cURL Error #:" . $err;
+} else {
+echo $response;
+}
+package main
+import (
+"fmt"
+"strings"
+"net/http"
+"io"
+)
+func main() {
+url := "https://api.creem.io/v1/products"
+payload := strings.NewReader("{\n \"name\": \"<string>\",\n \"description\": \"<string>\",\n \"image_url\": \"https://picsum.photos/200/300\",\n \"image_urls\": [\n \"https://picsum.photos/200/300\",\n \"https://picsum.photos/200/301\"\n ],\n \"price\": 400,\n \"currency\": \"USD\",\n \"billing_type\": \"recurring\",\n \"billing_period\": \"every-month\",\n \"recurring_interval\": \"week\",\n \"recurring_interval_count\": 1,\n \"tax_mode\": \"inclusive\",\n \"business_net_pricing\": false,\n \"tax_category\": \"saas\",\n \"pay_what_you_want\": false,\n \"suggested_price\": 1500,\n \"trial_period_days\": 7,\n \"trial_price\": 100,\n \"default_success_url\": \"https://example.com/?status=successful\",\n \"external_id\": \"pro-monthly\",\n \"metadata\": {\n \"plan\": \"pro\"\n },\n \"custom_fields\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"custom_field\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"abandoned_cart_recovery_enabled\": true,\n \"cancel_reason_email_enabled\": true,\n \"usage_prices\": [\n {\n \"unit_price\": 0.002,\n \"settlement_mode\": \"prepaid\",\n \"id\": \"price_abc123\",\n \"meter_id\": \"mtr_abc123\",\n \"meter_external_id\": \"api-calls\",\n \"free_allowance\": 1000,\n \"cap\": 50000,\n \"target_account\": \"per_unit\",\n \"target_account_name\": \"images\",\n \"trial_usage_mode\": \"free\"\n }\n ],\n \"features\": [\n {\n \"type\": \"customerCredits\",\n \"description\": \"500 image credits\",\n \"customer_credits\": {\n \"amount\": \"100\",\n \"unit_label\": \"tokens\",\n \"bucket_name\": \"images\",\n \"requires_moderation\": false,\n \"resets_each_period\": false\n },\n \"id\": \"feat_abc123\",\n \"external_id\": \"pro-credits\"\n }\n ],\n \"status\": \"active\"\n}")
+req, _ := http.NewRequest("POST", url, payload)
+req.Header.Add("x-api-key", "<api-key>")
+req.Header.Add("Content-Type", "application/json")
+res, _ := http.DefaultClient.Do(req)
+defer res.Body.Close()
+body, _ := io.ReadAll(res.Body)
+fmt.Println(string(body))
+}
+HttpResponse<String> response = Unirest.post("https://api.creem.io/v1/products")
+.header("x-api-key", "<api-key>")
+.header("Content-Type", "application/json")
+.body("{\n \"name\": \"<string>\",\n \"description\": \"<string>\",\n \"image_url\": \"https://picsum.photos/200/300\",\n \"image_urls\": [\n \"https://picsum.photos/200/300\",\n \"https://picsum.photos/200/301\"\n ],\n \"price\": 400,\n \"currency\": \"USD\",\n \"billing_type\": \"recurring\",\n \"billing_period\": \"every-month\",\n \"recurring_interval\": \"week\",\n \"recurring_interval_count\": 1,\n \"tax_mode\": \"inclusive\",\n \"business_net_pricing\": false,\n \"tax_category\": \"saas\",\n \"pay_what_you_want\": false,\n \"suggested_price\": 1500,\n \"trial_period_days\": 7,\n \"trial_price\": 100,\n \"default_success_url\": \"https://example.com/?status=successful\",\n \"external_id\": \"pro-monthly\",\n \"metadata\": {\n \"plan\": \"pro\"\n },\n \"custom_fields\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"custom_field\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"abandoned_cart_recovery_enabled\": true,\n \"cancel_reason_email_enabled\": true,\n \"usage_prices\": [\n {\n \"unit_price\": 0.002,\n \"settlement_mode\": \"prepaid\",\n \"id\": \"price_abc123\",\n \"meter_id\": \"mtr_abc123\",\n \"meter_external_id\": \"api-calls\",\n \"free_allowance\": 1000,\n \"cap\": 50000,\n \"target_account\": \"per_unit\",\n \"target_account_name\": \"images\",\n \"trial_usage_mode\": \"free\"\n }\n ],\n \"features\": [\n {\n \"type\": \"customerCredits\",\n \"description\": \"500 image credits\",\n \"customer_credits\": {\n \"amount\": \"100\",\n \"unit_label\": \"tokens\",\n \"bucket_name\": \"images\",\n \"requires_moderation\": false,\n \"resets_each_period\": false\n },\n \"id\": \"feat_abc123\",\n \"external_id\": \"pro-credits\"\n }\n ],\n \"status\": \"active\"\n}")
+.asString();
+require 'uri'
+require 'net/http'
+url = URI("https://api.creem.io/v1/products")
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+request = Net::HTTP::Post.new(url)
+request["x-api-key"] = '<api-key>'
+request["Content-Type"] = 'application/json'
+request.body = "{\n \"name\": \"<string>\",\n \"description\": \"<string>\",\n \"image_url\": \"https://picsum.photos/200/300\",\n \"image_urls\": [\n \"https://picsum.photos/200/300\",\n \"https://picsum.photos/200/301\"\n ],\n \"price\": 400,\n \"currency\": \"USD\",\n \"billing_type\": \"recurring\",\n \"billing_period\": \"every-month\",\n \"recurring_interval\": \"week\",\n \"recurring_interval_count\": 1,\n \"tax_mode\": \"inclusive\",\n \"business_net_pricing\": false,\n \"tax_category\": \"saas\",\n \"pay_what_you_want\": false,\n \"suggested_price\": 1500,\n \"trial_period_days\": 7,\n \"trial_price\": 100,\n \"default_success_url\": \"https://example.com/?status=successful\",\n \"external_id\": \"pro-monthly\",\n \"metadata\": {\n \"plan\": \"pro\"\n },\n \"custom_fields\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"custom_field\": [\n {\n \"type\": \"text\",\n \"key\": \"companyName\",\n \"label\": \"Company Name\",\n \"optional\": true,\n \"text\": {\n \"max_length\": 200,\n \"min_length\": 1\n },\n \"checkbox\": {\n \"label\": \"I agree to the [terms and conditions](https://example.com/terms)\"\n }\n }\n ],\n \"abandoned_cart_recovery_enabled\": true,\n \"cancel_reason_email_enabled\": true,\n \"usage_prices\": [\n {\n \"unit_price\": 0.002,\n \"settlement_mode\": \"prepaid\",\n \"id\": \"price_abc123\",\n \"meter_id\": \"mtr_abc123\",\n \"meter_external_id\": \"api-calls\",\n \"free_allowance\": 1000,\n \"cap\": 50000,\n \"target_account\": \"per_unit\",\n \"target_account_name\": \"images\",\n \"trial_usage_mode\": \"free\"\n }\n ],\n \"features\": [\n {\n \"type\": \"customerCredits\",\n \"description\": \"500 image credits\",\n \"customer_credits\": {\n \"amount\": \"100\",\n \"unit_label\": \"tokens\",\n \"bucket_name\": \"images\",\n \"requires_moderation\": false,\n \"resets_each_period\": false\n },\n \"id\": \"feat_abc123\",\n \"external_id\": \"pro-credits\"\n }\n ],\n \"status\": \"active\"\n}"
+response = http.request(request)
+puts response.read_body
+200
+{
+"id": "<string>",
+"mode": "test",
+"object": "<string>",
+"name": "<string>",
+"description": "This is a sample product description.",
+"price": 400,
+"currency": "USD",
+"billing_type": "recurring",
+"billing_period": "every-month",
+"status": "active",
+"tax_mode": "inclusive",
+"tax_category": "saas",
+"external_id": "pro-monthly",
+"metadata": {
+"plan": "pro"
+},
+"created_at": "",
+"updated_at": "",
+"write_result": {
+"result": "updated",
+"dry_run": false,
+"changes": [
+{
+"path": "price",
+"from": 2900,
+"to": 3900,
+"impact": {
+"total": 12,
+"by_status": {
+"active": 9,
+"trialing": 1,
+"past_due": 1,
+"scheduled_cancel": 0,
+"paused": 1,
+"unpaid": 0
+},
+"unsettled_postpaid_usage": 0,
+"auto_recharge_consents": 3
+}
+}
+],
+"warnings": [
+{
+"code": "usage_prices_shared",
+"path": "currency",
+"key": "<string>",
+"impact": {
+"total": 12,
+"by_status": {
+"active": 9,
+"trialing": 1,
+"past_due": 1,
+"scheduled_cancel": 0,
+"paused": 1,
+"unpaid": 0
+}
+}
+}
+],
+"price_version": {
+"created": true,
+"previous_price_id": "pprice_old",
+"new_price_id": "pprice_new",
+"subscriptions_on_older_prices": {
+"total": 12,
+"by_status": {
+"active": 9,
+"trialing": 1,
+"past_due": 1,
+"scheduled_cancel": 0,
+"paused": 1,
+"unpaid": 0
+}
+}
+}
+},
+"image_url": "https://example.com/image.jpg",
+"image_urls": [
+"https://example.com/image.jpg"
+],
+"features": [
+{
+"id": "feat_abc123",
+"type": "licenseKey",
+"description": "Access to premium course materials.",
+"external_id": "pro-credits",
+"customer_credits": {
+"amount": "100",
+"unit_label": "tokens",
+"bucket_name": "images",
+"requires_moderation": false,
+"resets_each_period": false
+},
+"license_key": {
+"activation_limit": 3,
+"expiry": {
+"interval": "year",
+"interval_count": 1
+}
+},
+"private_note": "Thanks for your purchase! Your access code is XYZ123.",
+"file": {
+"files": [
+{
+"id": "file_4dGTkmBdnTnU9vV3KZ2Hcz",
+"file_name": "ebook.pdf",
+"type": "application/pdf",
+"size": 1024000,
+"sha256": "n4bQgYhMfWWaL+qgxVrQFaO/TxsrC4Is0V1sFbDwCgg="
+}
+]
+}
+}
+],
+"usage_prices": [
+{
+"id": "price_abc123",
+"meter_id": "mtr_abc123",
+"unit_price": 0.002,
+"free_allowance": 1000,
+"settlement_mode": "prepaid",
+"target_account": "per_unit",
+"trial_usage_mode": "free",
+"cap": 50000,
+"target_account_name": "images"
+}
+],
+"recurring_interval": "month",
+"recurring_interval_count": 3,
+"trial_period_days": 7,
+"trial_price": 100,
+"pay_what_you_want": true,
+"suggested_price": 2500,
+"business_net_pricing": false,
+"product_url": "https://creem.io/product/prod_123123123123",
+"default_success_url": "https://example.com/?status=successful",
+"custom_fields": [
+{
+"type": "text",
+"key": "<string>",
+"label": "<string>",
+"optional": true,
+"text": {
+"max_length": 123,
+"minimum_length": 123,
+"value": "<string>"
+},
+"checkbox": {
+"label": "<string>",
+"value": true
+}
+}
+],
+"abandoned_cart_recovery_enabled": true,
+"cancel_reason_email_enabled": true
+}
+Authorizations
+x-api-key
+string
+header
+required
+API key for authentication. You can find your API key in the Creem dashboard under Settings > API Keys.
+Headers
+Idempotency-Key
+string
+Deprecated: send an external_id, which makes a retry an update of the product the first call created. Without an external_id, a retry with the same key returns the originally created product instead of creating a duplicate. With an external_id the header is ignored.
+If-None-Match
+string
+Send * to create only: when a product of the store already has the external_id, the call answers 412 (precondition_failed) and writes nothing. Only * is accepted on a request with an external_id; without one the header is ignored.
+If-Match
+string
+Write only while the product is unchanged: send the ETag a read or write of it returned, or * for any existing product. When it doesn't match, the call answers 412 (precondition_failed, details.etag the current ETag) and writes nothing. A weak tag (W/…) never matches. A dry run evaluates it the same way. Its target is the product that holds the external_id: * makes the call update-only, and a request without an external_id, or with one no product holds, answers 412 and creates nothing. Evaluated before If-None-Match.
+Query Parameters
+dry_run
+boolean
+Send true to preview the write: the request runs as it would and is rolled back, so nothing is written and nothing is triggered (no webhook, no event, and Idempotency-Key is neither read nor stored). The answer is the one the real call would give: the same status and errors, and the product with write_result.dry_run true. Ids generated for a new product, its features and usage prices, and write_result.price_version.new_price_id are never stored: a GET of them answers 404. A meter_external_id that names no meter is a reference_not_found warning (path, key) instead of a 400: on a create that usage price is left out of the answer, and on an update of an existing product the stored usage prices stay as they are. false or no parameter is a real call; any other value answers 400.
+Body
+application/json
+Product creation payload. name, description, price, currency and billing_type are required when creating a product; an update by external_id may leave them out.
+name
+string
+Name of the product. Required when creating a product.
+description
+string
+Description of the product. Required when creating a product.
+image_url
+string
+URL of the product image
+Example:
+"https://picsum.photos/200/300"
+image_urls
+string[]
+Ordered list of product image URLs (max 8). The first entry is the cover image; when provided it takes precedence over image_url.
+Example:
+[
+"https://picsum.photos/200/300",
+"https://picsum.photos/200/301"
+]
+price
+integer
+The price of the product in cents. Must be 0 (free product) or at least 100 (one whole unit of the currency). Required when creating a product.
+Example:
+400
+currency
+enum<string>
+Three-letter uppercase ISO 4217 currency code. Must be one of Creem's supported currencies.
+Available options:
+EUR,
+USD
+Example:
+"USD"
+billing_type
+enum<string>
+Billing method for the product: recurring subscription or onetime payment.
+Available options:
+recurring,
+onetime
+Example:
+"recurring"
+billing_period
+enum<string>
+Billing interval. Required when billing_type is recurring. Use a preset for the common cadences, or custom together with recurring_interval + recurring_interval_count for anything else (e.g. weekly).
+Available options:
+once,
+every-day,
+every-month,
+every-three-months,
+every-six-months,
+every-year,
+custom
+Example:
+"every-month"
+recurring_interval
+enum<string>
+Unit of a custom billing period. Required when billing_period is custom; must be omitted for preset billing periods.
+Available options:
+day,
+week,
+month,
+year
+Example:
+"week"
+recurring_interval_count
+integer
+Number of recurring_interval units per billing cycle. Required when billing_period is custom. Bounds: day 1–365, week 1–52, month 1–24, year 1–3.
+Example:
+1
+tax_mode
+enum<string>
+Specifies the tax calculation mode for the transaction. If set to "inclusive," the tax is included in the price. If set to "exclusive," the tax is added on top of the price.
+Available options:
+inclusive,
+exclusive
+Example:
+"inclusive"
+business_net_pricing
+boolean
+When true, business customers whose valid VAT ID triggers reverse charge pay the price excluding VAT instead of the tax-inclusive price. Only supported for tax-inclusive one-time products; the merchant gives up the VAT portion on those sales. Defaults to false.
+Example:
+false
+tax_category
+enum<string>
+Categorizes the type of product or service for tax purposes. This helps determine the applicable tax rules based on the nature of the item or service.
+Available options:
+saas,
+digital-goods-service,
+ebooks
+Example:
+"saas"
+pay_what_you_want
+boolean
+Enable pay-what-you-want pricing: the customer chooses the amount at checkout. The price field acts as the minimum the customer must pay. Only supported for one-time payment products.
+Example:
+false
+suggested_price
+integer
+Suggested amount in cents, pre-filled at checkout when pay_what_you_want is enabled. Must be greater than or equal to price (the minimum). Ignored when pay_what_you_want is disabled.
+Example:
+1500
+trial_period_days
+integer
+Length of the trial period in days. A whole number of days, at least 1. Only supported for recurring products. Omit for no trial.
+Example:
+7
+trial_price
+integer
+Amount charged at checkout to start the trial, instead of a free card verification. In cents (100 = $1.00). Requires a trial period and must be at least 100 and lower than price; only supported on standard-priced recurring products without pay-what-you-want. Omit (or send 0) for a free trial.
+Example:
+100
+default_success_url
+string
+The URL to which the user will be redirected after successfull payment.
+Example:
+"https://example.com/?status=successful"
+external_id
+string
+Your own key for this product, such as your SKU or internal product id. Creem never sets it. Unique per store, case-sensitive; 1 to 255 characters: letters, digits, _, -, . and :. With a key, this call creates the product when the key is new and updates the product that holds it otherwise, archived or not: only the fields you send change, each with the meaning PATCH /v1/products/{id} gives it, and a request that changes nothing answers write_result.result unchanged and writes nothing, so a retry after a timeout is safe. Send If-None-Match: * to create only: an existing key then answers 412 with code precondition_failed. Omit it for a product without a key; every call then creates a product.
+Example:
+"pro-monthly"
+metadata
+object
+Key-value pairs for your own use, for example { "plan": "pro" }. Values are strings or numbers.
+Example:
+{ "plan": "pro" }
+custom_fields
+object[]
+Collect additional information from your customer using custom fields during checkout.
+Show child attributes
+custom_field
+object[]
+deprecated
+DEPRECATED: Use custom_fields instead. Collect additional information from your customer using custom fields during checkout.
+Show child attributes
+abandoned_cart_recovery_enabled
+boolean
+Enable abandoned cart recovery for this product. Defaults to false when creating; when an external_id names an existing product, an omitted value leaves the setting unchanged.
+cancel_reason_email_enabled
+boolean
+Turn on the cancel reason email: a customer who cancels a subscription to this product is emailed asking why, and replies go to your store email. Subscription products only. Defaults to false when creating; when an external_id names an existing product, an omitted value leaves the setting unchanged.
+usage_prices
+object[]
+Metered charges billed on top of the base price, one per meter. Recurring products only. When an external_id names an existing product, the array is the complete set: a usage price matches a stored one by id, else by its meter (meter_id or meter_external_id); when id and the meter disagree, id wins and the usage price moves to the other meter, which is refused while subscriptions use it. A stored usage price the array leaves out is removed.
+Show child attributes
+features
+object[]
+Features granted by purchase: customerCredits (a credit grant into one of the customer credit buckets), licenseKey (a license key per purchased unit), custom (a private note) and file (files buyers download, named by the ids of confirmed uploads from POST /v1/files). A file id that is unknown, of another store, or of an upload that was never confirmed answers 400 with code reference_not_found; a file of the store that is not stored under its own product-file key answers 400 with code file_location_invalid. githubRepository features are managed in the dashboard: an entry of that type answers 400 with code feature_type_not_writable. When an external_id names an existing product, features works as on PATCH /v1/products/{id}: only the types the array contains are replaced, and an entry matches a stored feature by id, else by its external_id, else (a feature without either) the stored feature of its type that has no external_id either. To remove a feature, send { id, deleted: true } or { external_id, deleted: true } with an external_id that names the product, or use PATCH /v1/products/{id}. A create takes no id and no deletion.
+Option 1
+Option 2
+Option 3
+Option 4
+Show child attributes
+status
+enum<string>
+Lifecycle status of the product: active or archived.
+Available options:
+active,
+archived
+Example:
+"active"
+Response
+200
+application/json
+Successfully created or updated the product
+id
+string
+required
+Unique identifier for the object.
+mode
+enum<string>
+required
+String representing the environment.
+Available options:
+test,
+prod,
+sandbox
+object
+string
+required
+String representing the object's type. Objects of the same type share the same value.
+name
+string
+required
+The name of the product
+description
+string
+required
+A brief description of the product
+Example:
+"This is a sample product description."
+price
+number
+required
+The price of the product in cents. 1000 = $10.00
+Example:
+400
+currency
+string
+required
+Three-letter ISO currency code, in uppercase. Must be a supported currency.
+Example:
+"USD"
+billing_type
+enum<string>
+required
+Indicates the billing method for the customer. It can either be a recurring billing cycle or a onetime payment.
+Available options:
+recurring,
+onetime
+Example:
+"recurring"
+billing_period
+enum<string>
+required
+Billing period
+Available options:
+every-month,
+every-three-months,
+every-six-months,
+every-year,
+every-day,
+once,
+custom
+Example:
+"every-month"
+status
+enum<string>
+required
+Lifecycle status of the product: active or archived.
+Available options:
+active,
+archived
+Example:
+"active"
+tax_mode
+enum<string>
+required
+Specifies the tax calculation mode for the transaction. If set to "inclusive," the tax is included in the price. If set to "exclusive," the tax is added on top of the price.
+Available options:
+inclusive,
+exclusive
+Example:
+"inclusive"
+tax_category
+enum<string>
+required
+Categorizes the type of product or service for tax purposes. This helps determine the applicable tax rules based on the nature of the item or service.
+Available options:
+saas,
+digital-goods-service,
+ebooks
+Example:
+"saas"
+external_id
+string | null
+required
+Your own key for this product, such as your SKU or internal product id. Creem never sets it. Unique per store, case-sensitive; 1 to 255 characters: letters, digits, _, -, . and :. null when the product has no key.
+Example:
+"pro-monthly"
+metadata
+object | null
+required
+Key-value pairs for your own use, for example { "plan": "pro" }. Values are strings or numbers. null when the product has none.
+Example:
+{ "plan": "pro" }
+created_at
+string<date-time>
+required
+Creation date of the product
+Example:
+""
+updated_at
+string<date-time>
+required
+Last updated date of the product
+Example:
+""
+write_result
+object
+required
+What this write did and should tell you.
+Show child attributes
+image_url
+string
+URL of the product image. Only png as jpg are supported
+Example:
+"https://example.com/image.jpg"
+image_urls
+string[]
+Ordered list of product image URLs. The first entry is the cover image (mirrored in image_url).
+Example:
+["https://example.com/image.jpg"]
+features
+object[]
+Features of the product.
+Show child attributes
+usage_prices
+object[]
+Metered charges billed on top of the base price, one per meter. Present on recurring products that meter usage.
+Show child attributes
+recurring_interval
+string | null
+The unit of the recurring billing interval (day, week, month, or year). Together with recurring_interval_count this is authoritative for renewal timing — a billing_period of custom cannot be interpreted without it. For presets it is derived from the cadence (e.g. every-three-months → month). null for one-time products.
+Example:
+"month"
+recurring_interval_count
+integer | null
+The number of recurring_interval units per billing cycle (e.g. 3 with a month interval bills every three months). Together with recurring_interval this is authoritative for renewal timing. For presets it is derived from the cadence. null for one-time products.
+Example:
+3
+trial_period_days
+integer | null
+Length of the trial period in days. A whole number of days, at least 1. Only supported for recurring products. null when the product has no trial.
+Example:
+7
+trial_price
+integer | null
+Amount charged at checkout to start the trial, instead of a free card verification. In cents (100 = $1.00). Requires a trial period and must be at least 100 and lower than price; only supported on standard-priced recurring products without pay-what-you-want. null for a free trial and for products without a trial.
+Example:
+100
+pay_what_you_want
+boolean
+Whether buyers choose the amount they pay, at least price. One-time products only. Can be missing on a product embedded in another object.
+suggested_price
+number | null
+The amount in cents pre-filled at checkout while pay_what_you_want is true; null when there is none. Checkout ignores it while pay_what_you_want is false. Can be missing on a product embedded in another object.
+Example:
+2500
+business_net_pricing
+boolean
+When true, business customers whose valid VAT ID triggers reverse charge pay the price excluding VAT instead of the tax-inclusive price. Only supported for tax-inclusive one-time products; the merchant gives up the VAT portion on those sales. Defaults to false.
+Example:
+false
+product_url
+string
+The product page you can redirect your customers to for express checkout.
+Example:
+"https://creem.io/product/prod_123123123123"
+default_success_url
+string | null
+The URL to which the user will be redirected after successfull payment.
+Example:
+"https://example.com/?status=successful"
+custom_fields
+object[] | null
+Custom fields configured for the product. Collect additional information from your customer during checkout.
+Show child attributes
+abandoned_cart_recovery_enabled
+boolean
+Whether abandoned cart recovery is on for this product. Not included when the product is embedded in a checkout or subscription.
+cancel_reason_email_enabled
+boolean
+Whether the cancel reason email is on for this product: a customer who cancels a subscription to it is emailed asking why, and replies go to the merchant. Not included when the product is embedded in a checkout or subscription.

@@ -1,0 +1,23 @@
+The 201 response includes the session id, a ready-to-use checkoutUrls.webcheckoutUrl to redirect the buyer, calculated cart totals, and a checkoutStatus indicating whether the session is ready for checkout.
+📘
+No follow-up GET required
+Everything needed to launch the buyer into checkout — including the session ID — is returned directly in this response. Use checkoutUrls.webcheckoutUrl to redirect the buyer, or pass the id to your frontend integration.
+201
+Successfully created the session.
+400
+Bad request. Indicates missing required fields or invalid formatting.
+401
+Unauthorized. Access is restricted due to invalid authentication or location settings.
+Updated about 2 months ago
+Did this page help you?
+Yes
+No
+ShellNodeRubyPHPPython
+Loading…
+Click Try It! to start a request and see the response here! Or choose an example:
+application/json
+201400401
+Updated about 2 months ago
+Did this page help you?
+Yes
+No

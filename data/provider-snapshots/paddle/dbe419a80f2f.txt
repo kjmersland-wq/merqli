@@ -1,0 +1,193 @@
+Run
+Copy for LLMCopy
+Create a product
+Creates a new product.
+POST/products
+Creates a new product.
+Paddle does not upload product images to a CDN. For image_url, you should host images on an HTTPS server that's publicly accessible. We recommend using square images (1:1 ratio).
+If successful, your response includes a copy of the new product entity.
+Requires product.write permission.
+Request body
+namestringrequired
+Name of this product.
+Length: 1–200
+Pattern: .*\S.*
+descriptionstring | null
+Short description for this product.
+Max length: 2048
+typestring
+Default: standard
+Type of item. Standard items are considered part of your catalog and are shown in the Paddle dashboard. If omitted, defaults to standard.
+Values
+custom
+Non-catalog item. Typically created for a specific transaction or subscription. Not returned when listing or shown in the Paddle dashboard.
+standard
+Standard item. Can be considered part of your catalog and reused across transactions and subscriptions easily.
+tax_categorystringrequired
+Tax category for this product. Used for charging the correct rate of tax. Selected tax category must be enabled on your Paddle account.
+Values
+digital-goods
+Non-customizable digital files or media (not software) acquired with an up front payment that can be accessed without any physical product being delivered.
+ebooks
+Digital books and educational material which is sold with permanent rights for use by the customer.
+implementation-services
+Remote configuration, set-up, and integrating software on behalf of a customer.
+professional-services
+Services that involve the application of your expertise and specialized knowledge of a software product.
+saas
+Products that allow users to connect to and use online or cloud-based applications over the Internet.
++ Show all values− Hide values
+software-programming-services
+Services that can be used to customize and white label software products.
+standard
+Software products that are pre-written and can be downloaded and installed onto a local device.
+training-services
+Training and education services related to software products.
+website-hosting
+Cloud storage service for personal or corporate information, assets, or intellectual property.
+image_url
+Image for this product. Included in the checkout and on some customer documents.
+Image Url
+A URL to an image.
+nullEmpty String
+custom_dataobject | null
+Example: {"customer_reference_id":"abcd1234"}
+Your own structured key-value data.
+Response (201)
+dataobjectrequired
+Represents a product entity.
+idstringrequired
+Example: pro_01gsz97mq9pa4fkyy0wqenepkz
+Unique Paddle ID for this product, prefixed with pro_.
+Pattern: ^pro_[a-z\d]{26}$
+namestringrequired
+Name of this product.
+Length: 1–200
+descriptionstring | nullrequired
+Short description for this product.
+Max length: 2048
+typestringrequired
+Default: standard
+Type of item. Standard items are considered part of your catalog and are shown in the Paddle dashboard.
+Values
+custom
+Non-catalog item. Typically created for a specific transaction or subscription. Not returned when listing or shown in the Paddle dashboard.
+standard
+Standard item. Can be considered part of your catalog and reused across transactions and subscriptions easily.
+tax_categorystringrequired
+Tax category for this product. Used for charging the correct rate of tax. Selected tax category must be enabled on your Paddle account.
+Values
+digital-goods
+Non-customizable digital files or media (not software) acquired with an up front payment that can be accessed without any physical product being delivered.
+ebooks
+Digital books and educational material which is sold with permanent rights for use by the customer.
+implementation-services
+Remote configuration, set-up, and integrating software on behalf of a customer.
+professional-services
+Services that involve the application of your expertise and specialized knowledge of a software product.
+saas
+Products that allow users to connect to and use online or cloud-based applications over the Internet.
++ Show all values− Hide values
+software-programming-services
+Services that can be used to customize and white label software products.
+standard
+Software products that are pre-written and can be downloaded and installed onto a local device.
+training-services
+Training and education services related to software products.
+website-hosting
+Cloud storage service for personal or corporate information, assets, or intellectual property.
+image_urlrequired
+Image for this product. Included in the checkout and on some customer documents.
+Image Url
+A URL to an image.
+nullEmpty String
+custom_dataobject | nullrequired
+Example: {"customer_reference_id":"abcd1234"}
+Your own structured key-value data.
+statusstringrequired
+Default: active
+Whether this entity can be used in Paddle.
+Values
+active
+Entity is active and can be used.
+archived
+Entity is archived, so can't be used.
+import_metaobject | nullrequired
+Import information for this entity. null if this entity is not imported.
+external_idstring | null
+Example: 9b95b0b8-e10f-441a-862e-1936a6d818ab
+Reference or identifier for this entity from the provider where it was imported from.
+Length: 1–200
+imported_fromstringrequired
+Example: paddle_classic
+Name of the platform or provider where this entity was imported from.
+Length: 1–200
+created_atstring (date-time)required
+Example:
+RFC 3339 datetime string of when this entity was created. Set automatically by Paddle.
+updated_atstring (date-time)required
+Example:
+RFC 3339 datetime string of when this entity was updated. Set automatically by Paddle.
+metaobjectrequired
+Information about this response.
+request_idstringrequired
+Example: b15ec92e-8688-40d4-a04d-f44cbec93355
+Unique ID for the request relating to this response. Provide this when contacting Paddle support about a specific request.
+RequestResponse
+Request
+{
+"name": "AeroEdit Student",
+"tax_category": "standard",
+"description": "Essential tools for student pilots to manage flight logs, analyze performance, and plan routes, and ensure compliance. Valid student pilot certificate from the FAA required.",
+"image_url": "https://paddle.s3.amazonaws.com/user/165798/bT1XUOJAQhOUxGs83cbk_pro.png",
+"custom_data": {
+"features": {
+"aircraft_performance": true,
+"compliance_monitoring": false,
+"flight_log_management": true,
+"payment_by_invoice": false,
+"route_planning": true,
+"sso": false
+},
+"suggested_addons": [
+"pro_01h1vjes1y163xfj1rh1tkfb65",
+"pro_01gsz97mq9pa4fkyy0wqenepkz"
+],
+"upgrade_description": null
+}
+}
+Response
+{
+"data": {
+"id": "pro_01htz88xpr0mm7b3ta2pjkr7w2",
+"name": "AeroEdit Student",
+"tax_category": "standard",
+"type": "standard",
+"description": "Essential tools for student pilots to manage flight logs, analyze performance, and plan routes, and ensure compliance. Valid student pilot certificate from the FAA required.",
+"image_url": "https://paddle.s3.amazonaws.com/user/165798/bT1XUOJAQhOUxGs83cbk_pro.png",
+"custom_data": {
+"features": {
+"aircraft_performance": true,
+"compliance_monitoring": false,
+"flight_log_management": true,
+"payment_by_invoice": false,
+"route_planning": true,
+"sso": false
+},
+"suggested_addons": [
+"pro_01h1vjes1y163xfj1rh1tkfb65",
+"pro_01gsz97mq9pa4fkyy0wqenepkz"
+],
+"upgrade_description": null
+},
+"status": "active",
+"import_meta": null,
+"created_at": "",
+"updated_at": ""
+},
+"meta": {
+"request_id": "cf40234b-e140-44d1-a83f-7bbdedd88589"
+}
+}
+Was this page helpful?
+Yes, helpfulNo, not helpfulI have feedback

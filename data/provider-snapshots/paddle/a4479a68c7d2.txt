@@ -1,0 +1,76 @@
+Copy for LLMCopy
+Sandbox
+Build and test your Paddle integration in a risk-free environment with separate data and no real payments.
+AI summary
+Sandbox is a separate Paddle environment with its own accounts, credentials, and data where developers build and test their integration without real payments or effects on live data.
+•Create a separate sandbox account even if you already have a live account, then generate sandbox API keys and client-side tokens there. Sandbox API keys contain _sdbx and client-side tokens are prefixed with test_.
+•Point your integration at https://sandbox-api.paddle.com during development and staging, and use environment variables to switch to https://api.paddle.com for live. Mixing sandbox and live credentials returns a forbidden error.
+•Use test cards such as 4242 4242 4242 4242 (no 3DS) or 4000 0038 0000 0446 (3DS) for checkouts. Sandbox emails only reach addresses on your account's domain, and other addresses are forwarded to your main account email.
+How do I create a sandbox account in Paddle?What are the differences between sandbox and live environments in Paddle?Which test card numbers can I use to simulate payments in sandbox?
+Sandbox is a separate Paddle environment for building and testing your integration without affecting real data or accepting real payments.
+Create a sandbox account in addition to your live account, then point your integration at sandbox during development and staging.
+Types of Paddle accounts
+Paddle has two types of account:
+Sandbox accounts for building and testing integrations.
+Live accounts for accepting real payments.
+Sandbox and live accounts have the same features and APIs but separate datasets, credentials, and dashboards. API keys, client-side tokens, notification destinations, products, prices, and customers aren't shared between accounts.
+We recommend using sandbox whenever you want to test without impacting real data or accepting real payments, including in local development and staging. Use environment variables to switch between sandbox and live.
+Create a sandbox account
+Sandbox accounts are separate from live accounts. You need to create a sandbox account even if you already have a live account.
+Go to the sandbox signup page.
+Enter your personal and business details.
+Click Continue to create your account.
+Authenticate with sandbox
+Sandbox and live accounts use different credentials. Generate them in each account separately.
+CredentialSandbox identifier
+API keyContains _sdbx.
+Client-side tokenPrefixed with test_.
+Using a sandbox credential against the live API (or vice versa) returns a forbidden error.
+For SDK-specific setup, including how to use a sandbox account in code, see the relevant library page. For Paddle.js, see include and initialize Paddle.js.
+API base URLs
+EnvironmentBase URL
+Livehttps://api.paddle.com
+Sandboxhttps://sandbox-api.paddle.com
+Go live
+When you've tested your integration, work through the go-live checklist to move to a live account. You'll swap credentials, recreate catalog and notification data in your live account, and switch base URLs.
+Differences between sandbox and live
+Core functionality is the same in both accounts. A handful of differences make sandbox safer and faster to work against.
+AreaSandboxLive
+Website approvalNo approval required.Approval required.
+Default payment linkAny domain, no approval needed.Verified, approved domain.
+Card paymentsTest cards only, no real money.Real cards, real money.
+Checkout appearance'Test Mode' watermark.No watermark.
+Hosted checkoutsNo approval required.Approval required.
+Adjustment approvalsRefunds auto-approved every 10 minutes.Paddle approval needed for most refunds.
+Payouts and statementsNo payouts or monthly statements.Monthly payouts and statements.
+Webhook retries3 attempts in about 2 minutes.Up to 60 attempts in about 2 days.
+Email deliverySent to your account's domain; others forwarded to your main email.Sent to the customer's email or the email provided.
+Paddle RetainCancellation Flows only.Available.
+Test cards
+Sandbox accounts reject real card numbers. Use these test cards to complete checkouts:
+Card typeCard number
+Valid Visa debit card4000 0566 5566 5556
+Valid card without 3DS4242 4242 4242 4242
+Valid card with 3DS4000 0038 0000 0446
+Declined card4000 0000 0000 0002
+Initial success, subsequent decline4000 0027 6000 3184
+Enter any cardholder name and a valid expiry date in the future.
+Test cards don't work in live accounts, and live cards don't work in sandbox.
+Email delivery in sandbox
+Paddle sends emails to customers when they make a purchase and when subscription lifecycle events occur, like subscription renewals or cancellations. These emails are required for compliance reasons.
+Sandbox emails are only sent to email addresses that match your account's registered domain. Emails to other addresses are forwarded to the main address on your account.
+For example, if your account's registered email is team@aeroedit.com:
+EmailSent toReason
+team@aeroedit.comteam@aeroedit.comMatches your main address.
+sam@aeroedit.comsam@aeroedit.comSame domain as your main address.
+jo@example.comteam@aeroedit.comForwarded because the domain doesn't match.
+Free email addresses like gmail.com or hotmail.com always forward to your main address, regardless of the local part.
+Webhook retries
+Sandbox makes 3 attempts in total to deliver a webhook, all within about two minutes. Live makes up to 60 attempts in total over about two days. Make sure your notification endpoint returns a 2xx response within 5 seconds, see Respond to webhooks.
+Adjustments and refunds
+Sandbox auto-approves refund adjustments every 10 minutes so you can test the full flow end to end. In live accounts, most refunds require Paddle approval.
+Paddle Retain
+Cancellation Flows work on sandbox accounts. You can create and preview flows in the Paddle dashboard, then cancel a subscription in the customer portal to test a flow end to end.
+Payment Recovery and Term Optimization only work with live accounts. You can't set them up on a sandbox account, but you can simulate their frontend interventions.
+Was this page helpful?
+Yes, helpfulNo, not helpfulI have feedback

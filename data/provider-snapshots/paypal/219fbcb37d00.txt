@@ -1,0 +1,421 @@
+On this page
+Integrate subscriptions
+Discover how to integrate PayPal subscriptions for recurring billing. Set up and manage subscription payments with PayPal's subscription API.
+Last updated: October 14, 2026
+JavaScript SDK v5
+Copy for LLM
+View as Markdown
+Copy / Export
+Copy for LLM
+View as Markdown
+Integrate subscriptions to bill customers at regular intervals.
+Know before you code
+You need the following to use this integration:
+This integration is available to select partners only.
+Complete Onboarding.
+Follow the instructions in Get started to get your access token.
+You'll need your build notation (BN) code. If you don't have it, contact your PayPal account manager.
+Indian Rupees (INR) are not supported in subscriptions.
+Onboard sellers
+Read the guide
+You'll need both client side and server side tools
+This client-side and server-side integration uses the following:
+Catalog Products REST API: Creates goods or services for customers to subscribe to.
+Subscriptions REST API: Creates a recurring payment plan.
+PayPal JavaScript SDK: Creates a payment button.
+Explore PayPal APIs with Postman
+Use Postman to explore and test PayPal APIs. Learn more in our Postman guide
+1. Generate PayPal-Auth-Assertion header
+Pass the PayPal-Auth-Assertion header with the standard Content-Type, Authorization, and PayPal-Request-IDheaders. The value of the PayPal-Auth-Assertion header can be generated as follows:
+// client-side JavaScript
+function encodeObjectToBase64(object) {
+const objectString = JSON.stringify(object);
+return window.btoa(objectString);
+}
+const clientId = "CLIENT-ID";
+const sellerPayerId = "SELLER-PAYER-ID"; // preferred
+// const sellerEmail = "SELLER-ACCOUNT-EMAIL"; // use instead of payer-id if required
+const header = {
+alg: "none"
+};
+const encodedHeader = encodeObjectToBase64(header);
+const payload = {
+iss: clientId,
+payer_id: sellerPayerId
+// email: sellerEmail
+};
+const encodedPayload = encodeObjectToBase64(payload);
+const jwt =`${encodedHeader}.${encodedPayload}.`; // json web token
+console.log(`Paypal-Auth-Assertion=${jwt}`);
+Note: The token contains two period (.) characters, which are required according to the JSON web token structure.
+Modify the code
+Use the client ID of the platform or marketplace from the PayPal Developer dashboard for clientID.
+The sellerPayerId is the payer ID of the receiving seller's PayPal account. You can also use email instead of payer_idand supply the email address of the seller's PayPal account.
+Example functions to generate the PayPal-Auth-Assertion header in other programming environments:
+Node.js
+// Node.js
+function encodeObjectToBase64(object) {
+const objectString = JSON.stringify(object);
+return Buffer
+.from(objectString)
+.toString("base64");
+}
+const clientId = "CLIENT-ID";
+const sellerPayerId = "SELLER-PAYER-ID"; // preferred
+// const sellerEmail = "SELLER-ACCOUNT-EMAIL"; // use instead if payer-id unknown\n
+const header = {
+alg: "none"
+};
+const encodedHeader = encodeObjectToBase64(header);
+const payload = {
+iss: clientId,
+payer_id: sellerPayerId
+// email: sellerEmail
+};
+const encodedPayload = encodeObjectToBase64(payload);
+const jwt = `${encodedHeader}.${encodedPayload}.`; // json web token
+console.log(`Paypal-Auth-Assertion=${jwt}`);
+Java
+// Java
+import org.apache.commons.codec.binary.Base64;
+public class Base64Encode {
+public static void main(String[] args) {
+String clientId = "CLIENT-ID";
+String sellerPayerId = "SELLER-PAYER-ID"; // preferred
+// String sellerEmail = "SELLER-ACCOUNT-EMAIL"; // use instead if payer-id unknown\n
+String header = "{\\"alg\\":\\"none\\"}";
+String payload =
+"{\\"iss\\":\\"" + clientId + "\\",\\"payer_id\\":\\"" + sellerPayerId + "\\"}";
+// "{\"iss\":\"" + clientId + "\",\"email\":\"" + sellerEmail + "\"}";\n
+byte[] encodedHeader = Base64.encodeBase64(header.getBytes());
+byte[] encodedPayload = Base64.encodeBase64(payload.getBytes());\n
+String jwt = new String(encodedHeader) +
+"." +
+new String(encodedPayload) +
+"."; // json web token
+System.out.println("Paypal-Auth-Assertion=" + jwt);
+}
+}
+For more information about request headers, see HTTP request headers.
+2. Create product
+To create a product for your subscription plan, copy and modify the following code:
+Sample request
+API endpoint used: Create product
+curl -v -X POST https://api-m.sandbox.paypal.com/v1/catalogs/products -H "Content-Type: application/json" -H "Authorization: Bearer ACCESS-TOKEN" -H "PayPal- -H "PayPal-Auth-Assertion: AUTH-ASSERTION" -d '{
+"name": "Video Streaming Service",
+"description": "A video streaming service",
+"type": "SERVICE",
+"category": "SOFTWARE",
+"image_url": "https://example.com/streaming.jpg",
+"home_url": "https://example.com/home"
+}'
+Modify the code
+After you copy the code in the sample request, modify the following:
+Change ACCESS-TOKEN to your access token.
+Replace REQUEST-ID with a unique ID that you generate. This ID helps prevent duplicate requests if the API call is disrupted.
+Change the AUTH-ASSERTION header to your JSON Web Token (JWT) assertion that identifies your seller. For more information on how to create a JWT, see PayPal-Auth-Assertion.
+Optional: Change parameters such as the name and description to represent your product.
+Step result
+A successful request results in the following:
+The HTTP status code 201 Created.
+A JSON response body that contains an id for the product. Use this ID to complete other actions through the REST API, such as creating a subscription plan.
+Sample response
+{
+"id": "PROD-5FD60555F23244316",
+"name": "Video Streaming Service",
+"description": "A video streaming service",
+"create_time": "",
+"links": [
+{
+"href": "https://api-m.sandbox.paypal.com/v1/catalogs/products/PROD-5FD60555F23244316",
+"rel": "self",
+"method": "GET"
+},
+{
+"href": "https://api-m.sandbox.paypal.com/v1/catalogs/products/PROD-5FD60555F23244316",
+"rel": "edit",
+"method": "PATCH"
+}
+]
+}
+3. Create subscription plan
+The following sample request is an example of a subscription plan. Modify the code to fit your subscription model.
+Review the following topics to help understand how to modify the code for your use case:
+Customize subscriptions
+Create plan REST API endpoint
+Sample request
+This sample request creates a subscription plan that:
+Has a 1-month free trial and continues as a 12-month, fixed-price subscription
+Includes a $10 USD setup fee
+Bills any outstanding balance at the next billing cycle
+Allows the subscription to continue if the initial payment for the setup fails
+Suspends the subscription after 3 consecutive payment failures
+Includes a 10% tax in the billing amount
+Important: Only one currency_code is allowed per subscription plan. Make a new subscription plan to offer a subscription in another currency.
+API endpoint used: Create plan
+curl -v -k -X POST https://api-m.sandbox.paypal.com/v1/billing/plans -H "Accept: application/json" -H "Authorization: Bearer <Access-Token>" -H "PayPal- -H "PayPal-Auth-Assertion: eyJhbGciOiJub25lIn0.eyJpc3MiOiJjbGllbnRfaWQiLCJlbWFpbCI6Im15LWVtYWlsQGV4YW1wbGUuY29tIn0." -d '{
+"product_id": "PROD-5FD60555F23244316",
+"name": "Basic Plan",
+"description": "Basic plan",
+"billing_cycles": [
+{
+"frequency": {
+"interval_unit": "MONTH",
+"interval_count": 1
+},
+"tenure_type": "TRIAL",
+"sequence": 1,
+"total_cycles": 1
+},
+{
+"frequency": {
+"interval_unit": "MONTH",
+"interval_count": 1
+},
+"tenure_type": "REGULAR",
+"sequence": 2,
+"total_cycles": 12,
+"pricing_scheme": {
+"fixed_price": {
+"value": "10",
+"currency_code": "USD"
+}
+}
+}
+],
+"payment_preferences": {
+"auto_bill_outstanding": true,
+"setup_fee": {
+"value": "10",
+"currency_code": "USD"
+},
+"setup_fee_failure_action": "CONTINUE",
+"payment_failure_threshold": 3
+},
+"taxes": {
+"percentage": "10",
+"inclusive": false
+}
+}'
+Modify the code
+After you copy the code in the sample request, modify the following:
+Change ACCESS-TOKEN to your access token.
+Replace REQUEST-ID with a unique ID that you generate. This ID helps prevent duplicate requests if the API call is disrupted.
+Change the AUTH-ASSERTION header to your JSON Web Token (JWT) assertion that identifies your seller. For more information on how to create a JWT, see PayPal-Auth-Assertion.
+Change the value of the product_id parameter to the ID returned when you created the product.
+(Optional) Change or add parameters in the Create plan request body to create a plan that meets your business needs. Some examples:
+Fixed pricing plans
+User or seat-based pricing plans
+Free or discounted trials
+Step result
+A successful request results in the following:
+The HTTP status code 201 Created.
+A JSON response body containing an id for the subscription plan. Use the subscription plan ID to complete other actions through the REST API, such as editing or deactivating the plan.
+A subscription plan in the seller's PayPal account in the On status.
+Sample response
+To see how the result of this API call looks in the seller's account, use your sandbox business account credentials to log in to https://www.sandbox.paypal.com/billing/plans. The subscription plan reflects the plan nu
+{
+"id": "P-17M15335A8501272JLXLLNKI",
+"product_id": "PROD-5FD60555F23244316",
+"name": "Basic Plan",
+"status": "ACTIVE",
+"description": "Basic plan",
+"create_time": "",
+"links": [
+{
+"href": "https://api-m.sandbox.paypal.com/v1/billing/plans/P-17M15335A8501272JLXLLNKI",
+"rel": "self",
+"method": "GET"
+},
+{
+"href": "https://api-m.sandbox.paypal.com/v1/billing/plans/P-17M15335A8501272JLXLLNKI",
+"rel": "edit",
+"method": "PATCH"
+},
+{
+"href": "https://api-m.sandbox.paypal.com/v1/billing/plans/P-17M15335A8501272JLXLLNKI/deactivate",
+"rel": "self",
+"method": "POST"
+}
+]
+}
+4. Create subscription
+Create a subscription for your plan.
+API endpoint used: Create subscription
+curl -v -X POST https://api-m.sandbox.paypal.com/v1/billing/subscriptions \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer <Access-Token>" \
+-H "PayPal-Partner-Attribution-Id: Example_Marketplace" \
+-H "PayPal- \
+-H "PayPal-Auth-Assertion: eyJhbGciOiJub25lIn0.eyJpc3MiOiJjbGllbnRfaWQiLCJlbWFpbCI6Im15LWVtYWlsQGV4YW1wbGUuY29tIn0." \
+-d '{
+"plan_id": "P-17M15335A8501272JLXLLNKI",
+"start_time": "",
+"quantity": "20",
+"shipping_amount": {
+"currency_code": "USD",
+"value": "10.00"
+},
+"subscriber": {
+"name": {
+"given_name": "John",
+"surname": "Doe"
+},
+"email_address": "[email protected]",
+"shipping_address": {
+"name": {
+"full_name": "John Doe"
+},
+"address": {
+"address_line_1": "2211 N First Street",
+"address_line_2": "Building 17",
+"admin_area_2": "San Jose",
+"admin_area_1": "CA",
+"postal_code": "95131",
+"country_code": "US"
+}
+}
+},
+"application_context": {
+"brand_name": "example-retail",
+"locale": "en-US",
+"shipping_preference": "SET_PROVIDED_ADDRESS",
+"user_action": "SUBSCRIBE_NOW",
+"payment_method": {
+"payer_selected": "PAYPAL",
+"payee_preferred": "IMMEDIATE_PAYMENT_REQUIRED"
+},
+"return_url": "https://example.com/returnUrl",
+"cancel_url": "https://example.com/cancelUrl"
+}
+}'
+Modify the code
+After you copy the code in the sample request, modify the following:
+Change Access-Token to your access token.
+Replace the value for the PayPal-Partner-Attribution-Id to your BN code.
+Replace the sample ID for PayPal-Request-Id with a unique ID you generate. This ID helps prevent creating duplicate products in the event that the API call is disrupted. See also: API Idempotency.
+Replace the PayPal-Auth-Assertion header with your own JSON Web Token (JWT) assertion that identifies your seller. For more information on how to create a JWT, see PayPal-Auth-Assertion.
+Determine the value for subscriber/shipping_address:
+If you don't need to ship your services, set application_context/shipping_preference to NO_SHIPPING. This hides shipping information fields on the PayPal Review page.
+If the buyer entered a shipping address on the seller's site, pass the shipping address to PayPal here.
+If the buyer didn't enter a shipping address on the seller's site, you can edit the shipping address on the PayPal Review page. Leave application_context/shipping preference blank or set it to GET_FROM_FILE.
+(Optional) Use the application_context/user_action field to automatically activate subscriptions. Set the field to SUBSCRIBE_NOW or send it empty. The default value is SUBSCRIBE_NOW. Otherwise, you need to make a POST v1/billing/subscriptions/{ID}/activate call to activate the subscription.
+Sample response
+{
+"id": "I-BW452GLLEP1G",
+"status": "APPROVAL_PENDING",
+"status_update_time": "",
+"plan_id": "P-17M15335A8501272JLXLLNKI",
+"start_time": "",
+"quantity": "20",
+"shipping_amount": {
+"currency_code": "USD",
+"value": "10.00"
+},
+"subscriber": {
+"name": {
+"given_name": "John",
+"surname": "Doe"
+},
+"email_address": "[email protected]",
+"payer_id": "2J6QB8YJQSJRJ",
+"shipping_address": {
+"name": {
+"full_name": "John Doe"
+},
+"address": {
+"address_line_1": "2211 N First Street",
+"address_line_2": "Building 17",
+"admin_area_2": "San Jose",
+"admin_area_1": "CA",
+"postal_code": "95131",
+"country_code": "US"
+}
+}
+},
+"create_time": "",
+"links": [
+{
+"href": "https://www.paypal.com/webapps/billing/subscriptions?ba_token=BA-2M539689T3856352J",
+"rel": "approve",
+"method": "GET"
+},
+{
+"href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G",
+"rel": "edit",
+"method": "PATCH"
+},
+{
+"href": "https://api-m.paypal.com/v1/billing/subscriptions/I-BW452GLLEP1G",
+"rel": "self",
+"method": "GET"
+}
+]
+}
+Step result
+A return status code of HTTP 201 Created.
+A JSON response body that contains an ID for the subscription. You can use this ID to complete other actions through the REST API, such as updating the subscription.
+Save the Subscription ID returned in the id field of the API response.
+(Optional) Change or add other parameters to customize the subscription plan. Refer to Capabilities to learn more about how you can customize the plan.
+5. Create button
+To start a subscription from your website, add the PayPal JavaScript SDK code and modify it. This code adds buttons to your website so your buyers can use PayPal or a debit or credit card.
+Add and modify the code
+Copy and paste this code into webpage to create the buttons. When your buyer selects a button, they are directed to PayPal to complete subscription agreement and payment.
+<!DOCTYPE html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Ensures optimal rendering on mobile devices. -->
+</head>
+<body>
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&vault=true&intent=subscription">
+</script> // Add your client_id
+<div id="paypal-button-container"></div>
+<script>
+paypal.Buttons({
+createSubscription: function(data, actions) {
+return actions.subscription.create({
+'plan_id': 'YOUR_PLAN_ID' // Creates the subscription
+});
+},
+onApprove: function(data, actions) {
+alert('You have successfully subscribed to ' + data.subscriptionID); // Optional message given to subscriber
+}
+}).render('#paypal-button-container'); // Renders the PayPal button
+</script>
+</body>
+</html>
+Modify the code as follows:
+Change YOUR_CLIENT_ID to your client ID.
+Change YOUR_PLAN_ID to the plan ID returned from the Create Plan API call.
+Load the webpage to see the payment buttons:
+Tip: To render more than one button on a single webpage, see Multiple subscribe buttons for your website.
+6. Test flow
+Test a transaction to see the subscription created in the merchant account:
+Test the transaction as a buyer
+Select the PayPal button on the page.
+Use the sandbox personal login information from the Developer Dashboard to log in and simulate the buyer making a purchase.
+In the Checkout window, make a note of the purchase amount in the upper right corner. USD is the default currency. You can customize the JavaScript SDK by adding a different currency code
+Availability: The JavaScript SDK onShippingChange, onShippingAddressChange, and onShippingOptionsChange functions are not compatible with Subscriptions.
+Select the arrow next to the purchase amount to view the subscription details:
+Select the test credit card as the payment method and select Continue.
+Select Agree & Subscribe to agree to the terms of the subscription.
+Confirm the movement of funds from the buyer account
+Use the sandbox personal account you used to complete the purchase to log in to https://www.sandbox.paypal.com/myaccount/autopay/connect/.
+Confirm the subscription appears in the active automatic payment list. Select the active automatic payment to see the details of the subscription.
+Log out of the account.
+Confirm the movement of funds to the merchant account
+Use the sandbox business account information from the Developer Dashboard to log in tohttps://www.sandbox.paypal.com/billing/subscriptions.
+Confirm the subscription made by the test buyer appears on the Subscriptions tab. Select the subscription to see the details of the subscription.
+Log out of the account.
+Next steps & customizations
+Customize your subscription integration
+Use the Subscriptions API capabilities to customize your integrations.
+Test and go live with your subscription integration
+You can run negative tests on your integration to manage the responses you give to your customers.
+Go live
+See also
+Catalog Products REST API and Subscriptions REST API - Use these APIs to add actions to your integration, such as updating the product description, editing the plan or subscription, deactivating the plan or subscription, and more.
+Subscriptions webhook events - Use webhooks to handle tasks triggered by subscription actions.
+Overview
+Previous Page
+Customize subscriptions
+Learn how to model and customize subscriptions using PayPal's tools and features to improve your subscription management and user experience.

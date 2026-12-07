@@ -1,0 +1,66 @@
+{
+ "https://developer.fastspring.com/docs/activate-your-store": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "2809ae607e65d7885c3bc0c4eb81ee19975dc4e3ae4ae9857d68e426e0539501",
+  "text_file": "362f00380c89.txt",
+  "unwatchable": false
+ },
+ "https://developer.fastspring.com/docs/payout-portal-overview": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "8bc83a01515f5d08c0cbd52b7e362dd80d3d9fdd50b9433a4cbfe2bd4adfec4b",
+  "text_file": "4b5830dee184.txt",
+  "unwatchable": false
+ },
+ "https://developer.fastspring.com/docs/tax-information-reporting": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "a2a9c3c65091a8e40ffcfae6132a77a9f1ab77c33c3c2d16a19afd672ea79746",
+  "text_file": "39d9b14c75c5.txt",
+  "unwatchable": false
+ },
+ "https://developer.fastspring.com/docs/test-orders": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "50fb11c0de61ea133dfe6a8744a686bf407439b86cdb6c7f276619fb38f62453",
+  "text_file": "e0b0a8c929ef.txt",
+  "unwatchable": false
+ },
+ "https://developer.fastspring.com/reference/api-overview": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "189bc8896fcfcf18b08f17e2282cbb1500bd8d32d5577f59cb732c3dd9804dcc",
+  "text_file": "c7641af20316.txt",
+  "unwatchable": false
+ },
+ "https://developer.fastspring.com/reference/createsession": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "1ed7cf3540da611c6475e44b6f911a8bb8666acf139385b9759f301c106c2976",
+  "text_file": "5eebc8ba4963.txt",
+  "unwatchable": false
+ },
+ "https://developer.fastspring.com/reference/webhooks-overview": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "52fe6912ada52364188b64df941d28f1c01da804d44e9c0ca6b1df4c9ca4e14a",
+  "text_file": "1d65a452daf1.txt",
+  "unwatchable": false
+ },
+ "https://fastspring.com/pricing/": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "6434b5a8d8e2d0fb7e61643d6fdf105bc30459b5a9b51b318d9a6d1de6c18c00",
+  "text_file": "c44c01b18489.txt",
+  "unwatchable": false
+ }
+}

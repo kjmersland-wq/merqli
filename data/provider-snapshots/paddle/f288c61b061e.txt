@@ -1,0 +1,7 @@
+Account Verification
+Before Paddle starts acting as your Merchant of Record, we need to check some information about you and your business.
+These checks help Paddle stay compliant with global regulations and keep our platform safe for everyone.
+Account verification has three phases.
+Domain review
+Business verification (not required for individuals or sole traders)
+Identity verification

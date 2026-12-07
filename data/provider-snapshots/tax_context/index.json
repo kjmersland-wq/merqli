@@ -1,0 +1,18 @@
+{
+ "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "0550a53fc6511123057a85586dd56ee4c6bace63638fdb0993bc876fea38f830",
+  "text_file": "476962f5a012.txt",
+  "unwatchable": false
+ },
+ "https://www.gov.pl/web/deregulation/raising-public-procurement-and-vat-thresholds": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "3644cb00bff184a66e7ffeeee19bf66db0a87df5c457204294265f0574497544",
+  "text_file": "a6d5792c75e0.txt",
+  "unwatchable": false
+ }
+}

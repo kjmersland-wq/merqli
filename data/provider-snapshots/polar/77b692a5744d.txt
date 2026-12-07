@@ -1,0 +1,47 @@
+The sandbox is a separate Polar environment for building and testing. It has its own dashboard at sandbox.polar.sh, its own API at https://sandbox-api.polar.sh, and its own accounts, organizations, products, customers and access tokens. Nothing in it moves real money.
+Why a separate environment instead of a test mode? As the Merchant of Record, Polar tracks every money movement. Keeping test data in a separate environment means it can never mix with live data. It also lets you create as many organizations as you need to test different setups.
+Get started
+Open sandbox.polar.sh, or select Go to Sandbox in the organization switcher of the dashboard. Create a user account and an organization there, separate from your production ones. Then follow the quickstart.
+Test payments
+The sandbox runs the full customer flow, including checkout. Pay with Stripe’s test card numbers. For a successful payment, use this card with any future expiration date and any CVC:
+4242 4242 4242 4242
+API and SDK
+Send requests to https://sandbox-api.polar.sh instead of https://api.polar.sh, with an access token created in the sandbox. Production tokens don’t work in the sandbox, and sandbox tokens don’t work in production.
+The SDKs take an environment option:
+TypeScript
+Python
+cURL
+import { createPolar } from "@polar-sh/sdk/2026-10";
+const polar = createPolar({
+accessToken: process.env.POLAR_ACCESS_TOKEN!,
+environment: "sandbox",
+});
+import os
+from polar.v2026_10 import Polar
+polar = Polar(
+os.environ["POLAR_ACCESS_TOKEN"],
+environment="sandbox",
+)
+curl https://sandbox-api.polar.sh/v1/products/ \
+-H "Authorization: Bearer $POLAR_ACCESS_TOKEN" \
+-H "Polar-Version: 2026-10"
+See the API reference for every endpoint.
+CLI
+Sign in to the sandbox and choose a sandbox organization. Commands then talk to the sandbox:
+Terminal
+polar auth login --sandbox
+polar auth org
+The active organization decides the environment, and you can be signed in to sandbox and production at once. With an access token instead of a session, set POLAR_ENVIRONMENT=sandbox. See CLI authentication.
+MCP server
+Connect your agent to the sandbox server, https://mcp.polar.sh/mcp/polar-sandbox, next to the production one. Prompts that say “in my Polar sandbox” use it. See MCP server.
+Limitations
+These apply only to the sandbox:
+Customer-facing emails, such as order confirmations and renewal reminders, are only delivered to members of your organization. Manage them in Settings → Members. Sub-addressing aliases like you+test@example.com work.
+Learn more
+ResourceDescription
+QuickstartBuild a full integration in the sandbox
+Access tokensCreate a token for the sandbox API
+Go liveMove your integration to production
+Was this page helpful?
+YesNo
+⌘I

@@ -1,0 +1,192 @@
+How Your Eligible Country Is Determined
+Eligibility is based on the country that issued the government-issued identity document you verify with, not on where your company is registered or where you pay tax.
+Account TypeWhose Identity Document Decides Eligibility
+IndividualYour own government-issued ID
+Registered EntityThe government-issued ID of every director and beneficial owner, in addition to the country of incorporation
+Registering a company in a supported country does not by itself make an account eligible. If a director or beneficial owner can only verify with an ID issued in a country that is not listed below, the account cannot be onboarded.
+Tax residence, a residence permit, and a local bank account are all helpful, but none of them replace a government-issued ID from a listed country.
+Not sure how this applies to you? Contact support@dodopayments.com before you begin your integration, so you don’t build against an outcome that cannot be approved.
+Accepted Countries & Territories
+Albania
+Andorra
+Anguilla
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Barbados
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bosnia and Herzegovina
+Botswana
+Brazil
+British Virgin Islands
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Cabo Verde
+Cambodia
+Canada
+Cayman Islands
+Chile
+China
+Colombia
+Comoros
+Cook Islands
+Costa Rica
+Croatia
+Curacao
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+El Salvador
+Estonia
+Eswatini
+Ethiopia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Polynesia
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kiribati
+Kyrgyzstan
+Latvia
+Lesotho
+Liberia
+Liechtenstein
+Lithuania
+Luxembourg
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Mauritania
+Mauritius
+Mexico
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Mozambique
+Namibia
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Niger
+North Macedonia
+Norway
+Oman
+Palau
+Panama
+Paraguay
+Peru
+Philippines
+Poland
+Portugal
+Puerto Rico
+Qatar
+Republic of Korea
+Romania
+Rwanda
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten
+Slovakia
+Slovenia
+Solomon Islands
+South Africa
+Spain
+Sri Lanka
+Suriname
+Sweden
+Switzerland
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tonga
+Trinidad and Tobago
+Tunisia
+Türkiye
+Turkmenistan
+Turks and Caicos Islands
+Uganda
+United Arab Emirates
+United Kingdom
+United States
+Uruguay
+Uzbekistan
+Vanuatu
+Vietnam
+Virgin Islands
+Wallis and Futuna
+Zambia
+Zimbabwe
+This policy applies to all country designations made on or after March 23, 2026. Merchants who were receiving services in a country before it was added to the prohibited list will not be affected, and may continue transacting under enhanced monitoring — unless the relevant country is subject to active sanctions or regulatory restrictions, in which case Dodo Payments reserves the right to discontinue support.Countries currently grandfathered under this provision: Bangladesh, Egypt, Equatorial Guinea, Eritrea, Marshall Islands, Micronesia, Morocco, Nauru, Nigeria, Tuvalu, and Ukraine.Merchants domiciled in any other country on the prohibited list are not covered by this provision and are not eligible to onboard or continue transacting.
+This list is regularly updated to reflect FATF, OFAC, UN, and EU AML/CFT directives. All merchants are responsible for ensuring ongoing compliance.Payouts are supported only in the countries and regions listed above. If your country is not included, payouts are not currently available from that location.This list may change over time in line with regulatory and compliance requirements, and we’re unable to offer payouts outside of the supported regions.Merchant accounts are supported only where KYC documentation is issued in the countries listed above.
+Last modified on August 27, 2026
+Was this page helpful?
+YesNo
+⌘I

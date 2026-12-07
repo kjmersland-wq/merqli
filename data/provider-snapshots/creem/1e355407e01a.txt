@@ -1,0 +1,125 @@
+Before you can accept live payments through Creem, your store needs to pass an account review.
+This page gives you the core checklist. If you need next-step guidance after a rejection, use the Re-Review Guide. If you’re building an AI image or video product, also read AI Wrapper Compliance.
+The fastest approvals happen when your product is already live on its own domain, your legal pages are visible, and your support email matches what appears on your website.
+Approval checklist
+RequirementDetails
+Product is liveYour product is ready for production. Still building? Use Test Mode first.
+Own custom domainYour website runs on your own custom domain. Shared URLs such as social media profiles, marketplace or checkout pages, and free hosting subdomains are not accepted.
+No false informationNo fake reviews, testimonials, or inflated user/customer counts on your website.
+Privacy Policy & Terms of ServiceBoth legal pages must be present and accessible on your website.
+Product clearly visibleWe must be able to understand what you’re selling from your website or landing page.
+No trademark conflictsYour product name must not infringe existing trademarks or create customer confusion.
+Pricing is visiblePricing must be clearly displayed and easy for users to find.
+Acceptable useNo high-risk, shady, or illegitimate use cases.
+Customer support emailA reachable support email must be set up and shown on your website and receipts.
+Moderation APIAI image/video generation products must integrate the CREEM Moderation API.
+Not on prohibited listYour product must not fall under our prohibited product list.
+Why a custom domain is required
+Customers and payment partners rely on your website to know who they are buying from. A custom domain shows that your business is established, stays under your control, and belongs to you. That is why every Creem store needs a website on its own custom domain before it can accept live payments.
+Accepted: a domain you own, such as yourbrand.com, or a subdomain of it, such as app.yourbrand.com.
+Not accepted:
+Free hosting subdomains, such as yourapp.vercel.app, yourapp.netlify.app, yourname.github.io, yourapp.pages.dev, Notion or Google Sites pages
+Social media profiles and channels, such as Instagram, Facebook, YouTube, TikTok, X or Telegram
+Design and file share links, such as Canva links or Google Drive folders
+Marketplace and checkout pages, such as Gumroad, Payhip or Whop pages, or a Creem checkout link
+Code repositories, such as a GitHub repo
+Review process
+How long does the review take?
+Account reviews are typically completed within 1-2 working days. During peak periods, it may take up to 3 working days. You’ll receive an email notification once the review is complete, if changes are requested, or if the account is rejected.
+What happens after the review?
+Approved - Your store can start accepting live payments.
+Changes requested - Fix the flagged issues, then use the Request re-review button on the Balance → Payout Account page.
+Rejected — We aren’t able to support this business on Creem. This is a final decision for this store, and there’s no Request re-review button for it. See If your account was rejected.
+Where do I start the review?
+Go to Balance → Payout Account and click Set up Payout Account to submit your details.
+Navigate to Balance → Payout Account to start the review process. Payout accounts are only available in live mode.
+What information is needed?
+Your full individual name and/or your business entity name
+Your store or product name
+Your website URL, on your own custom domain
+A description of your business and how you operate
+A description of the products you intend to sell through Creem
+Your country of tax residence
+As part of onboarding and ongoing compliance monitoring, CREEM may perform a limited test purchase
+to verify the customer experience and product functionality. To make this process frictionless, we
+may create and apply a one-time 100% discount code. You may see a zero-value test order and
+limited product usage associated with the review. Testing is limited to verification purposes and
+kept to the minimum reasonably necessary.
+Common reasons for requests for changes
+Support email mismatch - The email in your Business Details doesn’t match what’s on your website.
+Website not accessible - Your site is down, password-protected, or returning errors during review.
+No custom domain - Your website URL is not on your own custom domain.
+Missing legal pages - Your website needs a Privacy Policy and Terms of Service.
+False information - Fake reviews, testimonials, or inflated user counts on your website.
+Product not ready - If your product isn’t live yet, use Test Mode until it’s ready.
+AI compliance issues - AI image/video products are missing moderation, AUP, or clear product disclosures.
+Re-Review Guide
+What to fix and how to request another review.
+AI Wrapper Compliance
+Extra rules for AI image and video generation products.
+Gen AI Requirements
+Why Gen AI products must integrate Customer Credits and the Moderation API.
+Gen AI Technical Integration Guide
+Step by step setup of the credit wallet and moderated debits.
+Why do we review accounts?
+We review accounts to ensure stores are legitimate and in compliance with our terms. This helps prevent fraud, misuse, malicious activity, and high-risk accounts.
+Product guidelines
+Acceptable products
+Examples of products we support
+We allow digital goods that can be fulfilled through Creem. Examples include:
+Software & SaaS
+eBooks
+PDFs
+Design assets
+Photos
+Audio
+Video
+Prohibited products
+If you attempt to sell prohibited products or violate our terms, your account may be placed in review or suspended.
+Full list of prohibited products
+Physical goods of any kind, including, but not limited to, illegal or age-restricted products such as drugs, alcohol, tobacco, vaping products, or weapons, as well as pharmacy, pharmaceutical, and nutraceutical products
+Weapon-related digital goods, including, but not limited to, 3D-printable firearm or weapon files, firearm, suppressor, or weapon blueprints, and explosives or weapons manufacturing guides
+Trading and investment tools and services that enable or facilitate trade execution or automation, including, but not limited to, trading bots, expert advisors (EAs), automated strategies, and copy trading or mirror trading services
+IPTV services, including, but not limited to, IPTV subscriptions, IPTV reseller panels and credits, M3U playlists and playlist stores, M3U and IPTV player apps (with or without preloaded content), Xtream Codes logins, restreaming services, sports or pay-per-view streaming passes, and preloaded devices or apps (such as Firestick setups or Kodi builds) that give access to third-party channels or content
+Online traffic and engagement services, including, but not limited to, followers, likes, views, comments, subscribers, fake or incentivized reviews, bot traffic, and PBN or paid backlinks
+Account and subscription resale, including, but not limited to, shared or resold seats for streaming, music, or AI subscriptions, aged or verified social media accounts, and bulk email or platform accounts
+Donations or charity giving where no product exists or where the price is greater than the product value
+Counterfeit or unauthorized products and content for which you do not hold the required licenses, intellectual property rights, or resale rights, including, but not limited to, PLR or MRR products, cracked or pirated software, grey-market or resold license keys, leaked or ripped courses, and modded versions of paid apps
+Face-swap, deepfake, and face-manipulation tools of any kind, including, but not limited to, nudify or undress apps
+Sexually-oriented or pornographic content and AI companion or relationship chatbots of any kind, including AI-generated content, NSFW chatbots, and romantic AI characters
+Telecommunications and connectivity products such as eSIMs, SIM cards, mobile data plans, calling plans, VoIP services, wireless carriers, internet service providers, VPN services, or residential and mobile proxy networks
+Spyware or parental control apps, including, but not limited to, phone trackers, location trackers, keyloggers, and SMS, call, or messaging app monitoring tools
+Third-party content downloaders and rippers that violate platform Terms of Service, including, but not limited to, YouTube, TikTok, Instagram, or Spotify downloaders, streaming service rippers, and DRM removal tools
+Remote digital file-sharing services and cyberlockers
+Dating sites
+Gambling and games of chance, including, but not limited to, casinos, betting, sweepstakes, lotteries, fantasy sports, prediction markets, skill-based games with cash prizes, and matched betting
+Regulated services such as lending, telemarketing, debt relief, or banking/financing services
+Gift cards and stored value that can be spent outside your own product, including, but not limited to, gift cards for other brands or retailers, open-loop prepaid cards, balances that can be transferred or redeemed for cash, and mobile credit top-ups. Credits, points, or prepaid balances that can only be spent within your own product, such as those built with Customer Credits, are allowed
+Fake or fraudulent documents, including, but not limited to, generators or templates for IDs, passports, receipts, invoices, bank statements, pay stubs, or doctor’s notes
+Hacking, fraud, and platform-abuse tools, including, but not limited to, malware, DDoS stressers or booters, OTP or 2FA bypass tools, carding or “method” guides, captcha-solving services, and antidetect or multi-account browsers
+Personal data products, including, but not limited to, the sale of scraped or purchased email, phone, or lead lists or contact databases, and people-search or background-check services. B2B lead generation and data enrichment software is a restricted product (see below)
+Get-rich-quick and make-money-online schemes, including, but not limited to, products that promise guaranteed income, earnings, or returns
+Metaphysical, fortune-telling, and spiritual outcome services
+Timeshares
+Homework/essay mills
+Multi-level marketing, pyramid, or IBO schemes
+NFT & crypto asset products
+In-game items, currencies, accounts, boosting services, and virtual goods tied to third-party games, including automation or account-management software that violates the game publisher’s Terms of Service
+Products that operate marketplaces or facilitate third-party merchant-funded customer payouts, including cashback, rebates, referral payouts, rewards, or similar payments from merchants to customers
+Any other products that our providers and partners deem too risky
+Restricted products
+Products subject to strict due diligence
+Services of any kind, including, but not limited to marketing, design, web development, consulting, and similar work
+Job boards
+Advertising in newsletters, on websites, or in social media posts
+B2B lead generation and data enrichment software
+Generative AI products, including, but not limited to text-to-image and text-to-video generation tools must integrate Customer Credits and the Moderation API. See Gen AI Requirements
+Trading and investment communities, signal groups, courses, and educational products that do not enable trade execution or automation. Communities and signal groups must publish a clear, documented methodology (such as entry and exit rules, risk management, and markets traded) and a timestamped record of past signals that cannot be edited after the fact, such as a public channel history or a third-party verified track record. Meeting these requirements makes a product eligible for review, but approval is not guaranteed
+All restricted products require additional verification, including previous payment processor details, chargeback/refund rate, and reason for moving to Creem. An established and proven track record is required for consideration.
+If you are unsure whether your content is prohibited, contact Creem support with a description or example before you start selling.
+Customer experience and support
+Providing excellent customer support is a core requirement for all merchants on Creem.
+A visible support email is mandatory. This email must be accessible on your public website and within the user dashboard.
+Use a branded support email. If your product is MintAI, your support email should be support@mintai.com, not a generic address.
+Users must be able to cancel subscriptions directly from your product. You can do this via the Cancel Subscription API or by redirecting users to the Creem Customer Portal.
+Respond to customer requests within 3 business days. If you do not respond within that timeframe, Creem may issue a refund on your behalf.

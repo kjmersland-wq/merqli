@@ -1,0 +1,19 @@
+201
+The webhook object.
+422
+The request contains issues. For example, if the URL is missing.
+429
+Rate Limit has been reached.
+Updated 6 days ago
+Did this page help you?
+Yes
+No
+ShellPHPNodePythonRuby
+Loading…
+Choose an example:
+application/hal+json
+201 - The webhook subscription object.422429
+Updated 6 days ago
+Did this page help you?
+Yes
+No

@@ -1,0 +1,349 @@
+Copy for LLMCopy
+Paddle MCP server
+Give AI agents access to your Paddle account so they can read data and take actions across pricing, billing, and integration workflows.
+AI summary
+The Paddle MCP server lets AI agents read data and take actions in your Paddle account across pricing, billing, reporting, and integration workflows, using hosted sandbox and live endpoints.
+•Connect separate sandbox (https://sandbox-mcp.paddle.com/mcp, API key only) and live (https://mcp.paddle.com/mcp, OAuth or API key) servers, naming them paddle-sandbox and paddle-live so prompts route to the right environment.
+•The server doesn't gate destructive operations, so control access yourself: start live OAuth connections with read access, use API keys scoped to the permissions the agent needs, and enable "ask permission" mode in your client to approve each execute call.
+•The server uses codemode with three tools: search to find API methods, execute to run chained API calls, and report_missing_tool to flag gaps. Charts need the metrics.read permission, and reports need report.write.
+How do I connect the Paddle MCP server to Claude Code or Cursor?What permissions does the Paddle MCP server need for reports and charts?How do I preview a subscription upgrade with the Paddle MCP server before applying it?
+The Paddle MCP server lets AI agents interact with your Paddle account. Instead of navigating the dashboard or making API calls, you can ask an agent in natural language to handle pricing, billing, support, and integration workflows.
+AI agents can make mistakes
+The Paddle MCP server has access to the data in your account. Review every action the agent takes before and after execution.
+How it works
+The Paddle MCP server is a remote, hosted MCP server. Your agent connects to it over HTTPS, then it can:
+Build and evolve your pricing model, including regional pricing and migrations.
+Investigate failed payments and resolve billing issues.
+Generate reports, chart key metrics, and analyze revenue, refunds, and transaction patterns.
+Process subscription upgrades, downgrades, pauses, and cancellations.
+Onboard enterprise customers with custom pricing and manual invoicing.
+Generate integration code, configure webhooks, and simulate events for testing.
+Paddle hosts an MCP server for each environment:
+EnvironmentURLAuthentication
+Sandboxhttps://sandbox-mcp.paddle.com/mcpAPI key
+Livehttps://mcp.paddle.com/mcpOAuth or API key
+Connect to the sandbox URL for testing and the live URL for production. Connect to both if you want the agent to work across them, for example to port a catalog from sandbox to live.
+The Paddle MCP server lets your agent take actions in your account. To give your agent up-to-date knowledge of Paddle, set up the docs MCP server.
+Authentication
+How you authenticate depends on the environment:
+Live: connect with OAuth. The first time you use the server, your client opens a browser window to authorize with Paddle. Depending on your client, you may need to run a command to open it manually. You can also connect with a live API key, which is useful for automated environments where a browser login isn't practical.
+Sandbox: connect with a sandbox API key, passed as a Bearer token. The sandbox MCP server doesn't support OAuth.
+Sandbox API keys (prefixed pdl_sdbx_) only authenticate against the sandbox URL. Live keys only authenticate against the live URL. A mismatch surfaces as an authentication failure.
+By default, a live MCP server connected with OAuth has read access to what your Paddle user account's role permits. Once connected, you can view and change permissions for an MCP server in the dashboard under Paddle > Connectors > MCPs.
+For security, you may be asked to reauthorize from time to time.
+Permissions
+The Paddle MCP server doesn't gate destructive operations. What the agent can do depends on how you connected.
+Here are some ways you can manage permissions:
+Change from the dashboard: A live connection made with OAuth starts with read access to what your Paddle user's role permits. To grant write access or to reduce what the agent can do, adjust the connection's permissions under Paddle > Connectors > MCPs. You can remove a connection here, too.
+Hard scoping with an API key: When you connect with an API key (always for sandbox, optionally for live), create a key that only has the permissions the agent needs. Start with read-only access while you're evaluating, then widen as you build confidence.
+Soft warnings: Destructive operations are flagged with a destructiveHint annotation, and the server attaches a warning field to the corresponding execute response. There's no guarantee that agents follow the warning, so you should always review each execute before it runs.
+Client-side approval: We recommend enabling "ask permission" mode in your MCP client so you see and approve each execute before it runs.
+Agents in "auto" mode make their own judgment call about whether to execute an operation annotated as destructive based on the intent of your prompt and the context of the conversation.
+Codemode
+The Paddle MCP server uses a codemode interface. This means instead of exposing every Paddle API operation as a separate MCP tool, the server exposes three tools that together cover the full API:
+ToolWhat it does
+searchLooks up Paddle API methods by name or description. Returns the method path, parameters, and response shape so the agent knows how to call it.
+executeRuns a JavaScript async function that chains one or more Paddle API calls in a single invocation. Variables don't persist between calls.
+report_missing_toolLets the agent flag a missing capability so we can prioritize it. This doesn't call the Paddle API, it reports the missing tool to the Paddle team.
+A typical workflow looks like this:
+The agent calls search to confirm the method name and parameter shape.
+The agent then calls execute with code that chains the relevant API calls.
+Result is returned to the agent.
+Codemode works because agents are better at writing code to call tools than at calling tools directly. Research shows it results in 60% faster execution, 68% fewer tokens, and 88% fewer API round trips while maintaining equal accuracy.
+As a user of the MCP server, you don't need to do anything differently. The server handles the codemode interface for you.
+In addition to these tools, the server has a show_metrics_chart tool. It draws a metric as an interactive chart in any AI agent that supports MCP Apps. For details, see Metrics charts.
+Before you begin
+You need a Paddle account and access to the environment you want to work in.
+For sandbox, create an API key with the permissions needed for the work you want the agent to do. Sandbox keys are prefixed pdl_sdbx_.
+For live, you authorize the agent in your browser using OAuth, so there's nothing to create upfront. The agent starts with read access to what your Paddle user's role permits, and you can grant more from the dashboard. If you prefer to connect with a live API key, create one with the permissions the agent needs.
+Install the MCP server
+The Paddle MCP server runs remotely. We recommend adding both environments under separate server names: paddle-sandbox and paddle-live. This means that your agent can route prompts to the right environment, and help you port data from one environment to the other.
+Claude CodeClaude DesktopCodexCursorVS CodeMistral VibeRaycastOther
+Install the Claude Code plugin to add the Paddle MCP servers and skills to your project in one command. See Build with Claude Code
+Add each environment, replacing SANDBOX_API_KEY with your sandbox API key:
+Sandbox
+claude mcp add --transport http paddle-sandbox https://sandbox-mcp.paddle.com/mcp --header "Authorization: Bearer SANDBOX_API_KEY"
+Live
+claude mcp add --transport http paddle-live https://mcp.paddle.com/mcp
+The first time the agent uses paddle-live, Claude Code opens your browser to authorize with Paddle. You can also run /mcp to authenticate or check connection status.
+Connect to live with an API key instead
+Pass a live API key as a Bearer token, replacing LIVE_API_KEY:
+Live
+claude mcp add --transport http paddle-live https://mcp.paddle.com/mcp --header "Authorization: Bearer LIVE_API_KEY"
+Open Claude Desktop and go to Settings > Developer > Edit Config.
+Add the paddle-sandbox and paddle-live servers to the mcpServers object. Claude Desktop doesn't support remote HTTP transport natively, so we proxy through mcp-remote.
+Replace SANDBOX_API_KEY with your sandbox API key.
+Save the file and restart Claude Desktop.
+The first time you use paddle-live, mcp-remote opens your browser to authorize with Paddle.
+claude_desktop_config.json
+{
+"mcpServers": {
+"paddle-sandbox": {
+"command": "npx",
+"args": [
+"-y",
+"mcp-remote",
+"https://sandbox-mcp.paddle.com/mcp",
+"--header",
+"Authorization: Bearer SANDBOX_API_KEY"
+]
+},
+"paddle-live": {
+"command": "npx",
+"args": ["-y", "mcp-remote", "https://mcp.paddle.com/mcp"]
+}
+}
+}
+Connect to live with an API key instead
+Add an Authorization header argument to paddle-live, replacing LIVE_API_KEY with your live API key:
+claude_desktop_config.json
+{
+"mcpServers": {
+"paddle-live": {
+"command": "npx",
+"args": [
+"-y",
+"mcp-remote",
+"https://mcp.paddle.com/mcp",
+"--header",
+"Authorization: Bearer LIVE_API_KEY"
+]
+}
+}
+}
+Add sandbox with a Bearer token, and live with a browser login:
+Sandbox
+codex mcp add paddle-sandbox --url https://sandbox-mcp.paddle.com/mcp --bearer-token-env-var PADDLE_SANDBOX_API_KEY
+Live
+codex mcp add paddle-live --url https://mcp.paddle.com/mcp
+Set PADDLE_SANDBOX_API_KEY in your shell profile so Codex can read your sandbox key. For live, Codex detects that the server uses OAuth and opens your browser so you can log in with Paddle, then stores the connection. If it doesn't, run codex mcp login paddle-live.
+Connect to live with an API key instead
+Pass a live API key as a Bearer token:
+Live
+codex mcp add paddle-live --url https://mcp.paddle.com/mcp --bearer-token-env-var PADDLE_LIVE_API_KEY
+One-click install
+Install the Paddle MCP (sandbox) in Cursor
+Install the Paddle MCP (live) in Cursor
+Before clicking Install on the sandbox link, replace YOUR_API_KEY with your sandbox API key. For live, the first use opens your browser to authorize with Paddle.
+Manual install
+Open Cursor Settings > MCP Tools (or Command/Ctrl + Shift + J > MCP Tools).
+Click Add Custom MCP to open the mcp.json file.
+Add the paddle-sandbox and paddle-live servers to the mcpServers object, replacing SANDBOX_API_KEY with your sandbox API key.
+Save the file and restart Cursor. The first use of paddle-live opens your browser to authorize.
+mcp.json
+{
+"mcpServers": {
+"paddle-sandbox": {
+"type": "http",
+"url": "https://sandbox-mcp.paddle.com/mcp",
+"headers": {
+"Authorization": "Bearer SANDBOX_API_KEY"
+}
+},
+"paddle-live": {
+"type": "http",
+"url": "https://mcp.paddle.com/mcp"
+}
+}
+}
+Connect to live with an API key instead
+Add an Authorization header to paddle-live, replacing LIVE_API_KEY with your live API key:
+mcp.json
+{
+"mcpServers": {
+"paddle-live": {
+"type": "http",
+"url": "https://mcp.paddle.com/mcp",
+"headers": {
+"Authorization": "Bearer LIVE_API_KEY"
+}
+}
+}
+}
+One-click install
+Install the Paddle MCP (sandbox) in VS Code
+Install the Paddle MCP (live) in VS Code
+After installing the sandbox server, click the settings button, choose Show configuration (JSON), and replace YOUR_API_KEY with your sandbox API key. For live, the first use opens your browser to authorize with Paddle.
+Manual install
+Press Command/Ctrl + Shift + P to open the command palette.
+Search and select MCP: Open workspace folder MCP configuration... option.
+Add the paddle-sandbox and paddle-live servers to the servers object, replacing SANDBOX_API_KEY with your sandbox API key.
+Save the file and restart VS Code. The first use of paddle-live opens your browser to authorize.
+mcp.json
+{
+"servers": {
+"paddle-sandbox": {
+"type": "http",
+"url": "https://sandbox-mcp.paddle.com/mcp",
+"headers": {
+"Authorization": "Bearer SANDBOX_API_KEY"
+}
+},
+"paddle-live": {
+"type": "http",
+"url": "https://mcp.paddle.com/mcp"
+}
+},
+"inputs": []
+}
+Connect to live with an API key instead
+Add an Authorization header to paddle-live, replacing LIVE_API_KEY with your live API key:
+mcp.json
+{
+"servers": {
+"paddle-live": {
+"type": "http",
+"url": "https://mcp.paddle.com/mcp",
+"headers": {
+"Authorization": "Bearer LIVE_API_KEY"
+}
+}
+},
+"inputs": []
+}
+Mistral Vibe configures MCP servers in ~/.vibe/config.toml.
+Export your sandbox API key in your shell profile:
+Shell
+export PADDLE_SANDBOX_API_KEY= # Your sandbox API key
+Add the paddle-sandbox and paddle-live servers to ~/.vibe/config.toml:
+toml
+[[mcp_servers]]
+name = "paddle-sandbox"
+transport = "http"
+url = "https://sandbox-mcp.paddle.com/mcp"
+api_key_env = "PADDLE_SANDBOX_API_KEY"
+api_key_header = "Authorization"
+api_key_format = "Bearer {token}"
+[[mcp_servers]]
+name = "paddle-live"
+transport = "http"
+url = "https://mcp.paddle.com/mcp"
+Restart Vibe so it picks up the new servers. The first use of paddle-live opens your browser to authorize with Paddle.
+Connect to live with an API key instead
+Export a live API key in your shell profile:
+Shell
+export PADDLE_LIVE_API_KEY= # Your live API key
+Then reference it from paddle-live in ~/.vibe/config.toml:
+toml
+[[mcp_servers]]
+name = "paddle-live"
+transport = "http"
+url = "https://mcp.paddle.com/mcp"
+api_key_env = "PADDLE_LIVE_API_KEY"
+api_key_header = "Authorization"
+api_key_format = "Bearer {token}"
+See the Mistral Vibe configuration docs for more options.
+Install the Paddle MCP (sandbox) in Raycast
+Install the Paddle MCP (live) in Raycast
+After installing the sandbox server, replace YOUR_API_KEY with your sandbox API key. For live, the first use opens your browser to authorize with Paddle.
+Connect to live with an API key instead
+Use this install link, then replace YOUR_API_KEY with your live API key:
+Install the Paddle MCP (live) in Raycast
+For any other MCP-compatible client, configure a server with these details. The client authorizes with Paddle in your browser on first use.
+SettingSandboxLive
+Namepaddle-sandboxpaddle-live
+Typehttphttp
+URLhttps://sandbox-mcp.paddle.com/mcphttps://mcp.paddle.com/mcp
+AuthenticationAuthorization: Bearer SANDBOX_API_KEYOAuth
+JSON
+{
+"mcpServers": {
+"paddle-sandbox": {
+"type": "http",
+"url": "https://sandbox-mcp.paddle.com/mcp",
+"headers": {
+"Authorization": "Bearer SANDBOX_API_KEY"
+}
+},
+"paddle-live": {
+"type": "http",
+"url": "https://mcp.paddle.com/mcp"
+}
+}
+}
+If your client doesn't support remote HTTP transport, proxy through mcp-remote:
+Sandbox
+npx -y mcp-remote https://sandbox-mcp.paddle.com/mcp --header "Authorization: Bearer SANDBOX_API_KEY"
+Live
+npx -y mcp-remote https://mcp.paddle.com/mcp
+Connect to live with an API key instead
+Add an Authorization: Bearer header with your live API key. For a direct HTTP client:
+JSON
+{
+"mcpServers": {
+"paddle-live": {
+"type": "http",
+"url": "https://mcp.paddle.com/mcp",
+"headers": {
+"Authorization": "Bearer LIVE_API_KEY"
+}
+}
+}
+}
+Or with mcp-remote:
+Shell
+npx -y mcp-remote https://mcp.paddle.com/mcp --header "Authorization: Bearer LIVE_API_KEY"
+Use the server
+Once installed, the agent sees two parallel toolsets for sandbox and live. Be explicit in your prompts about which environment you mean: "create a product in sandbox" routes to paddle-sandbox, "create the equivalent product in live" routes to paddle-live.
+If you enable --dangerously-skip-permissions or similar setting in your client, your agent can run tools without your approval. This includes using the Paddle MCP server.
+MCP Apps
+Some answers from the Paddle MCP server can appear as interactive views instead of text, if your AI agent supports MCP Apps. The server does this with MCP Apps, an extension that lets MCP servers show interactive content in the conversation.
+Support for MCP Apps varies between AI agents, and between products from the same provider. When an agent can't show an interactive view, it shows the answer as text instead.
+Metrics charts
+The metrics charts app shows your Paddle metrics as an interactive chart in the conversation. The app uses the same data as Explore in the Paddle dashboard.
+Ask your AI agent to chart a metric explicitly, for example "Chart my revenue for last month." The app can chart revenue, refunds, chargebacks, and checkout conversion. For definitions of each metric, see Metrics in the Explore guide.
+When you ask for a metric that can't be charted, like MRR, the agent uses other Paddle MCP server tools and replies with text or its own visualization. Some of those tools use a different data source, so their figures can differ from the figures in a chart.
+With the app, you can:
+Switch between daily, weekly, and monthly views of the chart.
+Change the date range using presets. For any other range, ask the agent.
+Ask follow-up questions about the chart. The agent answers from the view you're looking at.
+Charts follow Explore's data rules. Data refreshes every 24 hours, dates are in UTC, and you can look back 1,096 days (about 3 years). See Things to know in the Explore guide.
+Charts need the metrics.read permission. If you connect with an API key, make sure the key has it.
+Example prompts
+Use these example prompts to get started. Mention paddle-sandbox or paddle-live explicitly so the agent picks the right toolset.
+Manage your pricing
+Describe your pricing structure to the agent — tiers, billing cycles, trial periods, regional overrides — and let it create the products and prices. For migrations, walk through old plans, grandfather pricing, and archiving the old catalog step by step.
+markdown
+Using paddle-sandbox, set up three subscription plans for my collaboration SaaS: Basic at $29/mo or $290/yr (14-day trial), Pro at $79/mo or $790/yr (14-day trial), Advanced at $299/mo or $2,990/yr (14-day trial). Also add a seats add-on at $10/seat/month or $100/seat/year, quantity 1-1000. After you create everything, show me the products and prices in a markdown table.
+Debug and resolve billing issues
+Give the agent a customer email or ID, a time range, and the issue to investigate. It can check subscription history, payment attempts, adjustments, and scheduled changes, then recommend or execute a fix.
+markdown
+Using paddle-live, investigate the failed payment for sarah@example.com. Think step-by-step: when it failed, whether it's recurring, what plan they're on, whether there are scheduled changes, and details of the payment method. If you find multiple failures, check whether other subscriptions for this customer show the same pattern.
+Understand company performance
+Ask the agent to generate a report and analyze it. Creating a report needs the report.write permission. Live connections made with OAuth start with read access, so grant write access first.
+When the report is ready, the agent gets a link to download the CSV file, not the file contents. The link expires after 3 minutes, so ask the agent for a new link if it expires.
+markdown
+Using paddle-live, generate a transaction_line_items report for the past 6 months, filtered for completed and canceled statuses across all currencies. Identify our three highest- and lowest-revenue product/price combinations, flag pricing anomalies across regions, and recommend adjustments.
+Chart your metrics
+Ask the agent for a chart of revenue, refunds, chargebacks, or checkout conversion over a date range. Change the view from the chart, then ask follow-up questions about what you see.
+markdown
+Using paddle-live, chart my revenue for the last 3 months by week. Tell me which week was lowest and how it compares to the average.
+Handle subscription and lifecycle changes
+For upgrades, downgrades, pauses, or cancellations, always ask for a preview first so you see the financial impact before the change is applied.
+markdown
+Using paddle-live, customer john@startup.com wants to upgrade from Basic ($29/mo) to Pro ($79/mo) immediately. Preview the change, show me the current and new amounts plus any proration, then wait for my approval before executing.
+Onboard enterprise customers
+Paste the quote or contract details, include tax ID and billing contacts, and ask the agent to create custom pricing, configure manual invoicing, and preview the first invoice before execution.
+markdown
+Using paddle-live, set up Example Inc. as an enterprise customer: 100 licenses at $45/user/month billed annually in USD, plus a $6,000/year Premium Support flat fee. Billing contact bob@example.com, tax ID 12-3456789, address 123 Business Park, New York, NY 10001. Preview the full transaction before creating anything.
+Integrate and test Paddle
+Use the agent to scaffold integration code, configure notification destinations, and simulate webhook events end to end.
+markdown
+Using paddle-sandbox, create a notification destination for my Next.js webhook endpoint at https://example.com/api/webhooks, subscribed to subscription.created, subscription.updated, and transaction.completed. Then simulate a subscription.created event so I can verify my handler.
+Best practices
+Mention Paddle explicitly.
+"Find a customer in Paddle" is less ambiguous than "find a customer."
+Request a chart explicitly.
+In AI agents that support MCP Apps, say "chart" or "plot" to see a metric as a chart. For example, "Chart my refunds this year," not "How are my refunds?"
+Name the environment.
+Prefix prompts with "Using paddle-sandbox" or "Using paddle-live" so the agent routes to the right toolset.
+Provide all the context.
+Customer IDs, time ranges, currencies — pass them in rather than letting the agent guess.
+Ask for a plan first.
+For complex work, get the agent to draft a plan before executing. Approve or edit, then run.
+State your goal.
+Tell the agent what success looks like and what format you want the output in.
+Iterate.
+If the first response misses, refine the prompt rather than starting over.
+Was this page helpful?
+Yes, helpfulNo, not helpfulI have feedback

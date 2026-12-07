@@ -1,0 +1,385 @@
+Create a Checkout Session v1
+Ask about this section
+Copy for LLM
+View as Markdown
+POST /v1/checkout/sessions
+Creates a Checkout Session object.
+Validate requests on your server and protect your application’s Session-creation endpoint with access controls and limits on repeated creation. See Protect your Session-creation endpoint.
+Parameters
+automatic_taxobject
+Settings for automatic tax lookup for this session and resulting payments, invoices, and subscriptions.
+Show child parameters
+client_reference_idstring
+A unique string to reference the Checkout Session. This can be a customer ID, a cart ID, or similar, and can be used to reconcile the session with your internal systems.
+The maximum length is 200 characters.
+customerstring
+ID of an existing Customer, if one exists. In payment mode, the customer’s most recently saved card payment method will be used to prefill the email, name, card details, and billing address on the Checkout page. In subscription mode, the customer’s default payment method will be used if it’s a card, otherwise the most recently saved card will be used. A valid billing address, billing name and billing email are required on the payment method for Checkout to prefill the customer’s card details.
+If the Customer already has a valid email set, the email will be prefilled and not editable in Checkout. If the Customer does not have a valid email, Checkout will set the email entered during the session on the Customer.
+If blank for Checkout Sessions in subscription mode or with customer_creation set as always in payment mode, Checkout will create a new Customer object based on information provided during the payment flow.
+You can set payment_intent_data.setup_future_usage to have Checkout automatically attach the payment method to the Customer you pass in for future reuse.
+customer_emailstring
+If provided, this value will be used when the Customer object is created. If not provided, customers will be asked to enter their email address. Use this parameter to prefill customer data if you already have an email on file. To access information about the customer once a session is complete, use the customer field.
+The maximum length is 800 characters.
+line_itemsarray of objectsRequired conditionally
+A list of items the customer is purchasing. Use this parameter to pass one-time or recurring Prices. The parameter is required for payment and subscription mode.
+For payment mode, there is a maximum of 100 line items, however it is recommended to consolidate line items if there are more than a few dozen.
+For subscription mode, there is a maximum of 20 line items with recurring Prices and 20 line items with one-time Prices. Line items with one-time Prices will be on the initial invoice only.
+Show child parameters
+metadatamap
+Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to metadata.
+modeenumRequired
+The mode of the Checkout Session. Pass subscription if the Checkout Session includes at least one recurring item.
+Possible enum values
+payment
+Accept one-time payments for cards, iDEAL, and more.
+setup
+Save payment details to charge your customers later.
+subscription
+Use Stripe Billing to set up fixed-price subscriptions.
+return_urlstringRequired conditionally
+The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method’s app or site. This parameter is required if ui_mode is embedded_page or elements and redirect-based payment methods are enabled on the session.
+success_urlstringRequired conditionally
+The URL to which Stripe should send customers when payment or setup is complete. This parameter is not allowed if ui_mode is embedded_page or elements. If you’d like to use information from the successful Checkout Session on your page, read the guide on customizing your success page.
+ui_modeenum
+The UI mode of the Session. Defaults to hosted_page.
+Possible enum values
+elements
+The Checkout Session is displayed using Checkout elements on your website.
+embedded_page
+The Checkout Session is displayed as an embedded form on your website.
+form
+The Checkout Session is displayed using the Checkout form on your website.
+hosted_page
+The Checkout Session is displayed on a hosted page that customers get redirected to.
+More parameters
+Expand all
+adaptive_pricingobject
+after_expirationobject
+allow_promotion_codesboolean
+allowed_payment_method_typesarray of enums
+billing_address_collectionenum
+branding_settingsobject
+cancel_urlstring
+consent_collectionobject
+currencyenumRequired conditionally
+custom_fieldsarray of objects
+custom_textobject
+customer_accountstring
+customer_creationenum
+customer_updateobject
+discountsarray of objects
+excluded_payment_method_typesarray of enums
+expires_attimestamp
+integration_identifierstring
+invoice_creationobject
+localeenum
+managed_paymentsobject
+marketing_attributionsarray of objectsPreview feature
+name_collectionobject
+optional_itemsarray of objects
+origin_contextenum
+payment_intent_dataobject
+payment_method_collectionenum
+payment_method_configurationstring
+payment_method_dataobject
+payment_method_optionsobject
+permissionsobject
+phone_number_collectionobject
+redirect_on_completionenum
+saved_payment_method_optionsobject
+setup_intent_dataobject
+shipping_address_collectionobject
+shipping_optionsarray of objects
+submit_typeenum
+subscription_dataobject
+tax_id_collectionobject
+wallet_optionsobject
+Returns
+Returns a Checkout Session object.
+curl https://api.stripe.com/v1/checkout/sessions \
+-u "sk_test_...sk_test_...:" \
+-H "Stripe-Version: 2026-11-18.endive" \
+--data-urlencode "success_url=https://example.com/success" \
+-d "line_items[0][price]={{PRICE_ID}}" \
+-d "line_items[0][quantity]=2" \
+-d mode=payment
+Response
+{
+"id": "cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u",
+"object": "checkout.session",
+"after_expiration": null,
+"allow_promotion_codes": null,
+"amount_subtotal": 2198,
+"amount_total": 2198,
+"automatic_tax": {
+"enabled": false,
+"liability": null,
+"status": null
+},
+"billing_address_collection": null,
+"cancel_url": null,
+"client_reference_id": null,
+"consent": null,
+"consent_collection": null,
+"created": 1679600215,
+"currency": "usd",
+"custom_fields": [],
+"custom_text": {
+"shipping_address": null,
+"submit": null
+},
+"customer": null,
+"customer_creation": "if_required",
+"customer_details": null,
+"customer_email": null,
+"expires_at": 1679686615,
+"invoice": null,
+"invoice_creation": {
+"enabled": false,
+"invoice_data": {
+"account_tax_ids": null,
+"custom_fields": null,
+"description": null,
+"footer": null,
+"issuer": null,
+"metadata": {},
+"rendering_options": null
+}
+},
+"livemode": false,
+"locale": null,
+"metadata": {},
+"mode": "payment",
+"payment_intent": null,
+"payment_link": null,
+"payment_method_collection": "always",
+"payment_method_options": {},
+"payment_method_types": [
+"card"
+],
+"payment_status": "unpaid",
+"phone_number_collection": {
+"enabled": false
+},
+"recovered_from": null,
+"setup_intent": null,
+"shipping_address_collection": null,
+"shipping_cost": null,
+"shipping_details": null,
+"shipping_options": [],
+"status": "open",
+"submit_type": null,
+"subscription": null,
+"success_url": "https://example.com/success",
+"total_details": {
+"amount_discount": 0,
+"amount_shipping": 0,
+"amount_tax": 0
+},
+"return_url": null,
+"ui_mode": "hosted_page",
+"url": "https://checkout.stripe.com/c/pay/cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u#fidkdWxOYHwnPyd1blpxYHZxWjA0SDdPUW5JbmFMck1wMmx9N2BLZjFEfGRUNWhqTmJ%2FM2F8bUA2SDRySkFdUV81T1BSV0YxcWJcTUJcYW5rSzN3dzBLPUE0TzRKTTxzNFBjPWZEX1NKSkxpNTVjRjN8VHE0YicpJ2N3amhWYHdzYHcnP3F3cGApJ2lkfGpwcVF8dWAnPyd2bGtiaWBabHFgaCcpJ2BrZGdpYFVpZGZgbWppYWB3dic%2FcXdwYHgl"
+}
+Update a Checkout Session v1
+Ask about this section
+Copy for LLM
+View as Markdown
+POST /v1/checkout/sessions/:id
+Updates a Checkout Session object.
+Related guide: Dynamically update a Checkout Session
+Parameters
+idstringRequired
+Unique identifier for the object.
+line_itemsarray of objects
+A list of items the customer is purchasing.
+When updating line items, you must retransmit the entire array of line items.
+To retain an existing line item, specify its id.
+To update an existing line item, specify its id along with the new values of the fields to update.
+To add a new line item, specify one of price or price_data and quantity.
+To remove an existing line item, omit the line item’s ID from the retransmitted array.
+To reorder a line item, specify it at the desired position in the retransmitted array.
+Show child parameters
+metadatamap
+Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to metadata.
+More parameters
+Expand all
+collected_informationobject
+payment_intent_dataobject
+shipping_optionsarray of objects
+Returns
+Returns a Checkout Session object.
+curl https://api.stripe.com/v1/checkout/sessions/cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u \
+-u "sk_test_...sk_test_...:" \
+-H "Stripe-Version: 2026-11-18.endive" \
+-d "metadata[order_id]=6735"
+Response
+{
+"id": "cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u",
+"object": "checkout.session",
+"after_expiration": null,
+"allow_promotion_codes": null,
+"amount_subtotal": 2198,
+"amount_total": 2198,
+"automatic_tax": {
+"enabled": false,
+"liability": null,
+"status": null
+},
+"billing_address_collection": null,
+"cancel_url": null,
+"client_reference_id": null,
+"consent": null,
+"consent_collection": null,
+"created": 1679600215,
+"currency": "usd",
+"custom_fields": [],
+"custom_text": {
+"shipping_address": null,
+"submit": null
+},
+"customer": null,
+"customer_creation": "if_required",
+"customer_details": null,
+"customer_email": null,
+"expires_at": 1679686615,
+"invoice": null,
+"invoice_creation": {
+"enabled": false,
+"invoice_data": {
+"account_tax_ids": null,
+"custom_fields": null,
+"description": null,
+"footer": null,
+"issuer": null,
+"metadata": {},
+"rendering_options": null
+}
+},
+"livemode": false,
+"locale": null,
+"metadata": {
+"order_id": "6735"
+},
+"mode": "payment",
+"payment_intent": null,
+"payment_link": null,
+"payment_method_collection": "always",
+"payment_method_options": {},
+"payment_method_types": [
+"card"
+],
+"payment_status": "unpaid",
+"phone_number_collection": {
+"enabled": false
+},
+"recovered_from": null,
+"setup_intent": null,
+"shipping_address_collection": null,
+"shipping_cost": null,
+"shipping_details": null,
+"shipping_options": [],
+"status": "open",
+"submit_type": null,
+"subscription": null,
+"success_url": "https://example.com/success",
+"total_details": {
+"amount_discount": 0,
+"amount_shipping": 0,
+"amount_tax": 0
+},
+"return_url": null,
+"ui_mode": "hosted_page",
+"url": "https://checkout.stripe.com/c/pay/cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u#fidkdWxOYHwnPyd1blpxYHZxWjA0SDdPUW5JbmFMck1wMmx9N2BLZjFEfGRUNWhqTmJ%2FM2F8bUA2SDRySkFdUV81T1BSV0YxcWJcTUJcYW5rSzN3dzBLPUE0TzRKTTxzNFBjPWZEX1NKSkxpNTVjRjN8VHE0YicpJ2N3amhWYHdzYHcnP3F3cGApJ2lkfGpwcVF8dWAnPyd2bGtiaWBabHFgaCcpJ2BrZGdpYFVpZGZgbWppYWB3dic%2FcXdwYHgl"
+}
+Retrieve a Checkout Session v1
+Ask about this section
+Copy for LLM
+View as Markdown
+GET /v1/checkout/sessions/:id
+Retrieves a Checkout Session object.
+Parameters
+idstringRequired
+Unique identifier for the object.
+The maximum length is 66 characters.
+Returns
+Returns a Checkout Session object.
+curl https://api.stripe.com/v1/checkout/sessions/cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u \
+-u "sk_test_...sk_test_...:" \
+-H "Stripe-Version: 2026-11-18.endive"
+Response
+{
+"id": "cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u",
+"object": "checkout.session",
+"after_expiration": null,
+"allow_promotion_codes": null,
+"amount_subtotal": 2198,
+"amount_total": 2198,
+"automatic_tax": {
+"enabled": false,
+"liability": null,
+"status": null
+},
+"billing_address_collection": null,
+"cancel_url": null,
+"client_reference_id": null,
+"consent": null,
+"consent_collection": null,
+"created": 1679600215,
+"currency": "usd",
+"custom_fields": [],
+"custom_text": {
+"shipping_address": null,
+"submit": null
+},
+"customer": null,
+"customer_creation": "if_required",
+"customer_details": null,
+"customer_email": null,
+"expires_at": 1679686615,
+"invoice": null,
+"invoice_creation": {
+"enabled": false,
+"invoice_data": {
+"account_tax_ids": null,
+"custom_fields": null,
+"description": null,
+"footer": null,
+"issuer": null,
+"metadata": {},
+"rendering_options": null
+}
+},
+"livemode": false,
+"locale": null,
+"metadata": {},
+"mode": "payment",
+"payment_intent": null,
+"payment_link": null,
+"payment_method_collection": "always",
+"payment_method_options": {},
+"payment_method_types": [
+"card"
+],
+"payment_status": "unpaid",
+"phone_number_collection": {
+"enabled": false
+},
+"recovered_from": null,
+"setup_intent": null,
+"shipping_address_collection": null,
+"shipping_cost": null,
+"shipping_details": null,
+"shipping_options": [],
+"status": "open",
+"submit_type": null,
+"subscription": null,
+"success_url": "https://example.com/success",
+"total_details": {
+"amount_discount": 0,
+"amount_shipping": 0,
+"amount_tax": 0
+},
+"return_url": null,
+"ui_mode": "hosted_page",
+"url": "https://checkout.stripe.com/c/pay/cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u#fidkdWxOYHwnPyd1blpxYHZxWjA0SDdPUW5JbmFMck1wMmx9N2BLZjFEfGRUNWhqTmJ%2FM2F8bUA2SDRySkFdUV81T1BSV0YxcWJcTUJcYW5rSzN3dzBLPUE0TzRKTTxzNFBjPWZEX1NKSkxpNTVjRjN8VHE0YicpJ2N3amhWYHdzYHcnP3F3cGApJ2lkfGpwcVF8dWAnPyd2bGtiaWBabHFgaCcpJ2BrZGdpYFVpZGZgbWppYWB3dic%2FcXdwYHgl"
+}

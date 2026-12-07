@@ -1,0 +1,50 @@
+{
+ "https://gumroad.com/api": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": true
+ },
+ "https://gumroad.com/help/article/121-sales-tax-on-gumroad": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": true
+ },
+ "https://gumroad.com/help/article/13-getting-paid": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": true
+ },
+ "https://gumroad.com/help/article/260-your-payout-settings-page": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": true
+ },
+ "https://gumroad.com/help/article/66-gumroads-fees": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": true
+ },
+ "https://gumroad.com/ping": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": null,
+  "text_file": null,
+  "unwatchable": true
+ }
+}

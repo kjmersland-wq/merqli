@@ -1,0 +1,10 @@
+{
+ "https://docs.lemonsqueezy.com/migration": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "8161cd455232e916a8d199918bce3555ced8757cc44679c460623f7716bb27ac",
+  "text_file": "7f79f4aa391c.txt",
+  "unwatchable": false
+ }
+}

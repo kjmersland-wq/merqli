@@ -1,0 +1,50 @@
+An organization access token (OAT) lets your server call the Polar API for one organization. Tokens start with polar_oat_ and carry the scopes you choose when you create them.
+Anyone with a token can act on behalf of your organization within its scopes. Keep tokens on your server or in a secret store. Never put them in client-side code or commit them.
+A token belongs to one environment. Create it in the sandbox for https://sandbox-api.polar.sh, and again in production for https://api.polar.sh.
+Create a token
+Dashboard
+CLI
+Open Settings → Access Tokens
+Click Create token
+Enter a Name, such as app-production
+Choose an Expiration: 1 to 365 days, or No expiration
+Select the Scopes your app needs
+Copy the token. You won’t be able to see it again
+echo "POLAR_ACCESS_TOKEN=$(polar auth token)" >> .env.local
+Creates a token for the active organization: the CLI opens the token page in the dashboard and prints the token when you click Create and send to CLI. Preselect scopes with --scope, repeated. See polar auth token.
+Not available from the MCP server.
+Use a token
+Send it as a bearer token:
+TypeScript
+Python
+cURL
+import { createPolar } from "@polar-sh/sdk/2026-10";
+const polar = createPolar({
+accessToken: process.env.POLAR_ACCESS_TOKEN!,
+environment: "sandbox",
+});
+import os
+from polar.v2026_10 import Polar
+polar = Polar(
+os.environ["POLAR_ACCESS_TOKEN"],
+environment="sandbox",
+)
+curl https://sandbox-api.polar.sh/v1/products/ \
+-H "Authorization: Bearer $POLAR_ACCESS_TOKEN" \
+-H "Polar-Version: 2026-10"
+Because a token belongs to one organization, you don’t pass an organization ID when you create resources with it.
+The same token works for the Polar CLI in CI (POLAR_ACCESS_TOKEN) and for headless MCP clients.
+Scopes
+Give each token only the scopes it needs. Scopes come in read and write pairs per resource, such as products:read and products:write. A request outside the token’s scopes fails with 403.
+You can change a token’s name and scopes later from Settings → Access Tokens.
+Revoke or replace a token
+To revoke a token, open Settings → Access Tokens and click Revoke next to it. Requests with it fail right away.
+Tokens can’t be rotated in place. To replace one, create a new token, deploy it, then revoke the old one.
+Learn more
+ResourceDescription
+SandboxTest with a sandbox token before production
+CLI authenticationSessions, polar auth token and CI
+API referenceEvery endpoint and the scope it needs
+Was this page helpful?
+YesNo
+⌘I

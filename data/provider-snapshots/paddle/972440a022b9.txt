@@ -1,0 +1,3025 @@
+Run
+Copy for LLMCopy
+Create a price
+Creates a new price.
+POST/prices
+Creates a new price.
+Prices describe how you charge for products. You must include a product_id in your request to relate this price to a product.
+If you omit the quantity object, Paddle automatically sets a minimum of 1 and a maximum of 100 for you. This means the most units that a customer can buy is 100. Set a quantity if you'd like to offer a different amount.
+If successful, your response includes a copy of the new price entity.
+Requires price.write permission.
+Request body
+descriptionstringrequired
+Internal description for this price, not shown to customers. Typically notes for your team.
+Length: 2–500
+Pattern: .*\S.*
+typestring
+Default: standard
+Type of item. Standard items are considered part of your catalog and are shown in the Paddle dashboard. If omitted, defaults to standard.
+Values
+custom
+Non-catalog item. Typically created for a specific transaction or subscription. Not returned when listing or shown in the Paddle dashboard.
+standard
+Standard item. Can be considered part of your catalog and reused across transactions and subscriptions easily.
+namestring | null
+Name of this price, shown to customers at checkout and on invoices. Typically describes how often the related product bills.
+Length: 1–150
+product_idstringrequired
+Example: pro_01gsz97mq9pa4fkyy0wqenepkz
+Paddle ID for the product that this price is for, prefixed with pro_.
+Pattern: ^pro_[a-z\d]{26}$
+billing_cycleobject | null
+How often this price should be charged. null if price is non-recurring (one-time). If omitted, defaults to null.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+trial_periodobject | null
+Trial period for the product related to this price. The billing cycle begins once the trial period is over.
+null for no trial period. Requires billing_cycle. If omitted, defaults to null.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+requires_payment_methodboolean
+Default: true
+Whether this price requires a payment method (true) or not (false) when trialing. If false, customers can sign up for subscription without entering their payment details, often referred to as a "cardless trial."
+unit_priceobject | null
+Trial price. Customers are billed this amount for the duration of the trial period. Applies to all customers except those in countries with unit_price_overrides. If null, customers are not charged during the trial.
+amountstringrequired
+Amount in the lowest denomination for the currency, e.g. 10 USD = 1000 (cents). Although represented as a string, this value must be a valid integer.
+currency_codestring
+Supported three-letter ISO 4217 currency code.
+Values
+USD
+United States Dollar
+EUR
+Euro
+GBP
+Pound Sterling
+JPY
+Japanese Yen
+AUD
+Australian Dollar
++ Show all values− Hide values
+CAD
+Canadian Dollar
+CHF
+Swiss Franc
+HKD
+Hong Kong Dollar
+SGD
+Singapore Dollar
+SEK
+Swedish Krona
+ARS
+Argentine Peso
+BRL
+Brazilian Real
+CLP
+Chilean Peso
+CNY
+Chinese Yuan
+COP
+Colombian Peso
+CZK
+Czech Koruna
+DKK
+Danish Krone
+HUF
+Hungarian Forint
+ILS
+Israeli Shekel
+INR
+Indian Rupee
+KRW
+South Korean Won
+MXN
+Mexican Peso
+NOK
+Norwegian Krone
+NZD
+New Zealand Dollar
+PEN
+Peruvian Sol
+PLN
+Polish Zloty
+RUB
+Russian Ruble
+THB
+Thai Baht
+TRY
+Turkish Lira
+TWD
+New Taiwan Dollar
+UAH
+Ukrainian Hryvnia
+VND
+Vietnamese Dong
+ZAR
+South African Rand
+unit_price_overridesarray
+List of unit price overrides for trial pricing. Use to override base trial price with a custom trial price and currency for a country or group of countries.
+Items: max 250
+country_codesarrayrequired
+Supported two-letter ISO 3166-1 alpha-2 country code. Customers located in the listed countries are charged the override price.
+Items: min 1, unique
+Country code (supported)
+Two-letter code for a country that Paddle supports sales to. Typically an ISO 3166-1 alpha-2 code, though Paddle uses a small number of codes that ISO doesn't currently assign.
+Values
+AD
+Andorra
+AE
+United Arab Emirates
+AG
+Antigua and Barbuda
+AI
+Anguilla
+AL
+Albania
++ Show all values− Hide values
+AM
+Armenia
+AO
+Angola
+AR
+Argentina
+AS
+American Samoa
+AT
+Austria
+AU
+Australia
+AW
+Aruba
+AX
+Åland Islands
+AZ
+Azerbaijan
+BA
+Bosnia and Herzegovina
+BB
+Barbados
+BD
+Bangladesh
+BE
+Belgium
+BF
+Burkina Faso
+BG
+Bulgaria
+BH
+Bahrain
+BI
+Burundi
+BJ
+Benin
+BL
+Saint Barthélemy
+BM
+Bermuda
+BN
+Brunei
+BO
+Bolivia
+BQ
+Caribbean Netherlands (Bonaire, Sint Eustatius, and Saba)
+BR
+Brazil
+BS
+Bahamas
+BT
+Bhutan
+BV
+Bouvet Island
+BW
+Botswana
+BZ
+Belize
+CA
+Canada
+CC
+Cocos Islands
+CG
+Republic of Congo
+CH
+Switzerland
+CI
+Côte d'Ivoire (Ivory Coast)
+CK
+Cook Islands
+CL
+Chile
+CM
+Cameroon
+CN
+China
+CO
+Colombia
+CR
+Costa Rica
+CV
+Cape Verde
+CW
+Curaçao
+CX
+Christmas Island
+CY
+Cyprus
+CZ
+Czechia (Czech Republic)
+DE
+Germany
+DJ
+Djibouti
+DK
+Denmark
+DM
+Dominica
+DO
+Dominican Republic
+DZ
+Algeria
+EC
+Ecuador
+EE
+Estonia
+EG
+Egypt
+EH
+Western Sahara
+ER
+Eritrea
+ES
+Spain
+ET
+Ethiopia
+FI
+Finland
+FJ
+Fiji
+FK
+Falkland Islands
+FM
+Micronesia
+FO
+Faroe Islands
+FR
+France
+GA
+Gabon
+GB
+United Kingdom
+GD
+Grenada
+GE
+Georgia
+GF
+French Guiana
+GG
+Guernsey
+GH
+Ghana
+GI
+Gibraltar
+GL
+Greenland
+GM
+Gambia
+GN
+Guinea
+GP
+Guadeloupe
+GQ
+Equatorial Guinea
+GR
+Greece
+GS
+South Georgia and the South Sandwich Islands
+GT
+Guatemala
+GU
+Guam
+GW
+Guinea-Bissau
+GY
+Guyana
+HK
+Hong Kong
+HM
+Heard Island and McDonald Islands
+HN
+Honduras
+HR
+Croatia
+HU
+Hungary
+ID
+Indonesia
+IE
+Ireland
+IL
+Israel
+IM
+Isle of Man
+IN
+India
+IO
+British Indian Ocean Territory
+IQ
+Iraq
+IS
+Iceland
+IT
+Italy
+JE
+Jersey
+JM
+Jamaica
+JO
+Jordan
+JP
+Japan
+KE
+Kenya
+KG
+Kyrgyzstan
+KH
+Cambodia
+KI
+Kiribati
+KM
+Comoros
+KN
+Saint Kitts and Nevis
+KR
+South Korea
+KW
+Kuwait
+KY
+Cayman Islands
+KZ
+Kazakhstan
+LA
+Lao People's Democratic Republic (Laos)
+LB
+Lebanon
+LC
+Saint Lucia
+LI
+Liechtenstein
+LK
+Sri Lanka
+LR
+Liberia
+LS
+Lesotho
+LT
+Lithuania
+LU
+Luxembourg
+LV
+Latvia
+MA
+Morocco
+MC
+Monaco
+MD
+Moldova
+ME
+Montenegro
+MF
+Saint Martin
+MG
+Madagascar
+MH
+Marshall Islands
+MK
+Macedonia
+MN
+Mongolia
+MO
+Macao
+MP
+Northern Mariana Islands
+MQ
+Martinique
+MR
+Mauritania
+MS
+Montserrat
+MT
+Malta
+MU
+Mauritius
+MV
+Maldives
+MW
+Malawi
+MX
+Mexico
+MY
+Malaysia
+MZ
+Mozambique
+NA
+Namibia
+NC
+New Caledonia
+NE
+Niger
+NF
+Norfolk Island
+NG
+Nigeria
+NL
+Netherlands
+NO
+Norway
+NP
+Nepal
+NR
+Nauru
+NU
+Niue
+NZ
+New Zealand
+OM
+Oman
+PA
+Panama
+PE
+Peru
+PF
+French Polynesia
+PG
+Papua New Guinea
+PH
+Philippines
+PK
+Pakistan
+PL
+Poland
+PM
+Saint Pierre and Miquelon
+PN
+Pitcairn
+PR
+Puerto Rico
+PS
+Palestinian territories
+PT
+Portugal
+PW
+Palau
+PY
+Paraguay
+QA
+Qatar
+RE
+Reunion
+RO
+Romania
+RS
+Republic of Serbia
+RW
+Rwanda
+SA
+Saudi Arabia
+SB
+Solomon Islands
+SC
+Seychelles
+SE
+Sweden
+SG
+Singapore
+SH
+Saint Helena
+SI
+Slovenia
+SJ
+Svalbard and Jan Mayen
+SK
+Slovakia
+SL
+Sierra Leone
+SM
+San Marino
+SN
+Senegal
+SR
+Suriname
+ST
+São Tomé and Príncipe
+SV
+El Salvador
+SX
+Sint Maarten
+SZ
+Swaziland
+TC
+Turks and Caicos Islands
+TD
+Chad
+TF
+French Southern and Antarctic Lands
+TG
+Togo
+TH
+Thailand
+TJ
+Tajikistan
+TK
+Tokelau
+TL
+Timor-Leste
+TM
+Turkmenistan
+TN
+Tunisia
+TO
+Tonga
+TR
+Turkey
+TT
+Trinidad and Tobago
+TV
+Tuvalu
+TW
+Taiwan
+TZ
+Tanzania
+UA
+Ukraine
+UG
+Uganda
+UM
+United States Minor Outlying Islands
+US
+United States
+UY
+Uruguay
+UZ
+Uzbekistan
+VA
+Holy See (Vatican City)
+VC
+Saint Vincent and the Grenadines
+VG
+British Virgin Islands
+VI
+U.S. Virgin Islands
+VN
+Vietnam
+VU
+Vanuatu
+WF
+Wallis and Futuna
+WS
+Samoa
+XK
+Kosovo
+YT
+Mayotte
+ZA
+South Africa
+ZM
+Zambia
+Country code (unsupported)
+Two-letter code for a country that Paddle doesn't support sales to. Typically an ISO 3166-1 alpha-2 code, though Paddle uses a small number of codes that ISO doesn't currently assign.
+Values
+AF
+Afghanistan
+AQ
+Antarctica
+AN
+Netherlands Antilles. Withdrawn ISO 3166-1 code, succeeded by BQ, CW and SX.
+BY
+Belarus
+CD
+Democratic Republic of Congo
++ Show all values− Hide values
+CF
+Central African Republic
+CU
+Cuba
+CS
+Serbia and Montenegro. Withdrawn ISO 3166-1 code, succeeded by RS and ME.
+HT
+Haiti
+IR
+Iran
+KP
+North Korea
+LY
+Libya
+ML
+Mali
+MM
+Myanmar (Burma)
+NI
+Nicaragua
+RU
+Russia
+SO
+Somalia
+SS
+South Sudan
+SD
+Sudan
+SY
+Syria
+VE
+Venezuela
+YE
+Yemen
+ZW
+Zimbabwe
+unit_priceobjectrequired
+Override price. This price applies to customers located in the countries for this unit price override.
+amountstringrequired
+Amount in the lowest denomination for the currency, e.g. 10 USD = 1000 (cents). Although represented as a string, this value must be a valid integer.
+currency_codestring
+Supported three-letter ISO 4217 currency code.
+Values
+USD
+United States Dollar
+EUR
+Euro
+GBP
+Pound Sterling
+JPY
+Japanese Yen
+AUD
+Australian Dollar
++ Show all values− Hide values
+CAD
+Canadian Dollar
+CHF
+Swiss Franc
+HKD
+Hong Kong Dollar
+SGD
+Singapore Dollar
+SEK
+Swedish Krona
+ARS
+Argentine Peso
+BRL
+Brazilian Real
+CLP
+Chilean Peso
+CNY
+Chinese Yuan
+COP
+Colombian Peso
+CZK
+Czech Koruna
+DKK
+Danish Krone
+HUF
+Hungarian Forint
+ILS
+Israeli Shekel
+INR
+Indian Rupee
+KRW
+South Korean Won
+MXN
+Mexican Peso
+NOK
+Norwegian Krone
+NZD
+New Zealand Dollar
+PEN
+Peruvian Sol
+PLN
+Polish Zloty
+RUB
+Russian Ruble
+THB
+Thai Baht
+TRY
+Turkish Lira
+TWD
+New Taiwan Dollar
+UAH
+Ukrainian Hryvnia
+VND
+Vietnamese Dong
+ZAR
+South African Rand
+tax_modestring
+Default: account_setting
+How tax is calculated for this price. If omitted, defaults to account_setting.
+Values
+account_setting
+Prices use the setting from your account.
+external
+Prices are exclusive of tax.
+internal
+Prices are inclusive of tax.
+location
+Prices are inclusive or exclusive of tax, depending on the country of the transaction.
+unit_priceobjectrequired
+Base price. This price applies to all customers, except for customers located in countries where you have unit_price_overrides.
+amountstringrequired
+Amount in the lowest denomination for the currency, e.g. 10 USD = 1000 (cents). Although represented as a string, this value must be a valid integer.
+currency_codestringrequired
+Supported three-letter ISO 4217 currency code.
+Values
+USD
+United States Dollar
+EUR
+Euro
+GBP
+Pound Sterling
+JPY
+Japanese Yen
+AUD
+Australian Dollar
++ Show all values− Hide values
+CAD
+Canadian Dollar
+CHF
+Swiss Franc
+HKD
+Hong Kong Dollar
+SGD
+Singapore Dollar
+SEK
+Swedish Krona
+ARS
+Argentine Peso
+BRL
+Brazilian Real
+CLP
+Chilean Peso
+CNY
+Chinese Yuan
+COP
+Colombian Peso
+CZK
+Czech Koruna
+DKK
+Danish Krone
+HUF
+Hungarian Forint
+ILS
+Israeli Shekel
+INR
+Indian Rupee
+KRW
+South Korean Won
+MXN
+Mexican Peso
+NOK
+Norwegian Krone
+NZD
+New Zealand Dollar
+PEN
+Peruvian Sol
+PLN
+Polish Zloty
+RUB
+Russian Ruble
+THB
+Thai Baht
+TRY
+Turkish Lira
+TWD
+New Taiwan Dollar
+UAH
+Ukrainian Hryvnia
+VND
+Vietnamese Dong
+ZAR
+South African Rand
+unit_price_overridesarray
+List of unit price overrides. Use to override the base price with a custom price and currency for a country or group of countries.
+Items: max 250
+country_codesarrayrequired
+Supported two-letter ISO 3166-1 alpha-2 country code. Customers located in the listed countries are charged the override price.
+Items: min 1, unique
+Country code (supported)
+Two-letter code for a country that Paddle supports sales to. Typically an ISO 3166-1 alpha-2 code, though Paddle uses a small number of codes that ISO doesn't currently assign.
+Values
+AD
+Andorra
+AE
+United Arab Emirates
+AG
+Antigua and Barbuda
+AI
+Anguilla
+AL
+Albania
++ Show all values− Hide values
+AM
+Armenia
+AO
+Angola
+AR
+Argentina
+AS
+American Samoa
+AT
+Austria
+AU
+Australia
+AW
+Aruba
+AX
+Åland Islands
+AZ
+Azerbaijan
+BA
+Bosnia and Herzegovina
+BB
+Barbados
+BD
+Bangladesh
+BE
+Belgium
+BF
+Burkina Faso
+BG
+Bulgaria
+BH
+Bahrain
+BI
+Burundi
+BJ
+Benin
+BL
+Saint Barthélemy
+BM
+Bermuda
+BN
+Brunei
+BO
+Bolivia
+BQ
+Caribbean Netherlands (Bonaire, Sint Eustatius, and Saba)
+BR
+Brazil
+BS
+Bahamas
+BT
+Bhutan
+BV
+Bouvet Island
+BW
+Botswana
+BZ
+Belize
+CA
+Canada
+CC
+Cocos Islands
+CG
+Republic of Congo
+CH
+Switzerland
+CI
+Côte d'Ivoire (Ivory Coast)
+CK
+Cook Islands
+CL
+Chile
+CM
+Cameroon
+CN
+China
+CO
+Colombia
+CR
+Costa Rica
+CV
+Cape Verde
+CW
+Curaçao
+CX
+Christmas Island
+CY
+Cyprus
+CZ
+Czechia (Czech Republic)
+DE
+Germany
+DJ
+Djibouti
+DK
+Denmark
+DM
+Dominica
+DO
+Dominican Republic
+DZ
+Algeria
+EC
+Ecuador
+EE
+Estonia
+EG
+Egypt
+EH
+Western Sahara
+ER
+Eritrea
+ES
+Spain
+ET
+Ethiopia
+FI
+Finland
+FJ
+Fiji
+FK
+Falkland Islands
+FM
+Micronesia
+FO
+Faroe Islands
+FR
+France
+GA
+Gabon
+GB
+United Kingdom
+GD
+Grenada
+GE
+Georgia
+GF
+French Guiana
+GG
+Guernsey
+GH
+Ghana
+GI
+Gibraltar
+GL
+Greenland
+GM
+Gambia
+GN
+Guinea
+GP
+Guadeloupe
+GQ
+Equatorial Guinea
+GR
+Greece
+GS
+South Georgia and the South Sandwich Islands
+GT
+Guatemala
+GU
+Guam
+GW
+Guinea-Bissau
+GY
+Guyana
+HK
+Hong Kong
+HM
+Heard Island and McDonald Islands
+HN
+Honduras
+HR
+Croatia
+HU
+Hungary
+ID
+Indonesia
+IE
+Ireland
+IL
+Israel
+IM
+Isle of Man
+IN
+India
+IO
+British Indian Ocean Territory
+IQ
+Iraq
+IS
+Iceland
+IT
+Italy
+JE
+Jersey
+JM
+Jamaica
+JO
+Jordan
+JP
+Japan
+KE
+Kenya
+KG
+Kyrgyzstan
+KH
+Cambodia
+KI
+Kiribati
+KM
+Comoros
+KN
+Saint Kitts and Nevis
+KR
+South Korea
+KW
+Kuwait
+KY
+Cayman Islands
+KZ
+Kazakhstan
+LA
+Lao People's Democratic Republic (Laos)
+LB
+Lebanon
+LC
+Saint Lucia
+LI
+Liechtenstein
+LK
+Sri Lanka
+LR
+Liberia
+LS
+Lesotho
+LT
+Lithuania
+LU
+Luxembourg
+LV
+Latvia
+MA
+Morocco
+MC
+Monaco
+MD
+Moldova
+ME
+Montenegro
+MF
+Saint Martin
+MG
+Madagascar
+MH
+Marshall Islands
+MK
+Macedonia
+MN
+Mongolia
+MO
+Macao
+MP
+Northern Mariana Islands
+MQ
+Martinique
+MR
+Mauritania
+MS
+Montserrat
+MT
+Malta
+MU
+Mauritius
+MV
+Maldives
+MW
+Malawi
+MX
+Mexico
+MY
+Malaysia
+MZ
+Mozambique
+NA
+Namibia
+NC
+New Caledonia
+NE
+Niger
+NF
+Norfolk Island
+NG
+Nigeria
+NL
+Netherlands
+NO
+Norway
+NP
+Nepal
+NR
+Nauru
+NU
+Niue
+NZ
+New Zealand
+OM
+Oman
+PA
+Panama
+PE
+Peru
+PF
+French Polynesia
+PG
+Papua New Guinea
+PH
+Philippines
+PK
+Pakistan
+PL
+Poland
+PM
+Saint Pierre and Miquelon
+PN
+Pitcairn
+PR
+Puerto Rico
+PS
+Palestinian territories
+PT
+Portugal
+PW
+Palau
+PY
+Paraguay
+QA
+Qatar
+RE
+Reunion
+RO
+Romania
+RS
+Republic of Serbia
+RW
+Rwanda
+SA
+Saudi Arabia
+SB
+Solomon Islands
+SC
+Seychelles
+SE
+Sweden
+SG
+Singapore
+SH
+Saint Helena
+SI
+Slovenia
+SJ
+Svalbard and Jan Mayen
+SK
+Slovakia
+SL
+Sierra Leone
+SM
+San Marino
+SN
+Senegal
+SR
+Suriname
+ST
+São Tomé and Príncipe
+SV
+El Salvador
+SX
+Sint Maarten
+SZ
+Swaziland
+TC
+Turks and Caicos Islands
+TD
+Chad
+TF
+French Southern and Antarctic Lands
+TG
+Togo
+TH
+Thailand
+TJ
+Tajikistan
+TK
+Tokelau
+TL
+Timor-Leste
+TM
+Turkmenistan
+TN
+Tunisia
+TO
+Tonga
+TR
+Turkey
+TT
+Trinidad and Tobago
+TV
+Tuvalu
+TW
+Taiwan
+TZ
+Tanzania
+UA
+Ukraine
+UG
+Uganda
+UM
+United States Minor Outlying Islands
+US
+United States
+UY
+Uruguay
+UZ
+Uzbekistan
+VA
+Holy See (Vatican City)
+VC
+Saint Vincent and the Grenadines
+VG
+British Virgin Islands
+VI
+U.S. Virgin Islands
+VN
+Vietnam
+VU
+Vanuatu
+WF
+Wallis and Futuna
+WS
+Samoa
+XK
+Kosovo
+YT
+Mayotte
+ZA
+South Africa
+ZM
+Zambia
+Country code (unsupported)
+Two-letter code for a country that Paddle doesn't support sales to. Typically an ISO 3166-1 alpha-2 code, though Paddle uses a small number of codes that ISO doesn't currently assign.
+Values
+AF
+Afghanistan
+AQ
+Antarctica
+AN
+Netherlands Antilles. Withdrawn ISO 3166-1 code, succeeded by BQ, CW and SX.
+BY
+Belarus
+CD
+Democratic Republic of Congo
++ Show all values− Hide values
+CF
+Central African Republic
+CU
+Cuba
+CS
+Serbia and Montenegro. Withdrawn ISO 3166-1 code, succeeded by RS and ME.
+HT
+Haiti
+IR
+Iran
+KP
+North Korea
+LY
+Libya
+ML
+Mali
+MM
+Myanmar (Burma)
+NI
+Nicaragua
+RU
+Russia
+SO
+Somalia
+SS
+South Sudan
+SD
+Sudan
+SY
+Syria
+VE
+Venezuela
+YE
+Yemen
+ZW
+Zimbabwe
+unit_priceobjectrequired
+Override price. This price applies to customers located in the countries for this unit price override.
+amountstringrequired
+Amount in the lowest denomination for the currency, e.g. 10 USD = 1000 (cents). Although represented as a string, this value must be a valid integer.
+currency_codestringrequired
+Supported three-letter ISO 4217 currency code.
+Values
+USD
+United States Dollar
+EUR
+Euro
+GBP
+Pound Sterling
+JPY
+Japanese Yen
+AUD
+Australian Dollar
++ Show all values− Hide values
+CAD
+Canadian Dollar
+CHF
+Swiss Franc
+HKD
+Hong Kong Dollar
+SGD
+Singapore Dollar
+SEK
+Swedish Krona
+ARS
+Argentine Peso
+BRL
+Brazilian Real
+CLP
+Chilean Peso
+CNY
+Chinese Yuan
+COP
+Colombian Peso
+CZK
+Czech Koruna
+DKK
+Danish Krone
+HUF
+Hungarian Forint
+ILS
+Israeli Shekel
+INR
+Indian Rupee
+KRW
+South Korean Won
+MXN
+Mexican Peso
+NOK
+Norwegian Krone
+NZD
+New Zealand Dollar
+PEN
+Peruvian Sol
+PLN
+Polish Zloty
+RUB
+Russian Ruble
+THB
+Thai Baht
+TRY
+Turkish Lira
+TWD
+New Taiwan Dollar
+UAH
+Ukrainian Hryvnia
+VND
+Vietnamese Dong
+ZAR
+South African Rand
+allowancesarrayearly access
+Usage that this price grants for your usage balance units each billing period. Only allowed on recurring prices without a trial period. Transactions and subscriptions with these prices must be collected automatically, and can't use prorated billing modes when they change. At most one allowance for each usage balance unit, and at most 20 allowances in total. If omitted, this price doesn't grant any usage. Prices on one transaction or subscription that grant the same usage balance unit must have the same grant.rollover.
+Items: max 20, unique
+usage_balance_unit_idstringrequired
+Example: ubu_01kw8ta2j8x5t7q4v9m1kd6phz
+Paddle ID of the usage balance unit that this price grants.
+Pattern: ^ubu_[a-z\d]{26}$
+amountstringrequired
+Amount of the usage balance unit that this price grants each grant cycle, or each billing period when grant.cycle is null. On one-time prices, it's granted once per purchase. Paddle multiplies it by the item quantity. If "0", customers get a usage balance with nothing in it, so all their usage is recorded as overage.
+Max length: 45
+Pattern: ^(0|[1-9][0-9]{0,34})(\.[0-9]{1,9})?$
+grantobject | null
+How this allowance grants credit and how long that credit lasts. On a request, null or omitted means the defaults: one batch of credit per billing period, valid for the billing period, with no rollover. Responses always include the object, with cycle and duration resolved. On one-time prices, grant with a duration is required.
+cycleobject | null
+How often the customer gets a new batch of credit, for example monthly batches on an annual price. Can't be longer than the billing cycle. In responses this is always set: the billing cycle unless a different cycle was given. In requests, null or omitted means the billing cycle. Currently only null or a value equal to the billing cycle is accepted; other values return a validation error until grant cycles are released. Always null on one-time prices.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+durationobject | null
+How long each batch of credit is valid. In responses this is always set. On subscription prices, it's the billing cycle unless a different duration was given, and in requests null or omitted means the billing cycle. It can't be longer than cycle: use rollover to make credit last longer. Currently only null or a value equal to the billing cycle is accepted on subscription prices; other values return a validation error. On one-time prices, it's required: how long the credit lasts after purchase, up to 3 years.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+rolloverobject | null
+Extra time that the unused part of a batch stays usable after its duration ends. Added to the duration, so a monthly price with a rollover of 2 months grants credit that lasts about 3 months. The duration plus the rollover can't be longer than 3 years. null means no rollover: credit expires when the duration ends. If omitted, defaults to null. Returned as you sent it. Prices that grant the same usage balance unit must have the same rollover: 12 months and 1 year match, but 4 weeks and 1 month don't. Always null on one-time prices.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+quantityobject
+Example: {"minimum":1,"maximum":100}
+Limits on how many times the related product can be purchased at this price. Useful for discount campaigns. If omitted, defaults to 1-100.
+minimumintegerrequired
+Default: 1
+Example: 1
+Minimum quantity of the product related to this price that can be bought. Required if maximum set.
+Range: 1–999999999
+maximumintegerrequired
+Default: 100
+Example: 100
+Maximum quantity of the product related to this price that can be bought. Required if minimum set. Must be greater than or equal to the minimum value.
+Range: 1–999999999
+custom_dataobject | null
+Example: {"customer_reference_id":"abcd1234"}
+Your own structured key-value data.
+Response (201)
+dataobjectrequired
+Represents a price entity.
+idstringrequired
+Example: pri_01gsz8z1q1n00f12qt82y31smh
+Unique Paddle ID for this price, prefixed with pri_.
+Pattern: ^pri_[a-z\d]{26}$
+product_idstringrequired
+Example: pro_01gsz97mq9pa4fkyy0wqenepkz
+Paddle ID for the product that this price is for, prefixed with pro_.
+Pattern: ^pro_[a-z\d]{26}$
+descriptionstringrequired
+Internal description for this price, not shown to customers. Typically notes for your team.
+Length: 2–500
+typestringrequired
+Default: standard
+Type of item. Standard items are considered part of your catalog and are shown in the Paddle dashboard.
+Values
+custom
+Non-catalog item. Typically created for a specific transaction or subscription. Not returned when listing or shown in the Paddle dashboard.
+standard
+Standard item. Can be considered part of your catalog and reused across transactions and subscriptions easily.
+namestring | nullrequired
+Name of this price, shown to customers at checkout and on invoices. Typically describes how often the related product bills.
+Length: 1–150
+billing_cycleobject | nullrequired
+How often this price should be charged. null if price is non-recurring (one-time).
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+trial_periodobject | nullrequired
+Trial period for the product related to this price. The billing cycle begins once the trial period is over. null for no trial period. Requires billing_cycle.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+requires_payment_methodbooleanrequired
+Default: true
+Whether this price requires a payment method (true) or not (false) when trialing. If false, customers can sign up for subscription without entering their payment details, often referred to as a "cardless trial."
+unit_priceobject | null
+Trial price. Customers are billed this amount for the duration of the trial period. Applies to all customers except those in countries with unit_price_overrides. If null, customers are not charged during the trial.
+amountstringrequired
+Amount in the lowest denomination for the currency, e.g. 10 USD = 1000 (cents). Although represented as a string, this value must be a valid integer.
+currency_codestring
+Supported three-letter ISO 4217 currency code.
+Values
+USD
+United States Dollar
+EUR
+Euro
+GBP
+Pound Sterling
+JPY
+Japanese Yen
+AUD
+Australian Dollar
++ Show all values− Hide values
+CAD
+Canadian Dollar
+CHF
+Swiss Franc
+HKD
+Hong Kong Dollar
+SGD
+Singapore Dollar
+SEK
+Swedish Krona
+ARS
+Argentine Peso
+BRL
+Brazilian Real
+CLP
+Chilean Peso
+CNY
+Chinese Yuan
+COP
+Colombian Peso
+CZK
+Czech Koruna
+DKK
+Danish Krone
+HUF
+Hungarian Forint
+ILS
+Israeli Shekel
+INR
+Indian Rupee
+KRW
+South Korean Won
+MXN
+Mexican Peso
+NOK
+Norwegian Krone
+NZD
+New Zealand Dollar
+PEN
+Peruvian Sol
+PLN
+Polish Zloty
+RUB
+Russian Ruble
+THB
+Thai Baht
+TRY
+Turkish Lira
+TWD
+New Taiwan Dollar
+UAH
+Ukrainian Hryvnia
+VND
+Vietnamese Dong
+ZAR
+South African Rand
+unit_price_overridesarray
+List of unit price overrides for trial pricing. Use to override base trial price with a custom trial price and currency for a country or group of countries.
+Items: max 250
+country_codesarrayrequired
+Supported two-letter ISO 3166-1 alpha-2 country code. Customers located in the listed countries are charged the override price.
+Items: min 1, unique
+Country code (supported)
+Two-letter code for a country that Paddle supports sales to. Typically an ISO 3166-1 alpha-2 code, though Paddle uses a small number of codes that ISO doesn't currently assign.
+Values
+AD
+Andorra
+AE
+United Arab Emirates
+AG
+Antigua and Barbuda
+AI
+Anguilla
+AL
+Albania
++ Show all values− Hide values
+AM
+Armenia
+AO
+Angola
+AR
+Argentina
+AS
+American Samoa
+AT
+Austria
+AU
+Australia
+AW
+Aruba
+AX
+Åland Islands
+AZ
+Azerbaijan
+BA
+Bosnia and Herzegovina
+BB
+Barbados
+BD
+Bangladesh
+BE
+Belgium
+BF
+Burkina Faso
+BG
+Bulgaria
+BH
+Bahrain
+BI
+Burundi
+BJ
+Benin
+BL
+Saint Barthélemy
+BM
+Bermuda
+BN
+Brunei
+BO
+Bolivia
+BQ
+Caribbean Netherlands (Bonaire, Sint Eustatius, and Saba)
+BR
+Brazil
+BS
+Bahamas
+BT
+Bhutan
+BV
+Bouvet Island
+BW
+Botswana
+BZ
+Belize
+CA
+Canada
+CC
+Cocos Islands
+CG
+Republic of Congo
+CH
+Switzerland
+CI
+Côte d'Ivoire (Ivory Coast)
+CK
+Cook Islands
+CL
+Chile
+CM
+Cameroon
+CN
+China
+CO
+Colombia
+CR
+Costa Rica
+CV
+Cape Verde
+CW
+Curaçao
+CX
+Christmas Island
+CY
+Cyprus
+CZ
+Czechia (Czech Republic)
+DE
+Germany
+DJ
+Djibouti
+DK
+Denmark
+DM
+Dominica
+DO
+Dominican Republic
+DZ
+Algeria
+EC
+Ecuador
+EE
+Estonia
+EG
+Egypt
+EH
+Western Sahara
+ER
+Eritrea
+ES
+Spain
+ET
+Ethiopia
+FI
+Finland
+FJ
+Fiji
+FK
+Falkland Islands
+FM
+Micronesia
+FO
+Faroe Islands
+FR
+France
+GA
+Gabon
+GB
+United Kingdom
+GD
+Grenada
+GE
+Georgia
+GF
+French Guiana
+GG
+Guernsey
+GH
+Ghana
+GI
+Gibraltar
+GL
+Greenland
+GM
+Gambia
+GN
+Guinea
+GP
+Guadeloupe
+GQ
+Equatorial Guinea
+GR
+Greece
+GS
+South Georgia and the South Sandwich Islands
+GT
+Guatemala
+GU
+Guam
+GW
+Guinea-Bissau
+GY
+Guyana
+HK
+Hong Kong
+HM
+Heard Island and McDonald Islands
+HN
+Honduras
+HR
+Croatia
+HU
+Hungary
+ID
+Indonesia
+IE
+Ireland
+IL
+Israel
+IM
+Isle of Man
+IN
+India
+IO
+British Indian Ocean Territory
+IQ
+Iraq
+IS
+Iceland
+IT
+Italy
+JE
+Jersey
+JM
+Jamaica
+JO
+Jordan
+JP
+Japan
+KE
+Kenya
+KG
+Kyrgyzstan
+KH
+Cambodia
+KI
+Kiribati
+KM
+Comoros
+KN
+Saint Kitts and Nevis
+KR
+South Korea
+KW
+Kuwait
+KY
+Cayman Islands
+KZ
+Kazakhstan
+LA
+Lao People's Democratic Republic (Laos)
+LB
+Lebanon
+LC
+Saint Lucia
+LI
+Liechtenstein
+LK
+Sri Lanka
+LR
+Liberia
+LS
+Lesotho
+LT
+Lithuania
+LU
+Luxembourg
+LV
+Latvia
+MA
+Morocco
+MC
+Monaco
+MD
+Moldova
+ME
+Montenegro
+MF
+Saint Martin
+MG
+Madagascar
+MH
+Marshall Islands
+MK
+Macedonia
+MN
+Mongolia
+MO
+Macao
+MP
+Northern Mariana Islands
+MQ
+Martinique
+MR
+Mauritania
+MS
+Montserrat
+MT
+Malta
+MU
+Mauritius
+MV
+Maldives
+MW
+Malawi
+MX
+Mexico
+MY
+Malaysia
+MZ
+Mozambique
+NA
+Namibia
+NC
+New Caledonia
+NE
+Niger
+NF
+Norfolk Island
+NG
+Nigeria
+NL
+Netherlands
+NO
+Norway
+NP
+Nepal
+NR
+Nauru
+NU
+Niue
+NZ
+New Zealand
+OM
+Oman
+PA
+Panama
+PE
+Peru
+PF
+French Polynesia
+PG
+Papua New Guinea
+PH
+Philippines
+PK
+Pakistan
+PL
+Poland
+PM
+Saint Pierre and Miquelon
+PN
+Pitcairn
+PR
+Puerto Rico
+PS
+Palestinian territories
+PT
+Portugal
+PW
+Palau
+PY
+Paraguay
+QA
+Qatar
+RE
+Reunion
+RO
+Romania
+RS
+Republic of Serbia
+RW
+Rwanda
+SA
+Saudi Arabia
+SB
+Solomon Islands
+SC
+Seychelles
+SE
+Sweden
+SG
+Singapore
+SH
+Saint Helena
+SI
+Slovenia
+SJ
+Svalbard and Jan Mayen
+SK
+Slovakia
+SL
+Sierra Leone
+SM
+San Marino
+SN
+Senegal
+SR
+Suriname
+ST
+São Tomé and Príncipe
+SV
+El Salvador
+SX
+Sint Maarten
+SZ
+Swaziland
+TC
+Turks and Caicos Islands
+TD
+Chad
+TF
+French Southern and Antarctic Lands
+TG
+Togo
+TH
+Thailand
+TJ
+Tajikistan
+TK
+Tokelau
+TL
+Timor-Leste
+TM
+Turkmenistan
+TN
+Tunisia
+TO
+Tonga
+TR
+Turkey
+TT
+Trinidad and Tobago
+TV
+Tuvalu
+TW
+Taiwan
+TZ
+Tanzania
+UA
+Ukraine
+UG
+Uganda
+UM
+United States Minor Outlying Islands
+US
+United States
+UY
+Uruguay
+UZ
+Uzbekistan
+VA
+Holy See (Vatican City)
+VC
+Saint Vincent and the Grenadines
+VG
+British Virgin Islands
+VI
+U.S. Virgin Islands
+VN
+Vietnam
+VU
+Vanuatu
+WF
+Wallis and Futuna
+WS
+Samoa
+XK
+Kosovo
+YT
+Mayotte
+ZA
+South Africa
+ZM
+Zambia
+Country code (unsupported)
+Two-letter code for a country that Paddle doesn't support sales to. Typically an ISO 3166-1 alpha-2 code, though Paddle uses a small number of codes that ISO doesn't currently assign.
+Values
+AF
+Afghanistan
+AQ
+Antarctica
+AN
+Netherlands Antilles. Withdrawn ISO 3166-1 code, succeeded by BQ, CW and SX.
+BY
+Belarus
+CD
+Democratic Republic of Congo
++ Show all values− Hide values
+CF
+Central African Republic
+CU
+Cuba
+CS
+Serbia and Montenegro. Withdrawn ISO 3166-1 code, succeeded by RS and ME.
+HT
+Haiti
+IR
+Iran
+KP
+North Korea
+LY
+Libya
+ML
+Mali
+MM
+Myanmar (Burma)
+NI
+Nicaragua
+RU
+Russia
+SO
+Somalia
+SS
+South Sudan
+SD
+Sudan
+SY
+Syria
+VE
+Venezuela
+YE
+Yemen
+ZW
+Zimbabwe
+unit_priceobjectrequired
+Override price. This price applies to customers located in the countries for this unit price override.
+amountstringrequired
+Amount in the lowest denomination for the currency, e.g. 10 USD = 1000 (cents). Although represented as a string, this value must be a valid integer.
+currency_codestring
+Supported three-letter ISO 4217 currency code.
+Values
+USD
+United States Dollar
+EUR
+Euro
+GBP
+Pound Sterling
+JPY
+Japanese Yen
+AUD
+Australian Dollar
++ Show all values− Hide values
+CAD
+Canadian Dollar
+CHF
+Swiss Franc
+HKD
+Hong Kong Dollar
+SGD
+Singapore Dollar
+SEK
+Swedish Krona
+ARS
+Argentine Peso
+BRL
+Brazilian Real
+CLP
+Chilean Peso
+CNY
+Chinese Yuan
+COP
+Colombian Peso
+CZK
+Czech Koruna
+DKK
+Danish Krone
+HUF
+Hungarian Forint
+ILS
+Israeli Shekel
+INR
+Indian Rupee
+KRW
+South Korean Won
+MXN
+Mexican Peso
+NOK
+Norwegian Krone
+NZD
+New Zealand Dollar
+PEN
+Peruvian Sol
+PLN
+Polish Zloty
+RUB
+Russian Ruble
+THB
+Thai Baht
+TRY
+Turkish Lira
+TWD
+New Taiwan Dollar
+UAH
+Ukrainian Hryvnia
+VND
+Vietnamese Dong
+ZAR
+South African Rand
+tax_modestringrequired
+Default: account_setting
+How tax is calculated for this price.
+Values
+account_setting
+Prices use the setting from your account.
+external
+Prices are exclusive of tax.
+internal
+Prices are inclusive of tax.
+location
+Prices are inclusive or exclusive of tax, depending on the country of the transaction.
+unit_priceobjectrequired
+Base price. This price applies to all customers, except for customers located in countries where you have unit_price_overrides.
+amountstringrequired
+Amount in the lowest denomination for the currency, e.g. 10 USD = 1000 (cents). Although represented as a string, this value must be a valid integer.
+currency_codestringrequired
+Supported three-letter ISO 4217 currency code.
+Values
+USD
+United States Dollar
+EUR
+Euro
+GBP
+Pound Sterling
+JPY
+Japanese Yen
+AUD
+Australian Dollar
++ Show all values− Hide values
+CAD
+Canadian Dollar
+CHF
+Swiss Franc
+HKD
+Hong Kong Dollar
+SGD
+Singapore Dollar
+SEK
+Swedish Krona
+ARS
+Argentine Peso
+BRL
+Brazilian Real
+CLP
+Chilean Peso
+CNY
+Chinese Yuan
+COP
+Colombian Peso
+CZK
+Czech Koruna
+DKK
+Danish Krone
+HUF
+Hungarian Forint
+ILS
+Israeli Shekel
+INR
+Indian Rupee
+KRW
+South Korean Won
+MXN
+Mexican Peso
+NOK
+Norwegian Krone
+NZD
+New Zealand Dollar
+PEN
+Peruvian Sol
+PLN
+Polish Zloty
+RUB
+Russian Ruble
+THB
+Thai Baht
+TRY
+Turkish Lira
+TWD
+New Taiwan Dollar
+UAH
+Ukrainian Hryvnia
+VND
+Vietnamese Dong
+ZAR
+South African Rand
+unit_price_overridesarrayrequired
+List of unit price overrides. Use to override the base price with a custom price and currency for a country or group of countries.
+Items: max 250
+country_codesarrayrequired
+Supported two-letter ISO 3166-1 alpha-2 country code. Customers located in the listed countries are charged the override price.
+Items: min 1, unique
+Country code (supported)
+Two-letter code for a country that Paddle supports sales to. Typically an ISO 3166-1 alpha-2 code, though Paddle uses a small number of codes that ISO doesn't currently assign.
+Values
+AD
+Andorra
+AE
+United Arab Emirates
+AG
+Antigua and Barbuda
+AI
+Anguilla
+AL
+Albania
++ Show all values− Hide values
+AM
+Armenia
+AO
+Angola
+AR
+Argentina
+AS
+American Samoa
+AT
+Austria
+AU
+Australia
+AW
+Aruba
+AX
+Åland Islands
+AZ
+Azerbaijan
+BA
+Bosnia and Herzegovina
+BB
+Barbados
+BD
+Bangladesh
+BE
+Belgium
+BF
+Burkina Faso
+BG
+Bulgaria
+BH
+Bahrain
+BI
+Burundi
+BJ
+Benin
+BL
+Saint Barthélemy
+BM
+Bermuda
+BN
+Brunei
+BO
+Bolivia
+BQ
+Caribbean Netherlands (Bonaire, Sint Eustatius, and Saba)
+BR
+Brazil
+BS
+Bahamas
+BT
+Bhutan
+BV
+Bouvet Island
+BW
+Botswana
+BZ
+Belize
+CA
+Canada
+CC
+Cocos Islands
+CG
+Republic of Congo
+CH
+Switzerland
+CI
+Côte d'Ivoire (Ivory Coast)
+CK
+Cook Islands
+CL
+Chile
+CM
+Cameroon
+CN
+China
+CO
+Colombia
+CR
+Costa Rica
+CV
+Cape Verde
+CW
+Curaçao
+CX
+Christmas Island
+CY
+Cyprus
+CZ
+Czechia (Czech Republic)
+DE
+Germany
+DJ
+Djibouti
+DK
+Denmark
+DM
+Dominica
+DO
+Dominican Republic
+DZ
+Algeria
+EC
+Ecuador
+EE
+Estonia
+EG
+Egypt
+EH
+Western Sahara
+ER
+Eritrea
+ES
+Spain
+ET
+Ethiopia
+FI
+Finland
+FJ
+Fiji
+FK
+Falkland Islands
+FM
+Micronesia
+FO
+Faroe Islands
+FR
+France
+GA
+Gabon
+GB
+United Kingdom
+GD
+Grenada
+GE
+Georgia
+GF
+French Guiana
+GG
+Guernsey
+GH
+Ghana
+GI
+Gibraltar
+GL
+Greenland
+GM
+Gambia
+GN
+Guinea
+GP
+Guadeloupe
+GQ
+Equatorial Guinea
+GR
+Greece
+GS
+South Georgia and the South Sandwich Islands
+GT
+Guatemala
+GU
+Guam
+GW
+Guinea-Bissau
+GY
+Guyana
+HK
+Hong Kong
+HM
+Heard Island and McDonald Islands
+HN
+Honduras
+HR
+Croatia
+HU
+Hungary
+ID
+Indonesia
+IE
+Ireland
+IL
+Israel
+IM
+Isle of Man
+IN
+India
+IO
+British Indian Ocean Territory
+IQ
+Iraq
+IS
+Iceland
+IT
+Italy
+JE
+Jersey
+JM
+Jamaica
+JO
+Jordan
+JP
+Japan
+KE
+Kenya
+KG
+Kyrgyzstan
+KH
+Cambodia
+KI
+Kiribati
+KM
+Comoros
+KN
+Saint Kitts and Nevis
+KR
+South Korea
+KW
+Kuwait
+KY
+Cayman Islands
+KZ
+Kazakhstan
+LA
+Lao People's Democratic Republic (Laos)
+LB
+Lebanon
+LC
+Saint Lucia
+LI
+Liechtenstein
+LK
+Sri Lanka
+LR
+Liberia
+LS
+Lesotho
+LT
+Lithuania
+LU
+Luxembourg
+LV
+Latvia
+MA
+Morocco
+MC
+Monaco
+MD
+Moldova
+ME
+Montenegro
+MF
+Saint Martin
+MG
+Madagascar
+MH
+Marshall Islands
+MK
+Macedonia
+MN
+Mongolia
+MO
+Macao
+MP
+Northern Mariana Islands
+MQ
+Martinique
+MR
+Mauritania
+MS
+Montserrat
+MT
+Malta
+MU
+Mauritius
+MV
+Maldives
+MW
+Malawi
+MX
+Mexico
+MY
+Malaysia
+MZ
+Mozambique
+NA
+Namibia
+NC
+New Caledonia
+NE
+Niger
+NF
+Norfolk Island
+NG
+Nigeria
+NL
+Netherlands
+NO
+Norway
+NP
+Nepal
+NR
+Nauru
+NU
+Niue
+NZ
+New Zealand
+OM
+Oman
+PA
+Panama
+PE
+Peru
+PF
+French Polynesia
+PG
+Papua New Guinea
+PH
+Philippines
+PK
+Pakistan
+PL
+Poland
+PM
+Saint Pierre and Miquelon
+PN
+Pitcairn
+PR
+Puerto Rico
+PS
+Palestinian territories
+PT
+Portugal
+PW
+Palau
+PY
+Paraguay
+QA
+Qatar
+RE
+Reunion
+RO
+Romania
+RS
+Republic of Serbia
+RW
+Rwanda
+SA
+Saudi Arabia
+SB
+Solomon Islands
+SC
+Seychelles
+SE
+Sweden
+SG
+Singapore
+SH
+Saint Helena
+SI
+Slovenia
+SJ
+Svalbard and Jan Mayen
+SK
+Slovakia
+SL
+Sierra Leone
+SM
+San Marino
+SN
+Senegal
+SR
+Suriname
+ST
+São Tomé and Príncipe
+SV
+El Salvador
+SX
+Sint Maarten
+SZ
+Swaziland
+TC
+Turks and Caicos Islands
+TD
+Chad
+TF
+French Southern and Antarctic Lands
+TG
+Togo
+TH
+Thailand
+TJ
+Tajikistan
+TK
+Tokelau
+TL
+Timor-Leste
+TM
+Turkmenistan
+TN
+Tunisia
+TO
+Tonga
+TR
+Turkey
+TT
+Trinidad and Tobago
+TV
+Tuvalu
+TW
+Taiwan
+TZ
+Tanzania
+UA
+Ukraine
+UG
+Uganda
+UM
+United States Minor Outlying Islands
+US
+United States
+UY
+Uruguay
+UZ
+Uzbekistan
+VA
+Holy See (Vatican City)
+VC
+Saint Vincent and the Grenadines
+VG
+British Virgin Islands
+VI
+U.S. Virgin Islands
+VN
+Vietnam
+VU
+Vanuatu
+WF
+Wallis and Futuna
+WS
+Samoa
+XK
+Kosovo
+YT
+Mayotte
+ZA
+South Africa
+ZM
+Zambia
+Country code (unsupported)
+Two-letter code for a country that Paddle doesn't support sales to. Typically an ISO 3166-1 alpha-2 code, though Paddle uses a small number of codes that ISO doesn't currently assign.
+Values
+AF
+Afghanistan
+AQ
+Antarctica
+AN
+Netherlands Antilles. Withdrawn ISO 3166-1 code, succeeded by BQ, CW and SX.
+BY
+Belarus
+CD
+Democratic Republic of Congo
++ Show all values− Hide values
+CF
+Central African Republic
+CU
+Cuba
+CS
+Serbia and Montenegro. Withdrawn ISO 3166-1 code, succeeded by RS and ME.
+HT
+Haiti
+IR
+Iran
+KP
+North Korea
+LY
+Libya
+ML
+Mali
+MM
+Myanmar (Burma)
+NI
+Nicaragua
+RU
+Russia
+SO
+Somalia
+SS
+South Sudan
+SD
+Sudan
+SY
+Syria
+VE
+Venezuela
+YE
+Yemen
+ZW
+Zimbabwe
+unit_priceobjectrequired
+Override price. This price applies to customers located in the countries for this unit price override.
+amountstringrequired
+Amount in the lowest denomination for the currency, e.g. 10 USD = 1000 (cents). Although represented as a string, this value must be a valid integer.
+currency_codestringrequired
+Supported three-letter ISO 4217 currency code.
+Values
+USD
+United States Dollar
+EUR
+Euro
+GBP
+Pound Sterling
+JPY
+Japanese Yen
+AUD
+Australian Dollar
++ Show all values− Hide values
+CAD
+Canadian Dollar
+CHF
+Swiss Franc
+HKD
+Hong Kong Dollar
+SGD
+Singapore Dollar
+SEK
+Swedish Krona
+ARS
+Argentine Peso
+BRL
+Brazilian Real
+CLP
+Chilean Peso
+CNY
+Chinese Yuan
+COP
+Colombian Peso
+CZK
+Czech Koruna
+DKK
+Danish Krone
+HUF
+Hungarian Forint
+ILS
+Israeli Shekel
+INR
+Indian Rupee
+KRW
+South Korean Won
+MXN
+Mexican Peso
+NOK
+Norwegian Krone
+NZD
+New Zealand Dollar
+PEN
+Peruvian Sol
+PLN
+Polish Zloty
+RUB
+Russian Ruble
+THB
+Thai Baht
+TRY
+Turkish Lira
+TWD
+New Taiwan Dollar
+UAH
+Ukrainian Hryvnia
+VND
+Vietnamese Dong
+ZAR
+South African Rand
+allowancesarrayearly access
+Usage that this price grants for your usage balance units each billing period. At most one allowance for each usage balance unit, and at most 20 allowances in total. Empty if this price doesn't grant any usage.
+Items: max 20, unique
+usage_balance_unit_idstringrequired
+Example: ubu_01kw8ta2j8x5t7q4v9m1kd6phz
+Paddle ID of the usage balance unit that this price grants.
+Pattern: ^ubu_[a-z\d]{26}$
+amountstringrequired
+Amount of the usage balance unit that this price grants each grant cycle, or each billing period when grant.cycle is null. On one-time prices, it's granted once per purchase. Paddle multiplies it by the item quantity. If "0", customers get a usage balance with nothing in it, so all their usage is recorded as overage.
+Max length: 45
+Pattern: ^(0|[1-9][0-9]{0,34})(\.[0-9]{1,9})?$
+grantobject | null
+How this allowance grants credit and how long that credit lasts. On a request, null or omitted means the defaults: one batch of credit per billing period, valid for the billing period, with no rollover. Responses always include the object, with cycle and duration resolved. On one-time prices, grant with a duration is required.
+cycleobject | null
+How often the customer gets a new batch of credit, for example monthly batches on an annual price. Can't be longer than the billing cycle. In responses this is always set: the billing cycle unless a different cycle was given. In requests, null or omitted means the billing cycle. Currently only null or a value equal to the billing cycle is accepted; other values return a validation error until grant cycles are released. Always null on one-time prices.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+durationobject | null
+How long each batch of credit is valid. In responses this is always set. On subscription prices, it's the billing cycle unless a different duration was given, and in requests null or omitted means the billing cycle. It can't be longer than cycle: use rollover to make credit last longer. Currently only null or a value equal to the billing cycle is accepted on subscription prices; other values return a validation error. On one-time prices, it's required: how long the credit lasts after purchase, up to 3 years.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+rolloverobject | null
+Extra time that the unused part of a batch stays usable after its duration ends. Added to the duration, so a monthly price with a rollover of 2 months grants credit that lasts about 3 months. The duration plus the rollover can't be longer than 3 years. null means no rollover: credit expires when the duration ends. If omitted, defaults to null. Returned as you sent it. Prices that grant the same usage balance unit must have the same rollover: 12 months and 1 year match, but 4 weeks and 1 month don't. Always null on one-time prices.
+intervalstringrequired
+Unit of time.
+Values
+day
+week
+month
+year
+frequencyintegerrequired
+Amount of time.
+Min: 1
+quantityobjectrequired
+Example: {"minimum":1,"maximum":100}
+Limits on how many times the related product can be purchased at this price. Useful for discount campaigns.
+minimumintegerrequired
+Default: 1
+Example: 1
+Minimum quantity of the product related to this price that can be bought. Required if maximum set.
+Range: 1–999999999
+maximumintegerrequired
+Default: 100
+Example: 100
+Maximum quantity of the product related to this price that can be bought. Required if minimum set. Must be greater than or equal to the minimum value.
+Range: 1–999999999
+statusstringrequired
+Default: active
+Whether this entity can be used in Paddle.
+Values
+active
+Entity is active and can be used.
+archived
+Entity is archived, so can't be used.
+custom_dataobject | nullrequired
+Example: {"customer_reference_id":"abcd1234"}
+Your own structured key-value data.
+import_metaobject | nullrequired
+Import information for this entity. null if this entity is not imported.
+external_idstring | null
+Example: 9b95b0b8-e10f-441a-862e-1936a6d818ab
+Reference or identifier for this entity from the provider where it was imported from.
+Length: 1–200
+imported_fromstringrequired
+Example: paddle_classic
+Name of the platform or provider where this entity was imported from.
+Length: 1–200
+created_atstring (date-time)required
+Example:
+RFC 3339 datetime string of when this entity was created. Set automatically by Paddle.
+updated_atstring (date-time)required
+Example:
+RFC 3339 datetime string of when this entity was updated. Set automatically by Paddle.
+metaobjectrequired
+Information about this response.
+request_idstringrequired
+Example: b15ec92e-8688-40d4-a04d-f44cbec93355
+Unique ID for the request relating to this response. Provide this when contacting Paddle support about a specific request.
+RequestResponse
+Request
+{
+"description": "Monthly (per seat) with 14 day paid trial",
+"name": "Monthly (per seat)",
+"product_id": "pro_01htz88xpr0mm7b3ta2pjkr7w2",
+"unit_price": {
+"amount": "500",
+"currency_code": "USD"
+},
+"billing_cycle": {
+"interval": "month",
+"frequency": 1
+},
+"trial_period": {
+"interval": "day",
+"frequency": 14,
+"requires_payment_method": true,
+"unit_price": {
+"amount": "100",
+"currency_code": "USD"
+}
+},
+"tax_mode": "account_setting"
+}
+Response
+{
+"data": {
+"id": "pri_01hv0vax6rv18t4tamj848ne4d",
+"product_id": "pro_01htz88xpr0mm7b3ta2pjkr7w2",
+"type": "standard",
+"description": "Monthly (per seat) with 14 day paid trial",
+"name": "Monthly (per seat)",
+"billing_cycle": {
+"interval": "month",
+"frequency": 1
+},
+"trial_period": {
+"interval": "day",
+"frequency": 14,
+"requires_payment_method": true,
+"unit_price": {
+"amount": "100",
+"currency_code": "USD"
+}
+},
+"tax_mode": "account_setting",
+"unit_price": {
+"amount": "500",
+"currency_code": "USD"
+},
+"unit_price_overrides": [],
+"custom_data": null,
+"status": "active",
+"quantity": {
+"minimum": 1,
+"maximum": 100
+},
+"import_meta": null,
+"created_at": "",
+"updated_at": ""
+},
+"meta": {
+"request_id": "9e7f51e8-838b-4b2c-b0fa-d52d0593354c"
+}
+}
+Was this page helpful?
+Yes, helpfulNo, not helpfulI have feedback

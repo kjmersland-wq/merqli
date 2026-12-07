@@ -1,0 +1,18 @@
+{
+ "https://docs.stripe.com/payments/managed-payments/eligibility": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "a52a51e9432730df3e532683a5952c749a7dccbe9c1afe3c107ed485a4ade258",
+  "text_file": "ff7cac158bcd.txt",
+  "unwatchable": false
+ },
+ "https://stripe.com/managed-payments": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "b4ddc9e1b4ed2c27f0ac61c1411cb7e81194f3c366b67f76991353d5f77b5889",
+  "text_file": "cbb7d8c17ae5.txt",
+  "unwatchable": false
+ }
+}

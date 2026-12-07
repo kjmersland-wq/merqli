@@ -1,0 +1,110 @@
+All-in-One Pricing.
+Lower Total Cost of Ownership.
+Unlike PSPs like Stripe, FastSpring doesn’t add fees for each feature you use on our platform. Instead, we offer simple, flat-rate pricing that empowers you to manage payment processing, subscriptions, global tax collection and remittance, localized payment methods and currency — and much more.
+Get your pricing quote
+Stop Paying Extra for Multiple Platforms
+Capability Area
+Stripe
+FastSpring
+Checkout
+Included
+Included
+Payment processing
+Included
+Included
+International payment processing
+Extra cost
+Included
+Advanced payment methods
+Not included
+Included
+Extensive currency localization
+Not included
+Included
+Subscription management
+Extra cost
+Included
+Free fraud prevention
+Not included
+Included
+B2B invoicing
+Extra cost
+Included
+Interactive B2B quotes
+Not included
+Included
+Dashboards & reporting
+Extra cost
+Included
+Collect VAT/sales taxes on your behalf
+Extra cost
+Included
+Remit VAT/sales taxes on your behalf
+Not included
+Included
+Need to hire an accountant to file your international VAT/sales taxes
+Extra cost
+Not needed
+Discounted rates available for ACH and wire transfer transactions.
+Build A Custom Quote
+Step 1 of 2
+Enter the requested information below so that we can provide an accurate quote that is tailored to your needs.
+Website *
+Product type *
+Select…
+SaaS
+Downloadable Software
+Digital Products
+Video Games
+Mobile Apps
+Online Course/Membership
+Physical Goods
+Services
+Other
+Gross Transaction Volume per month
+?
+Estimate the monthly Gross Transaction Value you will charge through FastSpring.
+Estimate the monthly Gross Transaction Value you will charge through FastSpring
+$0
+$
+$100M
+Transactions per month
+?
+Enter the monthly transactions you will charge through FastSpring.
+Enter the monthly transactions you will charge through FastSpring
+0
+500,000
+Geographic split (percentage)
+?
+Enter the percentage of your revenue from each region.
+Enter the percentage of your revenue from each region
+North America
+Europe
+Asia
+Rest of World
+Next →
+Enter your contact information so we can provide your custom quote.
+We were focused on not only finding an e-commerce platform that worked but also on building a relationship and partnership, which I believe is very important. You don’t want to buy something and then be alone. You need a good partnership. In the end, we picked FastSpring because they showed us they wanted to be a true partner.
+Frequently Asked Questions
+How does FastSpring’s pricing work?
+FastSpring’s team will work with you to determine simple, flat-rate pricing based on transaction type and your volume of business — pricing that includes access to every feature and tool in the FastSpring platform.
+Do you have a subscription fee?
+Our pricing works on a revenue-sharing model and our fees vary depending on the transaction volume you move through FastSpring. This is best discussed during a meeting with an Account Executive to find out what pricing adapts best to your business needs.
+What is the minimum transaction volume you expect us to move through FastSpring?
+As your digital commerce partner, our goal is to make your business grow no matter your current transaction volume. As such, we have no minimum transaction volume.
+When and how do I pay for FastSpring?
+FastSpring operates on a revenue-sharing model. So, when your buyers purchase a product from you, FastSpring charges a small commission from that transaction. Your funds are distributed to you with FastSpring’s fees automatically withheld.
+How does FastSpring’s price compare to other solutions?
+When comparing FastSpring to other providers, it is important to understand the standard you are comparing us against. To best understand these distinctions, our global payment experts can walk you through the differences between any other specific provider. Use our request a demo form for more information.
+Can we use you as a payment processor only and pay just for that?
+No. Unlike point-solutions that solve only the payment processing part of your business, FastSpring is a full-stack solution with an all-in-one price; however, certain FastSpring features can be used independently. Request a demo and one of our global payment specialists can help you learn more.
+Can we get a discount?
+Pricing is typically based on volume of sales and custom rates can be negotiated in conversation with our Sales team.
+Where can I learn more about FastSpring’s security, compliance, and privacy practices?
+FastSpring is committed to protecting your business and your customers. Visit our Trust Center to learn about our comprehensive security measures, compliance certifications, data privacy policies, and how we ensure the safety of your transactions.
+FastSpring is more than payment processing. We’re your merchant of record.
+FastSpring’s merchant of record model is a unique service available to sellers of SaaS, software, and digital goods — anywhere in the world. A merchant of record (Like FastSpring!) will process payments, deliver revenue, collect and remit sales taxes, manage your subscriptions, monitor fraud, increase approval rates, keep you compliant, and respond to any audits related to sales taxes or VAT — so you don’t have to.
+Learn More
+Ready to Get Started?
+Getting started with FastSpring to build your app2web and web2app flows is easy. Chat with one of our solutions consultants to understand exactly how FastSpring can support your game.
+Schedule Demo

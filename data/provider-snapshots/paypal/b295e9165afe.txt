@@ -1,0 +1,56 @@
+On this page
+Simulate webhook event
+Copy for LLM
+View as Markdown
+API Spec (JSON)
+API Spec (YAML)
+Compact modeHides field descriptions and other prose for a more compact, scannable view of the API reference.
+Compact modeHides field descriptions and other prose for a more compact, scannable view of the API reference.Copy / Export
+Copy for LLM
+View as Markdown
+API Spec (JSON)
+API Spec (YAML)
+Simulates a webhook event. In the JSON request body, specify a sample payload.
+You need to subscribe to the following webhook events for Pay upon Invoice:
+EventTrigger
+PAYMENT.CAPTURE.COMPLETEDA payment capture completes.
+PAYMENT.CAPTURE.DENIEDA payment capture is denied.
+CHECKOUT.PAYMENT-APPROVAL.REVERSEDPayPal reverses a payment capture.
+Authorization
+AuthorizationBearer <token>
+FlowClient CredentialsToken URLhttps://api-m.sandbox.paypal.com/v1/oauth2/tokenInheader
+Scopes
+Access/update Webhooks.https://uri.paypal.com/services/applications/webhooks
+Request Body
+application/json
+TypeScript Definitions
+Use the request body type in TypeScript.
+Copy
+webhook_idstringOptional
+The ID of the webhook. If omitted, the URL is required.
+Match^[a-zA-Z0-9]+$Length0 <= length <= 50
+urlstringOptional
+The URL for the webhook endpoint. If omitted, the webhook ID is required.
+FormaturiLength0 <= length <= 2048
+event_typestringRequired
+The event name. Specify one of the subscribed events. For each request, provide only one event.
+Match^[a-zA-Z0-9.]+$Length0 <= length <= 50
+resource_versionstringOptional
+The identifier for event type ex: 1.0/2.0 etc.
+Response Body
+202
+application/json
+default
+application/json
+This request sample is auto-generated from the schema. Values are placeholders, not real data.
+cURL
+JavaScript
+Go
+Python
+Java
+C#
+Rust
+curl -X POST "https://example.com/v1/notifications/simulate-event" \ -H "Content-Type: application/json" \ -d '{ "event_type": "string" }'
+202default
+This response sample is auto-generated from the schema. Values are placeholders, not real data.
+{ "id": "string", "create_time": "", "resource_type": "string", "event_version": "string", "event_type": "string", "summary": "string", "resource_version": "string", "resource": {}, "links": [ { "href": "string", "rel": "string", "method": "GET" } ]}

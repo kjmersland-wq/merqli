@@ -1,0 +1,114 @@
+{
+ "https://developer.paddle.com/api-reference/notification-settings/create-notification-setting": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "3da05eb4939e1af3e409b60b86a202d24b27d273fc524aabcf28a0c1c4f0dc65",
+  "text_file": "a9aa2c4969c8.txt",
+  "unwatchable": false
+ },
+ "https://developer.paddle.com/api-reference/prices/create-price": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "67c37b7aefc1609f0036c11ffedf25d07ce7c6ceadd8eed1a05ae010398b7933",
+  "text_file": "972440a022b9.txt",
+  "unwatchable": false
+ },
+ "https://developer.paddle.com/api-reference/products/create-product": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "c004c10f4c2a0f2a72a3f1428ab032c51fb0d11bf2119b507ddac2d964878b65",
+  "text_file": "dbe419a80f2f.txt",
+  "unwatchable": false
+ },
+ "https://developer.paddle.com/api-reference/transactions/create-transaction": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "cca44661c70dbb7b564b70102ed6f3cd5ade238f4dea6a620bf4a8a7a9751ab0",
+  "text_file": "ded369666c07.txt",
+  "unwatchable": false
+ },
+ "https://developer.paddle.com/build/go-live-checklist": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "efb08f1bd3483ba88af7d39f2206431d7e6a96fff1e76d8b3e2e99d6901c4a1b",
+  "text_file": "5eef4eec05a4.txt",
+  "unwatchable": false
+ },
+ "https://developer.paddle.com/sdks/ai/paddle-mcp": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "99250a095ecd449ce2123b0667e0755b89d4a6b50fd4d7b001dcdfdb1835c92a",
+  "text_file": "c2c8d789777e.txt",
+  "unwatchable": false
+ },
+ "https://developer.paddle.com/sdks/libraries/python": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "a0e70e49c6d474fe68f7f110ad5046e1680849f93cce59a38fe4129f50bdabec",
+  "text_file": "138ba860b744.txt",
+  "unwatchable": false
+ },
+ "https://developer.paddle.com/sdks/sandbox": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "d9e1b0a51529160e55e866abf95f46c081eaba9ed57679bf07ff1c212a812cff",
+  "text_file": "a4479a68c7d2.txt",
+  "unwatchable": false
+ },
+ "https://developer.paddle.com/webhooks/simulator/test-webhooks": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "b27a73444c140a5c37931d007365f54f06495d0ac9907729a88220d3559cda30",
+  "text_file": "38378f9749b7.txt",
+  "unwatchable": false
+ },
+ "https://www.paddle.com/help": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "70b8f7b65f84a1a6662691630eb10135d40dc279b362ddf7de070e626cdbd6ea",
+  "text_file": "d4064fdc1b38.txt",
+  "unwatchable": false
+ },
+ "https://www.paddle.com/help/start/account-verification/what-is-account-verification": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "0f5a0bfa1e95f02503276a5674a152834a5b7de77f87be3cb885e079e6db1e2b",
+  "text_file": "f288c61b061e.txt",
+  "unwatchable": false
+ },
+ "https://www.paddle.com/help/start/intro-to-paddle/how-paddle-is-able-to-take-on-your-vat-and-tax-responsibilities": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "65e2b20774b20cf4d09cc3b85677d70570f8b59755d4918ab7d8c6f8b10d0174",
+  "text_file": "8af39740bd24.txt",
+  "unwatchable": false
+ },
+ "https://www.paddle.com/pricing": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "90d8ecd5b0f3c93a2e06116549b854b2edafb4b5d0de7a74b544cf36dbde2964",
+  "text_file": "96566d071ed3.txt",
+  "unwatchable": false
+ },
+ "https://www.paddle.com/seller-guides/seller-handbook": {
+  "consecutive_failures": 0,
+  "fetched_at": "2026-12-07T05:08:44Z",
+  "last_error": null,
+  "sha256": "d88241dff35fbc64f3cc651fc4f07dfcb88329a895106ce58151b811555ff904",
+  "text_file": "e54d51ce08b6.txt",
+  "unwatchable": false
+ }
+}
