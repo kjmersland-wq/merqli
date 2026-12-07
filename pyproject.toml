@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "merqli"
 version = "0.0.1"
-description = "One Python API for Stripe, Dodo, Freemius, Polar and Paddle billing, plus Merchant-of-Record and compliance helpers."
+description = "Pick a payment provider and set it up: provider finder, site check, webhook verification and local test tooling for Stripe, Dodo Payments, Freemius, Paddle and Polar."
 readme = "sdk/README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

@@ -27,31 +27,49 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Without the two secrets nothing can be deployed. On a push that is a warning, not a red
+      # build; a manual run ("Run workflow") fails loudly so the missing setup is not ignored.
+      - name: Check Cloudflare secrets
+        id: secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "have=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=false" >> "$GITHUB_OUTPUT"
+            msg="The repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are missing, so merqli-api was NOT deployed (see docs/DEPLOY.md Part C)."
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "::error::$msg"; exit 1; fi
+            echo "::warning::$msg"
+          fi
+
       - uses: astral-sh/setup-uv@v6
+        if: steps.secrets.outputs.have == 'true'
         with:
           version: ">=0.13.4"
 
       - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.have == 'true'
         with:
           node-version-file: .node-version
 
       - name: Install wrangler (pinned in package-lock.json)
+        if: steps.secrets.outputs.have == 'true'
         working-directory: worker/api
         run: npm ci
 
       - name: Deploy with pywrangler
+        if: steps.secrets.outputs.have == 'true'
         working-directory: worker/api
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Add the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see docs/DEPLOY.md Part C)."
-            exit 1
-          fi
           uv run pywrangler deploy
 
       - name: Smoke test /health
+        if: steps.secrets.outputs.have == 'true'
         run: |
           for i in 1 2 3 4 5 6; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$API_BASE/health" || true)
@@ -61,6 +79,7 @@ jobs:
           echo "::error::GET /health did not return 200"; exit 1
 
       - name: Smoke test POST /api/scan streams
+        if: steps.secrets.outputs.have == 'true'
         run: |
           curl -sS -N --max-time 40 -X POST "$API_BASE/api/scan" \
             -H "Origin: $WEB_ORIGIN" -H "content-type: application/json" \

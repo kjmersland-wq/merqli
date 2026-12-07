@@ -39,7 +39,7 @@ It is **not** a payment processor, not a tax authority, and not legal or account
 
 ## Product name and domains
 
-Placeholder brand: **Merqli**. Package: `merqli`. CLI: `merqli`. Default site: merqli.com (not registered by us).
+Brand: **Merqli**. Package: `merqli`. CLI: `merqli`. Default site: merqli.com (not registered by us).
 
 Top .com candidates verified unregistered via Verisign RDAP `GET https://rdap.verisign.com/com/v1/domain/NAME.com` returning HTTP 404 on 2026-12-06 (Europe/Warsaw). HTTP 200 with a registry object means taken. Do **not** register any domain yourself.
 

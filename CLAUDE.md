@@ -11,7 +11,7 @@ This file is the project constitution. Follow it over conversational convenience
 - **Providers, in build order:** Dodo, Stripe, Freemius, Paddle, Polar. Paddle is a first-class adapter, not an afterthought.
 - **MCP server** exposes the same core functions as the CLI so the tool works inside Claude Code, Cursor, Windsurf and Codex.
 - Languages: English (source, at the site root), Norwegian Bokmål (`no`), Polish (`pl`), Swedish (`sv`) and German (`de`). A new language is a new locale, not a fork; see `docs/I18N.md` for the checklist.
-- Brand placeholder: **Merqli**. Rename in one dedicated change if the domain choice differs.
+- Brand: **Merqli** (merqli.com). A rename would be one dedicated change.
 - We are not a tax advisor, law firm, or payment processor. Tax and formation UIs always show a short disclaimer, `as_of`, and source URLs.
 
 ## Commands
@@ -152,7 +152,7 @@ Audience: solo founders. The UI must feel **calm, premium, and clear** — close
 
 ## Pricing (hybrid; sold via Dodo)
 
-Placeholder prices, EUR, defined only in `config/pricing.json`.
+Planned prices, EUR, defined only in `config/pricing.json`. **Only plans marked `available` there are shown with a price or can be bought.** Today only Free is available; Pro and Monitor are `coming_soon` (no price shown, no buy button, a mailto waitlist) until they are built. Never sell what is not built (Dodo policy).
 
 | Plan | Price | What |
 |---|---|---|
