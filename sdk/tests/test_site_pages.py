@@ -59,21 +59,17 @@ def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
     assert "2" in msgs["refund.how.body"]  # reply within 2 business days
     assert "14" in msgs["refund.pro.body"]  # 14-day money-back for Pro
     assert "14" in msgs["refund.monitor.body"]  # first month refundable within 14 days
-    for key in (
-        "refund.how.body",
-        "refund.pro.body",
-        "refund.processor.body",
-        "refund.monitor.body",
-    ):
-        assert "Dodo" not in msgs[key] and "ortal" not in msgs[key]  # refunds go through e-mail
-    assert "support" in msgs["refund.monitor.body"]  # cancelling Monitor is by e-mail too
-    for key in ("terms.orders.body", "privacy.payments.body"):
-        assert "Dodo" not in msgs[key] and "Merchant of Record" not in msgs[key]
+    for key in ("terms.orders.body", "refund.processor.body", "privacy.payments.body"):
+        assert "Paddle" in msgs[key] and "Dodo" not in msgs[key]
+    for key in ("terms.orders.body", "refund.processor.body"):
+        assert "Merchant of Record" in msgs[key]  # Paddle's required reseller disclosure
+    assert "paddle.net" in msgs["refund.pro.body"] and "paddle.net" in msgs["refund.monitor.body"]
+    assert "Merchant of Record" in msgs["pricing.note.mor"] and "Paddle" in msgs["pricing.note.mor"]
     assert "14" in msgs["terms.refunds.body"]
     for key in ("pricing.soon", "pricing.waitlist.monitor"):
         assert key not in msgs  # Monitor is on sale: no coming-soon, no waitlist
     assert "pricing.plan.monitor.name" in msgs and "pricing.plan.pro.name" in msgs
-    for key in ("pricing.buy.monitor", "pricing.buy.pro", "pricing.note.mor", "pricing.note.vat"):
+    for key in ("pricing.buy.monitor", "pricing.buy.pro", "pricing.note.vat"):
         assert key not in msgs  # pricing page: no checkout or seller notes
 
 
