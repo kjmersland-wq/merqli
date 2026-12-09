@@ -304,7 +304,7 @@ Yours, in the Cloudflare dashboard (not controlled from the repository):
 1. **http to https:** zone `merqli.com`, **SSL/TLS > Edge Certificates > Always Use HTTPS** = On.
    Verify: `curl -sI http://merqli.com/ | grep -i -E "^HTTP|^location"` gives a 301 to `https://`.
 2. **`merqli-api`:** add the two GitHub secrets below, then run the workflow once (Part C).
-3. Check the live site: `/pricing` shows Free, Pro (EUR 39, one-time) and Monitor (EUR 7 per month, early access), each paid card with a working buy button that opens the matching Dodo checkout.
+3. Check the live site: `/pricing` shows Free, Pro (EUR 39, one-time) and Monitor (EUR 12 per month, early access). The page shows prices only: no buy buttons, checkout links or provider product ids.
 
 ### Checks after the first deploy
 

@@ -44,18 +44,16 @@ def test_free_pro_and_monitor_are_on_sale_with_dodo_prices() -> None:
     status = {name: plan["status"] for name, plan in plans.items()}
     assert status == {"free": "available", "pro": "available", "monitor": "available"}
     assert plans["pro"]["amount_minor"] == 3900 and plans["pro"]["kind"] == "one_time_per_project"
-    assert plans["monitor"]["amount_minor"] == 700 and plans["monitor"]["interval"] == "month"
+    assert plans["monitor"]["amount_minor"] == 1200 and plans["monitor"]["interval"] == "month"
 
 
-def test_each_paid_plan_has_one_checkout_link_value() -> None:
-    """Dodo checkout links live only in config/pricing.json. Empty means not set yet."""
+def test_pricing_page_has_no_checkout_or_product_ids() -> None:
+    """The pricing page shows prices only: no checkout links, buy buttons or product ids."""
     plans = load()["plans"]
     assert isinstance(plans, dict)
-    assert "checkout_url" not in plans["free"]
     for name in ("pro", "monitor"):
-        url = plans[name]["checkout_url"]
-        assert isinstance(url, str)
-        assert url == "" or re.fullmatch(r"https://[\w.-]*dodopayments\.com/\S+", url), name
+        assert "checkout_url" not in plans[name] and "dodo_product_id" not in plans[name]
     page = (ROOT / "web/src/pages/Pricing.tsx").read_text()
-    assert "checkout_url" in page and "dodopayments" not in page
+    assert "checkout" not in page.replace("There is no checkout on this page", "")
+    assert "dodopayments" not in page
     assert not re.search(r"\d{2,}\s?(EUR|USD)|[$€]\s?\d", page)  # no hard-coded price

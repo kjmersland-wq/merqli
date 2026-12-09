@@ -434,9 +434,6 @@
   "pricing.plan.monitor.name": "Merqli Monitor",
   "pricing.price.once": "jednorazowo, na projekt",
   "pricing.price.month": "miesięcznie",
-  "pricing.note.vat": "Ceny nie zawierają VAT. VAT jest naliczany przy płatności przez Dodo Payments, naszego Merchant of Record.",
-  "pricing.note.mor": "Merqli sprzedajemy przez Dodo Payments, naszego Merchant of Record.",
-  "pricing.accept": "Kupując, akceptujesz [Regulamin](/terms) i [zasady zwrotów](/refund).",
   "terms.orders.heading": "Zamówienia i płatności",
   "terms.orders.body": "Zamówienia obsługuje Dodo Payments jako Merchant of Record. Dodo sprzedaje tobie i zajmuje się płatnością, podatkiem i fakturowaniem, więc samą płatność regulują warunki Dodo. Cenę widzisz na [stronie z cennikiem](/pricing) przed zakupem.",
   "terms.refunds.heading": "Zwroty i anulowanie",
@@ -452,11 +449,5 @@
   "pricing.plan.pro.desc": "Jednorazowy zakup na projekt. Gotowy moduł płatności dla jednego projektu: szablony kasy, uprawnień i webhooków dla FastAPI, Flask i Django, weryfikowane webhooki Stripe, Dodo Payments, Polar, Paddle i Freemius, lokalny odbiornik testowy z symulatorem zakupów oraz lista kontrolna przed startem.",
   "pricing.type.once": "Zakup jednorazowy",
   "pricing.type.subscription": "Subskrypcja miesięczna",
-  "pricing.delivery.label": "Jak dostajesz dostęp",
-  "pricing.product_id": "ID produktu w Dodo Payments",
-  "pricing.plan.pro.delivery": "E-mailem. Po zapłacie Dodo Payments wysyła potwierdzenie na adres, z którego kupujesz, a my wysyłamy dane dostępu do Pro na ten sam adres. Do zakupu nie potrzebujesz konta.",
-  "pricing.plan.monitor.delivery": "E-mailem. Po zapłacie Dodo Payments wysyła potwierdzenie i link do portalu klienta, w którym zarządzasz subskrypcją lub ją anulujesz. Napiszemy na ten sam adres, gdy hostowane funkcje Monitora będą dostępne dla subskrybentów.",
-  "pricing.buy.pro": "Kup Pro",
-  "terms.refunds.body": "Pieniądze możesz odzyskać w ciągu 14 dni, a Monitor anulujesz w każdej chwili. Szczegóły są w [zasadach zwrotów i anulowania](/refund).",
-  "pricing.buy.monitor": "Subskrybuj"
+  "terms.refunds.body": "Pieniądze możesz odzyskać w ciągu 14 dni, a Monitor anulujesz w każdej chwili. Szczegóły są w [zasadach zwrotów i anulowania](/refund)."
 }

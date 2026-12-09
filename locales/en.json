@@ -434,9 +434,6 @@
   "pricing.plan.monitor.name": "Merqli Monitor",
   "pricing.price.once": "one-time, per project",
   "pricing.price.month": "per month",
-  "pricing.note.vat": "Prices exclude VAT. VAT is calculated at checkout by Dodo Payments, our Merchant of Record.",
-  "pricing.note.mor": "Merqli is sold through Dodo Payments, our Merchant of Record.",
-  "pricing.accept": "By buying you accept the [Terms](/terms) and the [Refund policy](/refund).",
   "terms.orders.heading": "Orders and payments",
   "terms.orders.body": "Orders are processed by Dodo Payments as Merchant of Record. Dodo sells to you and handles payment, tax and invoicing, so Dodo's terms apply to the payment itself. You see the price on the [pricing page](/pricing) before you buy.",
   "terms.refunds.heading": "Refunds and cancellation",
@@ -452,11 +449,5 @@
   "pricing.plan.pro.desc": "One-time purchase per project. A ready-made billing module for one project: checkout, entitlement and webhook templates for FastAPI, Flask and Django, verified webhooks for Stripe, Dodo Payments, Polar, Paddle and Freemius, a local test receiver with a purchase simulator, and the go-live checklist.",
   "pricing.type.once": "One-time purchase",
   "pricing.type.subscription": "Monthly subscription",
-  "pricing.delivery.label": "How you get access",
-  "pricing.product_id": "Dodo Payments product ID",
-  "pricing.plan.pro.delivery": "By email. After checkout, Dodo Payments emails your receipt to the address you buy with, and we send the Pro access details to the same address. You do not need an account to buy.",
-  "pricing.plan.monitor.delivery": "By email. After checkout, Dodo Payments emails your receipt and a link to its customer portal, where you manage or cancel the subscription. We email the same address when hosted Monitor features open to subscribers.",
-  "pricing.buy.pro": "Buy Pro",
-  "terms.refunds.body": "You can get your money back within 14 days, and you can cancel Monitor any time. The details are in the [refund and cancellation policy](/refund).",
-  "pricing.buy.monitor": "Subscribe"
+  "terms.refunds.body": "You can get your money back within 14 days, and you can cancel Monitor any time. The details are in the [refund and cancellation policy](/refund)."
 }

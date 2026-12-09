@@ -64,7 +64,9 @@ def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
     assert "14" in msgs["terms.refunds.body"]
     for key in ("pricing.soon", "pricing.waitlist.monitor"):
         assert key not in msgs  # Monitor is on sale: no coming-soon, no waitlist
-    assert "pricing.buy.monitor" in msgs and "pricing.buy.pro" in msgs
+    assert "pricing.plan.monitor.name" in msgs and "pricing.plan.pro.name" in msgs
+    for key in ("pricing.buy.monitor", "pricing.buy.pro", "pricing.note.mor", "pricing.note.vat"):
+        assert key not in msgs  # pricing page: no checkout or seller notes
 
 
 @pytest.mark.parametrize("lang", LANGS)

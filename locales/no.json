@@ -434,9 +434,6 @@
   "pricing.plan.monitor.name": "Merqli Monitor",
   "pricing.price.once": "engangsbeløp, per prosjekt",
   "pricing.price.month": "per måned",
-  "pricing.note.vat": "Prisene er uten mva. Mva beregnes i kassen av Dodo Payments, vår Merchant of Record.",
-  "pricing.note.mor": "Merqli selges via Dodo Payments, vår Merchant of Record.",
-  "pricing.accept": "Når du kjøper, godtar du [vilkårene](/terms) og [refusjonsreglene](/refund).",
   "terms.orders.heading": "Bestillinger og betaling",
   "terms.orders.body": "Bestillinger behandles av Dodo Payments som Merchant of Record. Dodo selger til deg og tar seg av betaling, skatt og faktura, så Dodos vilkår gjelder for selve betalingen. Du ser prisen på [prissiden](/pricing) før du kjøper.",
   "terms.refunds.heading": "Refusjon og oppsigelse",
@@ -452,11 +449,5 @@
   "pricing.plan.pro.desc": "Engangskjøp per prosjekt. En ferdig faktureringsmodul for ett prosjekt: maler for kasse, tilgang og webhooks for FastAPI, Flask og Django, verifiserte webhooks for Stripe, Dodo Payments, Polar, Paddle og Freemius, en lokal testmottaker med kjøpssimulator og sjekklisten for å gå live.",
   "pricing.type.once": "Engangskjøp",
   "pricing.type.subscription": "Månedlig abonnement",
-  "pricing.delivery.label": "Slik får du tilgang",
-  "pricing.product_id": "Produkt-ID hos Dodo Payments",
-  "pricing.plan.pro.delivery": "På e-post. Etter betaling sender Dodo Payments kvitteringen til adressen du kjøper med, og vi sender tilgangsdetaljene for Pro til den samme adressen. Du trenger ikke konto for å kjøpe.",
-  "pricing.plan.monitor.delivery": "På e-post. Etter betaling sender Dodo Payments kvitteringen og en lenke til kundeportalen, der du administrerer eller sier opp abonnementet. Vi skriver til den samme adressen når hostede Monitor-funksjoner åpner for abonnenter.",
-  "pricing.buy.pro": "Kjøp Pro",
-  "terms.refunds.body": "Du kan få pengene tilbake innen 14 dager, og du kan si opp Monitor når som helst. Detaljene står i [refusjons- og oppsigelsesvilkårene](/refund).",
-  "pricing.buy.monitor": "Abonner"
+  "terms.refunds.body": "Du kan få pengene tilbake innen 14 dager, og du kan si opp Monitor når som helst. Detaljene står i [refusjons- og oppsigelsesvilkårene](/refund)."
 }
