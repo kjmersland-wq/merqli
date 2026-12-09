@@ -336,3 +336,12 @@ Still needed from you:
 3. Send a test event from the Dodo dashboard and check for a 200. Then repeat in live mode.
 4. Before Pro and Monitor can be granted automatically, add storage (D1) and map `payment.succeeded`
    and `subscription.*` to entitlements.
+
+### Dodo API key (test mode, "Merqli API")
+
+Nothing in the code calls the Dodo API yet, so no key is needed today. The key has read access to
+Payments, Refunds and Disputes. When a feature needs it (for example looking up a payment after a
+webhook), store it as a Worker secret and read it from the Worker environment only:
+`cd worker/api && npx wrangler secret put DODO_API_KEY`. Never put it in `web/`, in
+`wrangler.jsonc` vars, in `.env` files in git, in tests or in logs. Test and live mode use different
+keys. If the key has been pasted into a chat or a ticket, rotate it in the Dodo dashboard.
