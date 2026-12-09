@@ -11,16 +11,16 @@
       "kind": "one_time_per_project",
       "status": "available",
       "amount_minor": 3900,
-      "_todo_checkout_url": "TODO: paste the Dodo Payments checkout link for Pro into checkout_url (https://checkout.dodopayments.com/... or your Dodo checkout domain). Empty = the buy button is disabled.",
-      "checkout_url": ""
+      "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtVJrPHAV6Ocgawl4ceI",
+      "dodo_product_id": "pdt_0NtVJrPHAV6Ocgawl4ceI"
     },
     "monitor": {
       "kind": "subscription",
       "status": "available",
       "interval": "month",
       "amount_minor": 700,
-      "_todo_checkout_url": "TODO: paste the Dodo Payments checkout link for Monitor (EUR 7 per month subscription) into checkout_url. Empty = the buy button is disabled.",
-      "checkout_url": ""
+      "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtVM8MGp6uaYxXraVnFu",
+      "dodo_product_id": "pdt_0NtVM8MGp6uaYxXraVnFu"
     }
   }
 }

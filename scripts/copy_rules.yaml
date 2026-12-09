@@ -116,7 +116,7 @@ style:
 identical:
   # A translated value may equal its en value only for these (brand names, code, shared tech words).
   allow_values: ["SaaS", "API", "CLI", "SDK", "Merqli", "Dodo Payments", "Paddle", "Polar", "Creem",
-    "Freemius", "Stripe", "Stripe Managed Payments", "WordPress", "AI", "MCP", "webhook", "Webhook", "Monitor", "Pro", "System"]
+    "Freemius", "Stripe", "Stripe Managed Payments", "WordPress", "AI", "MCP", "webhook", "Webhook", "Monitor", "Pro", "Merqli Monitor", "Merqli Pro", "System"]
   allow_key_patterns:
     - "^start\\.url\\.placeholder$"
     - "^start\\.tax\\.payout_example$"

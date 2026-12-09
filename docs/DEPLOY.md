@@ -292,7 +292,7 @@ that may call the API from a browser; any other `Origin` gets 403.
 
 Done in the repository:
 
-- Paid plans: `config/pricing.json` marks Free, Pro and Monitor `available`. Paste each Dodo checkout link into `plans.pro.checkout_url` and `plans.monitor.checkout_url`; until then the buy buttons are disabled. Monitor is sold as early access and its text must say it is still being built. Name, price and type must match Dodo.
+- Paid plans: `config/pricing.json` marks Free, Pro and Monitor `available`. Each paid plan carries its `dodo_product_id` and `checkout_url` (`https://checkout.dodopayments.com/buy/<product id>`); an empty `checkout_url` disables the buy button. Monitor is sold as early access and its text must say it is still being built. Name, price and type must match Dodo.
   the plan is built and a checkout exists.
 - Terms, privacy, refund and contact pages match that, in all five languages. Seller: Kjell
   Mersland, a private individual in Gąbin, Poland, not VAT-registered; no VAT number or company

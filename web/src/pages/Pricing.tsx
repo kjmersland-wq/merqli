@@ -6,6 +6,7 @@ import { useI18n } from "../i18n/I18nProvider";
 import { LANG_META } from "../i18n/locales";
 
 const PLANS = ["free", "pro", "monitor"] as const;
+const TYPE = { pro: "pricing.type.once", monitor: "pricing.type.subscription" } as const;
 const SUFFIX = { free: null, pro: "pricing.price.once", monitor: "pricing.price.month" } as const;
 
 /**
@@ -45,7 +46,18 @@ export function Pricing() {
                 <strong>{plan.amount_minor === 0 ? t("pricing.price.free") : money(plan.amount_minor)}</strong>
                 {suffix && <span className="muted"> {t(suffix)}</span>}
               </p>
+              {id !== "free" && <p className="muted small">{t(TYPE[id])}</p>}
               <p className="muted">{t(`pricing.plan.${id}.desc`)}</p>
+              {id !== "free" && (
+                <>
+                  <p className="small">
+                    <strong>{t("pricing.delivery.label")}.</strong> {t(`pricing.plan.${id}.delivery`)}
+                  </p>
+                  <p className="muted small">
+                    {t("pricing.product_id")}: <code>{pricing.plans[id].dodo_product_id}</code>
+                  </p>
+                </>
+              )}
               {id !== "free" &&
                 (checkoutUrl ? (
                   <a className="btn btn-primary" href={checkoutUrl} rel="noopener">
