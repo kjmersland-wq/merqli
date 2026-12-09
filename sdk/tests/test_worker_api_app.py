@@ -161,3 +161,40 @@ def test_health_answers_on_both_paths(api: Any) -> None:
     client = TestClient(api.app)
     assert client.get("/health").status_code == 200
     assert client.get("/api/health").status_code == 200
+
+
+def _dodo_client(api: Any, secret: str | None) -> TestClient:
+    values: dict[str, Any] = {"ALLOWED_ORIGINS": ORIGIN, "ENVIRONMENT": "development"}
+    if secret:
+        values["DODO_WEBHOOK_SECRET"] = secret
+    api.app.state.env = Env(**values)
+    return TestClient(api.app)
+
+
+def test_dodo_webhook_accepts_a_signed_event(api: Any) -> None:
+    from merqli.testing import generate_webhook_secret, sign_webhook
+
+    secret = generate_webhook_secret("dodo", seed=1)
+    signed = sign_webhook("dodo", {"type": "payment.succeeded", "data": {}}, secret)
+    res = _dodo_client(api, secret).post(
+        "/webhooks/dodo", content=signed.body, headers=signed.headers
+    )
+    assert res.status_code == 200 and res.json()["received"] is True
+
+
+def test_dodo_webhook_rejects_a_bad_signature(api: Any) -> None:
+    from merqli.testing import generate_webhook_secret, sign_webhook
+
+    signed = sign_webhook(
+        "dodo", {"type": "payment.succeeded"}, generate_webhook_secret("dodo", seed=1)
+    )
+    other = generate_webhook_secret("dodo", seed=2)
+    res = _dodo_client(api, other).post(
+        "/webhooks/dodo", content=signed.body, headers=signed.headers
+    )
+    assert res.status_code == 400 and res.json() == {"error": "invalid_webhook"}
+
+
+def test_dodo_webhook_without_a_secret_is_503(api: Any) -> None:
+    res = _dodo_client(api, None).post("/webhooks/dodo", content=b"{}")
+    assert res.status_code == 503

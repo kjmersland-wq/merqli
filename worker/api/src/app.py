@@ -15,8 +15,10 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from merqli.core.check import build_report
+from merqli.errors import WebhookError
 from merqli.match import Answers, Recommendation, recommend
 from merqli.scan import scan_stream
+from merqli.webhooks import verify_webhook
 
 app = FastAPI(title="merqli match api", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -103,6 +105,26 @@ async def _rate_limited(request: Request) -> bool:
 @app.get("/api/health")
 async def health() -> dict[str, bool]:
     return {"ok": True}
+
+
+@app.post("/webhooks/dodo")
+async def dodo_webhook(request: Request) -> JSONResponse:
+    """Receive and verify a Dodo Payments webhook (Standard Webhooks, raw body).
+
+    The signing secret is the Worker secret ``DODO_WEBHOOK_SECRET`` (``wrangler secret put``).
+    2xx means verified and accepted; Dodo retries anything else. Nothing is stored yet (no D1
+    until Milestone 14): only the event type and id are logged, never the body or the secret.
+    """
+    secret = _setting(request, "DODO_WEBHOOK_SECRET")
+    if not secret:
+        return JSONResponse({"error": "webhook_not_configured"}, status_code=503)
+    body = await request.body()
+    try:
+        event = verify_webhook("dodo", body, request.headers, secret)
+    except WebhookError:
+        return JSONResponse({"error": "invalid_webhook"}, status_code=400)
+    print(f"dodo webhook accepted type={event.type} id={event.id}")
+    return JSONResponse({"received": True, "type": event.type})
 
 
 @app.post("/api/match")

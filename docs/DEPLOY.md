@@ -316,3 +316,23 @@ curl -sI https://merqli.com/pl/nope       | head -1                       # HTTP
 curl -s  https://merqli.com/refund        | grep -c "14 days"             # text without JavaScript
 curl -s  https://merqli.com/robots.txt     # Sitemap: https://merqli.com/sitemap.xml
 ```
+
+
+## Dodo Payments webhook (`POST /webhooks/dodo`)
+
+Status: the receiver exists in `worker/api/src/app.py` and verifies the Standard Webhooks signature
+on the raw body (300 s tolerance). It answers 200 when verified, 400 for a bad signature or payload,
+and 503 when no secret is set. It does not store anything yet: no D1 until Milestone 14, so
+entitlements are **not** granted from it. It logs only the event type and id.
+
+Still needed from you:
+
+1. Set the signing secret of the Dodo endpoint (Dodo dashboard, Developer, Webhooks, the endpoint's
+   secret, `whsec_...`): `cd worker/api && npx wrangler secret put DODO_WEBHOOK_SECRET`.
+   Test mode and live mode have different secrets; set the one that matches the endpoint.
+2. Deploy `merqli-api` (push to `main` runs `deploy-api.yml`). `wrangler.jsonc` attaches the custom
+   domain `api.merqli.com`; this needs `merqli.com` in the same Cloudflare account and no existing
+   DNS record named `api`.
+3. Send a test event from the Dodo dashboard and check for a 200. Then repeat in live mode.
+4. Before Pro and Monitor can be granted automatically, add storage (D1) and map `payment.succeeded`
+   and `subscription.*` to entitlements.
