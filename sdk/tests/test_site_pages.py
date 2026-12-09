@@ -59,8 +59,16 @@ def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
     assert "2" in msgs["refund.how.body"]  # reply within 2 business days
     assert "14" in msgs["refund.pro.body"]  # 14-day money-back for Pro
     assert "14" in msgs["refund.monitor.body"]  # first month refundable within 14 days
-    assert "Dodo Payments" in msgs["refund.processor.body"]
-    assert "Dodo Payments" in msgs["terms.orders.body"]
+    for key in (
+        "refund.how.body",
+        "refund.pro.body",
+        "refund.processor.body",
+        "refund.monitor.body",
+    ):
+        assert "Dodo" not in msgs[key] and "ortal" not in msgs[key]  # refunds go through e-mail
+    assert "support" in msgs["refund.monitor.body"]  # cancelling Monitor is by e-mail too
+    for key in ("terms.orders.body", "privacy.payments.body"):
+        assert "Dodo" not in msgs[key] and "Merchant of Record" not in msgs[key]
     assert "14" in msgs["terms.refunds.body"]
     for key in ("pricing.soon", "pricing.waitlist.monitor"):
         assert key not in msgs  # Monitor is on sale: no coming-soon, no waitlist
