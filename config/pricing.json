@@ -11,16 +11,16 @@
       "kind": "one_time_per_project",
       "status": "available",
       "amount_minor": 3900,
-      "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtVJrPHAV6Ocgawl4ceI",
-      "dodo_product_id": "pdt_0NtVJrPHAV6Ocgawl4ceI"
+      "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NthUjg0t6eVIh1bkkH0j",
+      "dodo_product_id": "pdt_0NthUjg0t6eVIh1bkkH0j"
     },
     "monitor": {
       "kind": "subscription",
       "status": "available",
       "interval": "month",
       "amount_minor": 700,
-      "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtVM8MGp6uaYxXraVnFu",
-      "dodo_product_id": "pdt_0NtVM8MGp6uaYxXraVnFu"
+      "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NthTt9oP5WU5S8A4p5ER",
+      "dodo_product_id": "pdt_0NthTt9oP5WU5S8A4p5ER"
     }
   }
 }
