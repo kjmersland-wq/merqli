@@ -11,8 +11,7 @@
       "kind": "one_time_per_project",
       "status": "available",
       "amount_minor": 3900,
-      "checkout_url": "",
-      "_todo_checkout_url": "TODO: paste the Polar checkout link for Pro here (https://buy.polar.sh/...). Empty keeps the buy button disabled.",
+      "checkout_url": "https://buy.polar.sh/polar_cl_pT9wT9kzavBFv789zjctnYS93ZQCmdJ7XCS9A3iEZQf",
       "purchasable": true
     },
     "monitor": {

@@ -11,7 +11,7 @@ const SUFFIX = { free: null, pro: "pricing.price.once", monitor: "pricing.price.
 /**
  * Plan copy comes from locales/; prices and the Polar checkout links come from config/pricing.json,
  * the single source of truth (`plans.<id>.checkout_url`, one value per paid plan).
- * TODO(polar): paste the Polar checkout link for Pro into config/pricing.json. Empty = button disabled.
+ * The Pro checkout link is the Polar link in config/pricing.json. Empty = button disabled.
  * Monitor is not built, so `purchasable` is false and it has no checkout link at all.
  * A plan is shown only when its status is "available".
  */
