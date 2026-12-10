@@ -217,3 +217,9 @@ def test_addresses_live_in_one_constant() -> None:
             assert "@merqli.com" not in path.read_text(encoding="utf-8"), path
     raw = (ROOT / "locales/en.json").read_text(encoding="utf-8")
     assert "@merqli.com" not in raw  # strings use {hello} and {support}
+
+
+def test_google_search_console_verification_file() -> None:
+    """Search Console checks this exact file at the site root; keep name and content."""
+    f = ROOT / "web/public/googleb69a69238e62ab6c.html"
+    assert f.read_text().strip() == "google-site-verification: googleb69a69238e62ab6c.html"
