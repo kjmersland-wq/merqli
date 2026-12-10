@@ -61,10 +61,23 @@ def test_logos_are_outlined_with_no_font_dependency() -> None:
 
 def test_head_tags() -> None:
     html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
-    assert 'property="og:image" content="https://merqli.com/og-image.png"' in html
+    # The share image differs per language, so it is written by the prerender, not the template.
+    assert 'property="og:image"' not in html
+    seo = (ROOT / "web" / "src" / "seo.ts").read_text(encoding="utf-8")
+    assert "/og/${kind}-${lang}.png" in seo
     assert 'name="theme-color" content="#0F766E"' in html
     # A single site-wide canonical would make /no look like a duplicate of the root. The template
     # only has a marked block; the prerender writes title, canonical, hreflang and og:url per page
     # (web/src/seo.ts).
     assert 'rel="canonical"' not in html
     assert "<!--seo:start-->" in html and "<!--seo:end-->" in html
+
+
+def test_share_images_exist_per_language_with_exact_pixel_sizes() -> None:
+    sizes = {"og": (1200, 630), "x": (1200, 675), "square": (1080, 1080), "story": (1080, 1920)}
+    for lang in ("en", "no", "pl", "sv", "de"):
+        for kind, (width, height) in sizes.items():
+            data = (PUBLIC / "og" / f"{kind}-{lang}.png").read_bytes()
+            assert data[:8] == b"\x89PNG\r\n\x1a\n", (kind, lang)
+            assert int.from_bytes(data[16:20], "big") == width, (kind, lang)
+            assert int.from_bytes(data[20:24], "big") == height, (kind, lang)
