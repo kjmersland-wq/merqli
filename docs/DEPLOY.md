@@ -288,11 +288,11 @@ that may call the API from a browser; any other `Origin` gets 403.
    and use option B (service binding) in a follow-up.
 4. **Search engines** (optional): add `https://merqli.com/sitemap.xml` in Google Search Console.
 
-### Checklist for payment-provider review (Dodo Payments and others)
+### Checklist for payment-provider review (Polar and others)
 
 Done in the repository:
 
-- Paid plans: `config/pricing.json` marks Free, Pro and Monitor `available`. Each paid plan carries its `dodo_product_id` and `checkout_url` (`https://checkout.dodopayments.com/buy/<product id>`); an empty `checkout_url` disables the buy button. Monitor is sold as early access and its text must say it is still being built. Name, price and type must match Dodo.
+- Paid plans: `config/pricing.json` marks Free, Pro and Monitor `available`. Each paid plan has one Polar checkout link in `checkout_url` (TODO: paste both links; an empty value keeps the buy button disabled and the pricing page says checkout is being set up). Monitor is sold as early access and its text must say it is still being built. Name, price and type must match the Polar products. Merqli's own sales go through Polar (Merchant of Record); Dodo Payments and Paddle are not used for them.
   the plan is built and a checkout exists.
 - Terms, privacy, refund and contact pages match that, in all five languages. Seller: Kjell
   Mersland, a private individual in Gąbin, Poland, not VAT-registered; no VAT number or company
@@ -318,7 +318,7 @@ curl -s  https://merqli.com/robots.txt     # Sitemap: https://merqli.com/sitemap
 ```
 
 
-## Dodo Payments webhook (`POST /webhooks/dodo`)
+## Polar webhook (`POST /webhooks/polar`)
 
 Status: the receiver exists in `worker/api/src/app.py` and verifies the Standard Webhooks signature
 on the raw body (300 s tolerance). It answers 200 when verified, 400 for a bad signature or payload,
@@ -327,21 +327,18 @@ entitlements are **not** granted from it. It logs only the event type and id.
 
 Still needed from you:
 
-1. Set the signing secret of the Dodo endpoint (Dodo dashboard, Developer, Webhooks, the endpoint's
-   secret, `whsec_...`): `cd worker/api && npx wrangler secret put DODO_WEBHOOK_SECRET`.
-   Test mode and live mode have different secrets; set the one that matches the endpoint.
+1. Create the Polar webhook endpoint `https://api.merqli.com/webhooks/polar` in the Polar dashboard
+   (Settings, Webhooks) and set its secret as a Worker secret:
+   `cd worker/api && npx wrangler secret put POLAR_WEBHOOK_SECRET`. Sandbox and production have
+   different secrets; set the one that matches the endpoint.
 2. Deploy `merqli-api` (push to `main` runs `deploy-api.yml`). `wrangler.jsonc` attaches the custom
    domain `api.merqli.com`; this needs `merqli.com` in the same Cloudflare account and no existing
    DNS record named `api`.
-3. Send a test event from the Dodo dashboard and check for a 200. Then repeat in live mode.
-4. Before Pro and Monitor can be granted automatically, add storage (D1) and map `payment.succeeded`
-   and `subscription.*` to entitlements.
+3. Send a test event from Polar and check for a 200. Then repeat in production.
+4. Paste the two Polar checkout links into `config/pricing.json` (`plans.pro.checkout_url`,
+   `plans.monitor.checkout_url`). The buy buttons turn on as soon as they are set.
+5. Before Pro and Monitor can be granted automatically, add storage (D1) and map the Polar order
+   and `subscription.*` events to entitlements.
 
-### Dodo API key (test mode, "Merqli API")
-
-Nothing in the code calls the Dodo API yet, so no key is needed today. The key has read access to
-Payments, Refunds and Disputes. When a feature needs it (for example looking up a payment after a
-webhook), store it as a Worker secret and read it from the Worker environment only:
-`cd worker/api && npx wrangler secret put DODO_API_KEY`. Never put it in `web/`, in
-`wrangler.jsonc` vars, in `.env` files in git, in tests or in logs. Test and live mode use different
-keys. If the key has been pasted into a chat or a ticket, rotate it in the Dodo dashboard.
+Any Polar API token is a Worker secret too (`wrangler secret put POLAR_ACCESS_TOKEN`). Never put it
+in `web/`, in `wrangler.jsonc` vars, in `.env` files in git, in tests or in logs.

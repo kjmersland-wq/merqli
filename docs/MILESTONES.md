@@ -10,7 +10,7 @@ This file supersedes the pricing, provider and milestone sections of `MASTER_PRO
 | Pro | €39 one-time **per project** | Multi-provider setup, Freemius adapter, checkout/license templates, provider switching. |
 | Monitor | €7/mo (optional) | Hosted webhook monitoring, failed-payment alerts, revenue-limit watcher with email, notices when provider fees or tax rules change. |
 
-No lifetime plan in v1. Prices live in `config/pricing.json` only. **Free, Pro and Monitor are on sale; Monitor as early access, since its features (milestones 14-16) are not built yet.** Sold via Dodo Payments (Merchant of Record).
+No lifetime plan in v1. Prices live in `config/pricing.json` only. **Free, Pro and Monitor are on sale; Monitor as early access, since its features (milestones 14-16) are not built yet.** Sold via Polar (Merchant of Record).
 
 ## Providers
 
@@ -47,7 +47,7 @@ Users connect with their own API keys (prefer restricted keys) or OAuth where su
 | 13 | Auth and dashboard shell | |
 | 14 | Monitor: encrypted provider connections + hosted webhooks | |
 | 15 | Hosted watcher + establishment calculator | |
-| 16 | Bill Merqli via Dodo (Pro per project, Monitor subscription, entitlements, portal) | |
+| 16 | Bill Merqli via Polar (Pro per project, Monitor subscription, entitlements, portal) | |
 | 17 | CI, security pass, launch checklist | |
 
 ### Milestone 2.5a — Match & Ready (detail)
@@ -70,6 +70,6 @@ Expose as MCP tools: connect provider, create product/price, register webhook, g
 
 ### Entitlement note for Milestone 16
 
-Pro is per project: the entitlement is keyed to a project, not a workspace. Dodo one-time payment webhooks grant it; Monitor follows `subscription.*` webhooks. The open-source SDK/CLI is never gated by a license key.
+Pro is per project: the entitlement is keyed to a project, not a workspace. Polar order webhooks grant it; Monitor follows `subscription.*` webhooks. The open-source SDK/CLI is never gated by a license key.
 
 - i18n (branch `feat/i18n-5-languages`): English at the site root, `/no`, `/pl`, `/sv`, `/de`, language dropdown, hreflang for five languages, Python SDK/CLI languages; see [`I18N.md`](I18N.md).

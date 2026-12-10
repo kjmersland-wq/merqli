@@ -9,8 +9,10 @@ const TYPE = { pro: "pricing.type.once", monitor: "pricing.type.subscription" } 
 const SUFFIX = { free: null, pro: "pricing.price.once", monitor: "pricing.price.month" } as const;
 
 /**
- * Plan copy comes from locales/; prices come from config/pricing.json, the single source of truth.
- * A plan is shown only when its status is "available". There is no checkout on this page.
+ * Plan copy comes from locales/; prices and the Polar checkout links come from config/pricing.json,
+ * the single source of truth (`plans.<id>.checkout_url`, one value per paid plan).
+ * TODO(polar): paste the two Polar checkout links into config/pricing.json. Empty = button disabled.
+ * A plan is shown only when its status is "available".
  */
 export function Pricing() {
   const { lang, t } = useI18n();
@@ -35,6 +37,7 @@ export function Pricing() {
           const plan = pricing.plans[id];
           if (plan.status !== "available") return null;
           const suffix = SUFFIX[id];
+          const checkoutUrl = id === "free" ? "" : pricing.plans[id].checkout_url;
           return (
             <article className="card" key={id}>
               <h2>{t(`pricing.plan.${id}.name`)}</h2>
@@ -44,6 +47,16 @@ export function Pricing() {
               </p>
               {id !== "free" && <p className="muted small">{t(TYPE[id])}</p>}
               <p className="muted">{t(`pricing.plan.${id}.desc`)}</p>
+              {id !== "free" &&
+                (checkoutUrl ? (
+                  <a className="btn btn-primary" href={checkoutUrl} rel="noopener">
+                    {t(`pricing.buy.${id}`)}
+                  </a>
+                ) : (
+                  <button className="btn btn-primary" type="button" disabled>
+                    {t(`pricing.buy.${id}`)}
+                  </button>
+                ))}
             </article>
           );
         })}
@@ -51,6 +64,9 @@ export function Pricing() {
       <p className="muted small">{t("pricing.works_with", { providers: names })}</p>
       <p className="muted">{t("pricing.note.keys")}</p>
       <p className="muted">{t("pricing.note.mor")}</p>
+      {(!pricing.plans.pro.checkout_url || !pricing.plans.monitor.checkout_url) && (
+        <p className="muted">{t("pricing.checkout.pending")}</p>
+      )}
     </>
   );
 }

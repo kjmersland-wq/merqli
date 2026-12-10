@@ -7,7 +7,7 @@ This file is the project constitution. Follow it over conversational convenience
 ## Product
 
 - **SDK + CLI** are open source and remain fully usable without an account.
-- **Business model is hybrid** (see Pricing): Free (open-source SDK + CLI, MIT), Pro (one-time purchase per project), Monitor (optional subscription for ongoing value). Merqli itself is sold through **Dodo Payments** (Merchant of Record).
+- **Business model is hybrid** (see Pricing): Free (open-source SDK + CLI, MIT), Pro (one-time purchase per project), Monitor (optional subscription for ongoing value). Merqli itself is sold through **Polar** (Merchant of Record). Merqli does not use Dodo Payments or Paddle for its own sales; they remain providers the product helps you choose.
 - **Providers, in build order:** Dodo, Stripe, Freemius, Paddle, Polar. Paddle is a first-class adapter, not an afterthought.
 - **MCP server** exposes the same core functions as the CLI so the tool works inside Claude Code, Cursor, Windsurf and Codex.
 - Languages: English (source, at the site root), Norwegian Bokmål (`no`), Polish (`pl`), Swedish (`sv`) and German (`de`). A new language is a new locale, not a fork; see `docs/I18N.md` for the checklist.
@@ -150,17 +150,17 @@ Audience: solo founders. The UI must feel **calm, premium, and clear** — close
 
 **App chrome:** left nav (Overview, Providers, Events, Entitlements, Limits, Establish, Settings). Empty states explain the next action in one sentence. Tables for events and entitlements. Language switch in the header. Footer disclaimer on tax/formation pages.
 
-## Pricing (hybrid; sold via Dodo)
+## Pricing (hybrid; sold via Polar)
 
-Prices, EUR, defined only in `config/pricing.json`. **Only plans marked `available` there are shown with a price or can be bought.** Today Free, Pro and Monitor are available. Each paid plan has one Dodo checkout link, `plans.<id>.checkout_url` in the config (empty = the buy button is disabled). Product name, price and type must match Dodo exactly. Copy must say honestly what works today: Pro lists only features that exist in code, and Monitor is sold as **early access** (it is still being built; the page says so). Never claim a feature that is not built (Dodo policy).
+Prices, EUR, defined only in `config/pricing.json`. **Only plans marked `available` there are shown with a price or can be bought.** Today Free, Pro and Monitor are available. Each paid plan has one Polar checkout link, `plans.<id>.checkout_url` in the config (empty = the buy button is disabled; the links are still a TODO). Product name, price and type must match Polar exactly. Copy must say honestly what works today: Pro lists only features that exist in code, and Monitor is sold as **early access** (it is still being built; the page says so). Never claim a feature that is not built (Dodo policy).
 
 | Plan | Price | What |
 |---|---|---|
 | Free | 0 | Open-source SDK + CLI (MIT), keys stay local, unlimited use |
 | Pro | €39 one-time **per project** | Multi-provider setup, Freemius adapter, checkout/license templates, provider switching |
-| Monitor | €7 / month (optional) | Hosted webhook monitoring, failed-payment alerts, revenue-limit watcher with email, notices when provider fees or tax rules change |
+| Monitor | €12 / month (optional) | Hosted webhook monitoring, failed-payment alerts, revenue-limit watcher with email, notices when provider fees or tax rules change |
 
-- Pro is an entitlement keyed to a **project**, granted by the Dodo payment webhook. Monitor follows `subscription.*` webhooks.
+- Pro is an entitlement keyed to a **project**, granted by the Polar order webhook. Monitor follows `subscription.*` webhooks.
 - Gate **web features and Pro-only templates/adapters in the hosted flow** only. Never put a license check in the open-source SDK/CLI core paths.
 - Only Monitor stores provider secrets (encrypted). Free/Pro never send keys to our servers.
 - No lifetime SKU in v1.

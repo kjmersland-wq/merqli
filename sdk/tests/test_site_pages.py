@@ -59,18 +59,33 @@ def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
     assert "2" in msgs["refund.how.body"]  # reply within 2 business days
     assert "14" in msgs["refund.pro.body"]  # 14-day money-back for Pro
     assert "14" in msgs["refund.monitor.body"]  # first month refundable within 14 days
-    for key in ("terms.orders.body", "refund.processor.body", "privacy.payments.body"):
-        assert "Paddle" in msgs[key] and "Dodo" not in msgs[key]
-    for key in ("terms.orders.body", "refund.processor.body"):
-        assert "Merchant of Record" in msgs[key]  # Paddle's required reseller disclosure
-    assert "paddle.net" in msgs["refund.pro.body"] and "paddle.net" in msgs["refund.monitor.body"]
-    assert "Merchant of Record" in msgs["pricing.note.mor"] and "Paddle" in msgs["pricing.note.mor"]
+    for key in (
+        "terms.orders.body",
+        "refund.processor.body",
+        "privacy.payments.body",
+        "legal.payments.body",
+    ):
+        assert "Polar" in msgs[key]  # Merqli's own sales go through Polar
+    for key in (
+        "terms.orders.body",
+        "refund.processor.body",
+        "pricing.note.mor",
+        "legal.payments.body",
+    ):
+        assert (
+            "Dodo" in msgs[key] and "Paddle" in msgs[key]
+        )  # said to be NOT used for Merqli's own sales
+    for key in ("refund.pro.body", "refund.monitor.body", "refund.how.body"):
+        assert "paddle.net" not in msgs[key] and "Dodo" not in msgs[key]
+    for key in ("terms.orders.body", "refund.processor.body", "pricing.note.mor"):
+        assert "Merchant of Record" in msgs[key]
     assert "14" in msgs["terms.refunds.body"]
     for key in ("pricing.soon", "pricing.waitlist.monitor"):
         assert key not in msgs  # Monitor is on sale: no coming-soon, no waitlist
     assert "pricing.plan.monitor.name" in msgs and "pricing.plan.pro.name" in msgs
-    for key in ("pricing.buy.monitor", "pricing.buy.pro", "pricing.note.vat"):
-        assert key not in msgs  # pricing page: no checkout or seller notes
+    for key in ("pricing.note.vat", "pricing.delivery.label", "pricing.product_id"):
+        assert key not in msgs  # no VAT promise, no receipt text or product ids
+    assert "pricing.buy.monitor" in msgs and "pricing.buy.pro" in msgs
 
 
 @pytest.mark.parametrize("lang", LANGS)

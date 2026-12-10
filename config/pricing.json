@@ -10,13 +10,17 @@
     "pro": {
       "kind": "one_time_per_project",
       "status": "available",
-      "amount_minor": 3900
+      "amount_minor": 3900,
+      "checkout_url": "",
+      "_todo_checkout_url": "TODO: paste the Polar checkout link for Pro here (https://buy.polar.sh/...). Empty keeps the buy button disabled."
     },
     "monitor": {
       "kind": "subscription",
       "status": "available",
       "interval": "month",
-      "amount_minor": 1200
+      "amount_minor": 1200,
+      "checkout_url": "",
+      "_todo_checkout_url": "TODO: paste the Polar checkout link for Monitor here (https://buy.polar.sh/...). Empty keeps the buy button disabled."
     }
   }
 }
