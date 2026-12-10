@@ -53,16 +53,17 @@ export function Pricing() {
                   <strong>{t("pricing.delivery.label")}.</strong> {t("pricing.plan.pro.delivery")}
                 </p>
               )}
-              {id !== "free" &&
+              {id === "pro" &&
                 (checkoutUrl ? (
                   <a className="btn btn-primary" href={checkoutUrl} rel="noopener">
-                    {t(`pricing.buy.${id}`)}
+                    {t("pricing.buy.pro")}
                   </a>
                 ) : (
                   <button className="btn btn-primary" type="button" disabled>
-                    {t(`pricing.buy.${id}`)}
+                    {t("pricing.buy.pro")}
                   </button>
                 ))}
+              {id === "monitor" && <p className="muted small">{t("pricing.monitor.soon")}</p>}
             </article>
           );
         })}

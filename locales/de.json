@@ -53,10 +53,10 @@
   "pricing.price.free": "Kostenlos",
   "pricing.note.mor": "Merqli verkauft über Polar, unseren Merchant of Record, der Zahlung, Steuer und Rechnung abwickelt. Merqli nutzt Dodo Payments und Paddle nicht für den eigenen Verkauf.",
   "pricing.buy.pro": "Pro kaufen",
-  "pricing.buy.monitor": "Noch nicht verfügbar",
   "pricing.checkout.pending": "Unser Checkout bei Polar wird gerade eingerichtet. Der Kaufbutton für Pro wird aktiv, sobald er live ist.",
   "pricing.delivery.label": "So bekommst du Zugang",
   "pricing.plan.pro.delivery": "Per E-Mail. Nach dem Checkout schickt Polar die Quittung, und wir senden die Pro-Vorlagen und die Zugangsdaten an dieselbe Adresse. Zum Kaufen brauchst du kein Konto.",
+  "pricing.monitor.soon": "Demnächst. Noch nicht kaufbar.",
   "pricing.note.keys": "Kostenlos und Pro: Deine Anbieter-Schlüssel laufen nie über unsere Server. Monitor speichert heute keine Schlüssel. Falls er es je muss, speichert er sie verschlüsselt, und wir sagen es hier zuerst.",
   "footer.copyright": "© {year} Merqli · Entwickelt und betrieben von Kjell Mersland, Gąbin, Polen",
   "footer.legal": "Impressum",
@@ -454,6 +454,6 @@
   "refund.monitor.body": "Monitor lässt sich noch nicht kaufen, also gibt es nichts zu kündigen oder zu erstatten. Geht er in den Verkauf, sagt diese Richtlinie, wie du kündigst, bevor du ihn kaufen kannst.",
   "pricing.plan.pro.desc": "Einmalkauf pro Projekt. Ein fertiges Abrechnungsmodul für ein Projekt: Vorlagen für Checkout, Berechtigungen und Webhooks für FastAPI, Flask und Django, verifizierte Webhooks für Stripe, Dodo Payments, Polar, Paddle und Freemius, ein lokaler Testempfänger mit Kaufsimulator und die Go-live-Checkliste.",
   "pricing.type.once": "Einmalkauf",
-  "pricing.type.subscription": "Monatliches Abonnement",
+  "pricing.type.subscription": "Geplantes Monatsabo",
   "terms.refunds.body": "Du kannst dein Geld innerhalb von 14 Tagen nach dem Kauf von Pro zurückbekommen. Monitor lässt sich noch nicht kaufen. Die Einzelheiten stehen in den [Regeln zu Erstattung und Kündigung](/refund)."
 }

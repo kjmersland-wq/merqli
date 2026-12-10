@@ -53,10 +53,10 @@
   "pricing.price.free": "Za darmo",
   "pricing.note.mor": "Merqli sprzedaje przez Polar, który jest naszym Merchant of Record i obsługuje płatność, podatek i fakturowanie. Merqli nie używa Dodo Payments ani Paddle do własnej sprzedaży.",
   "pricing.buy.pro": "Kup Pro",
-  "pricing.buy.monitor": "Jeszcze niedostępny",
   "pricing.checkout.pending": "Konfigurujemy płatności przez Polar. Przycisk zakupu Pro włączy się, gdy będą gotowe.",
   "pricing.delivery.label": "Jak dostajesz dostęp",
   "pricing.plan.pro.delivery": "E-mailem. Po zapłacie Polar wysyła potwierdzenie, a my na ten sam adres wysyłamy szablony Pro i dane dostępu. Do zakupu nie potrzebujesz konta.",
+  "pricing.monitor.soon": "Wkrótce. Jeszcze nie do kupienia.",
   "pricing.note.keys": "Wersja darmowa i Pro: Twoje klucze dostawców nigdy nie przechodzą przez nasze serwery. Monitor dziś nie przechowuje żadnych kluczy. Jeśli kiedyś będzie musiał, zrobi to w formie zaszyfrowanej, a napiszemy o tym tutaj wcześniej.",
   "footer.copyright": "© {year} Merqli · Autor i operator: Kjell Mersland, Gąbin, Polska",
   "footer.legal": "Informacje prawne",
@@ -454,6 +454,6 @@
   "refund.monitor.body": "Monitora nie można jeszcze kupić, więc nie ma czego anulować ani zwracać. Jeśli trafi do sprzedaży, ta polityka opisze, jak go anulować, zanim będzie można go kupić.",
   "pricing.plan.pro.desc": "Jednorazowy zakup na projekt. Gotowy moduł płatności dla jednego projektu: szablony kasy, uprawnień i webhooków dla FastAPI, Flask i Django, weryfikowane webhooki Stripe, Dodo Payments, Polar, Paddle i Freemius, lokalny odbiornik testowy z symulatorem zakupów oraz lista kontrolna przed startem.",
   "pricing.type.once": "Zakup jednorazowy",
-  "pricing.type.subscription": "Subskrypcja miesięczna",
+  "pricing.type.subscription": "Planowana subskrypcja miesięczna",
   "terms.refunds.body": "Pieniądze możesz odzyskać w ciągu 14 dni od zakupu Pro. Monitora nie można jeszcze kupić. Szczegóły są w [zasadach zwrotów i anulowania](/refund)."
 }

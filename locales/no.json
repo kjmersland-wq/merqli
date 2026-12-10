@@ -53,10 +53,10 @@
   "pricing.price.free": "Gratis",
   "pricing.note.mor": "Merqli selger gjennom Polar, som er vår Merchant of Record og håndterer betaling, skatt og faktura. Merqli bruker ikke Dodo Payments eller Paddle til sitt eget salg.",
   "pricing.buy.pro": "Kjøp Pro",
-  "pricing.buy.monitor": "Ikke tilgjengelig ennå",
   "pricing.checkout.pending": "Betalingen vår hos Polar settes opp. Kjøpsknappen for Pro slås på når den er live.",
   "pricing.delivery.label": "Slik får du tilgang",
   "pricing.plan.pro.delivery": "På e-post. Etter betaling sender Polar kvitteringen, og vi sender Pro-malene og tilgangsdetaljene til den samme adressen. Du trenger ikke konto for å kjøpe.",
+  "pricing.monitor.soon": "Kommer snart. Kan ikke kjøpes ennå.",
   "pricing.note.keys": "Gratis og Pro: leverandørnøklene dine går aldri gjennom våre servere. Monitor lagrer ingen nøkler i dag. Hvis den må gjøre det, lagrer den dem kryptert, og vi sier fra her først.",
   "footer.copyright": "© {year} Merqli · Utviklet og drevet av Kjell Mersland, Gąbin, Polen",
   "footer.legal": "Juridisk informasjon",
@@ -454,6 +454,6 @@
   "refund.monitor.body": "Monitor kan ikke kjøpes ennå, så det er ingenting å si opp eller refundere. Hvis den kommer i salg, vil denne policyen si hvordan du sier den opp før du kan kjøpe den.",
   "pricing.plan.pro.desc": "Engangskjøp per prosjekt. En ferdig faktureringsmodul for ett prosjekt: maler for kasse, tilgang og webhooks for FastAPI, Flask og Django, verifiserte webhooks for Stripe, Dodo Payments, Polar, Paddle og Freemius, en lokal testmottaker med kjøpssimulator og sjekklisten for å gå live.",
   "pricing.type.once": "Engangskjøp",
-  "pricing.type.subscription": "Månedlig abonnement",
+  "pricing.type.subscription": "Planlagt månedlig abonnement",
   "terms.refunds.body": "Du kan få pengene tilbake innen 14 dager etter at du har kjøpt Pro. Monitor kan ikke kjøpes ennå. Detaljene står i [refusjons- og oppsigelsesvilkårene](/refund)."
 }

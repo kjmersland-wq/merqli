@@ -87,7 +87,8 @@ def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
     assert "pricing.plan.monitor.name" in msgs and "pricing.plan.pro.name" in msgs
     for key in ("pricing.note.vat", "pricing.product_id"):
         assert key not in msgs  # no VAT promise, no product ids
-    assert "pricing.buy.monitor" in msgs and "pricing.buy.pro" in msgs
+    assert "pricing.buy.pro" in msgs and "pricing.monitor.soon" in msgs
+    assert "pricing.buy.monitor" not in msgs  # Monitor has no buy or subscribe button
 
 
 @pytest.mark.parametrize("lang", LANGS)
