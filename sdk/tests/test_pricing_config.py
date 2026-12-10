@@ -47,17 +47,17 @@ def test_free_pro_and_monitor_are_on_sale_with_the_set_prices() -> None:
     assert plans["monitor"]["amount_minor"] == 1200 and plans["monitor"]["interval"] == "month"
 
 
-def test_paid_plans_use_polar_checkout_links_or_a_todo() -> None:
-    """Merqli sells through Polar: an empty link (TODO) or a polar.sh link, never Dodo or Paddle."""
+def test_pro_has_a_polar_link_or_todo_and_monitor_is_not_for_sale() -> None:
+    """Merqli sells through Polar. Pro: empty link (TODO) or a polar.sh link. Monitor: not built."""
     plans = load()["plans"]
     assert isinstance(plans, dict)
-    for name in ("pro", "monitor"):
-        plan = plans[name]
-        assert "dodo_product_id" not in plan
-        url = plan["checkout_url"]
-        assert url == "" or re.fullmatch(r"https://([a-z0-9-]+\.)?polar\.sh/\S+", url), url
-        if url == "":
-            assert "TODO" in plan["_todo_checkout_url"]
+    pro, monitor = plans["pro"], plans["monitor"]
+    assert pro["purchasable"] is True and "dodo_product_id" not in pro
+    url = pro["checkout_url"]
+    assert url == "" or re.fullmatch(r"https://([a-z0-9-]+\.)?polar\.sh/\S+", url), url
+    if url == "":
+        assert "TODO" in pro["_todo_checkout_url"]
+    assert monitor["purchasable"] is False and "checkout_url" not in monitor
     page = (ROOT / "web/src/pages/Pricing.tsx").read_text()
     assert "dodopayments" not in page and "paddle" not in page.lower()
     assert not re.search(r"\d{2,}\s?(EUR|USD)|[$€]\s?\d", page)  # no hard-coded price

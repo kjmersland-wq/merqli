@@ -12,15 +12,16 @@
       "status": "available",
       "amount_minor": 3900,
       "checkout_url": "",
-      "_todo_checkout_url": "TODO: paste the Polar checkout link for Pro here (https://buy.polar.sh/...). Empty keeps the buy button disabled."
+      "_todo_checkout_url": "TODO: paste the Polar checkout link for Pro here (https://buy.polar.sh/...). Empty keeps the buy button disabled.",
+      "purchasable": true
     },
     "monitor": {
       "kind": "subscription",
       "status": "available",
       "interval": "month",
       "amount_minor": 1200,
-      "checkout_url": "",
-      "_todo_checkout_url": "TODO: paste the Polar checkout link for Monitor here (https://buy.polar.sh/...). Empty keeps the buy button disabled."
+      "purchasable": false,
+      "_note_purchasable": "Monitor is not built yet, so it cannot be bought. Set purchasable to true and add a Polar checkout_url once it works."
     }
   }
 }

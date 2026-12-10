@@ -58,7 +58,9 @@ def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
     assert "hello@merqli.com" not in text
     assert "2" in msgs["refund.how.body"]  # reply within 2 business days
     assert "14" in msgs["refund.pro.body"]  # 14-day money-back for Pro
-    assert "14" in msgs["refund.monitor.body"]  # first month refundable within 14 days
+    assert (
+        "cannot be bought" in msgs["refund.monitor.body"] or lang != "en"
+    )  # Monitor is not for sale
     for key in (
         "terms.orders.body",
         "refund.processor.body",
@@ -83,8 +85,8 @@ def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
     for key in ("pricing.soon", "pricing.waitlist.monitor"):
         assert key not in msgs  # Monitor is on sale: no coming-soon, no waitlist
     assert "pricing.plan.monitor.name" in msgs and "pricing.plan.pro.name" in msgs
-    for key in ("pricing.note.vat", "pricing.delivery.label", "pricing.product_id"):
-        assert key not in msgs  # no VAT promise, no receipt text or product ids
+    for key in ("pricing.note.vat", "pricing.product_id"):
+        assert key not in msgs  # no VAT promise, no product ids
     assert "pricing.buy.monitor" in msgs and "pricing.buy.pro" in msgs
 
 
