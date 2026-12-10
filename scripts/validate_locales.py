@@ -6,7 +6,7 @@ Checks every locale in locales/ and locales/sdk/ against English:
   * same {placeholders}, same markdown link targets, same number of backticks
   * no emoji, <=1 "!" and <=1 em dash per string (none in headings/errors)
   * no ALL-CAPS words except acronyms
-  * <=70 chars for meta titles, 40-170 for meta descriptions
+  * <=60 chars for meta titles, 70-155 for meta descriptions
 Run from the repo root:  python tools/validate_locales.py [--locales-dir locales]
 Exit code 1 on any problem. Extra per-language banned phrases live in BANNED below
 (scripts/copy_rules.yaml holds the same lists for lint_copy.py).
@@ -248,9 +248,9 @@ def main() -> int:
                     .replace("{support}", "support@merqli.com")
                     .replace("{provider}", "Freemius")
                 )
-                if m.group(2) == "title" and not 10 <= n <= 70:
+                if m.group(2) == "title" and not 10 <= n <= 60:
                     msgs.append(f"meta title length {n}")
-                if m.group(2) == "description" and not 40 <= n <= 170:
+                if m.group(2) == "description" and not 70 <= n <= 155:
                     msgs.append(f"meta description length {n}")
             for msg in msgs:
                 print(f"{lang}:{k}: {msg}")

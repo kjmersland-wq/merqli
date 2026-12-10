@@ -3,6 +3,7 @@ import { FEATURES } from "../config";
 import { useI18n } from "../i18n/I18nProvider";
 import { LanguageSuggestion } from "./LanguageSuggestion";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ShareRow } from "./ShareRow";
 import { useSeo } from "../seo-client";
 import { useTheme, type Theme } from "../theme";
 
@@ -61,6 +62,7 @@ export function Layout() {
       <main id="main">
         <div className="container">
           <Outlet />
+          <ShareRow />
         </div>
       </main>
       <footer className="site-footer">

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useI18n } from "./i18n/I18nProvider";
 import { LANGS, type Lang } from "./i18n/config";
 import { stripLang } from "./i18n/locales.ts";
+import pricing from "../../config/pricing.json";
 import { providerData } from "./match";
 import { headFor, pageOf, type Head } from "./seo";
 
@@ -31,6 +32,11 @@ function apply(h: Head) {
   setMeta("property", "og:description", h.description);
   setMeta("property", "og:image:alt", h.imageAlt);
   setMeta("property", "og:locale", h.locale);
+  setMeta("name", "twitter:title", h.title);
+  setMeta("name", "twitter:description", h.description);
+  setMeta("name", "twitter:image", h.twitterImage);
+  setMeta("property", "og:image", h.image);
+  setMeta("name", "twitter:image:alt", h.imageAlt);
 
   document.head.querySelectorAll("link[rel='canonical'], link[rel='alternate'][hreflang]").forEach((n) => n.remove());
   document.head.querySelectorAll("meta[property='og:url'], meta[property='og:locale:alternate']").forEach((n) => n.remove());
@@ -45,6 +51,13 @@ function apply(h: Head) {
   }
   for (const a of h.alternates) add("link", { rel: "alternate", hreflang: a.hreflang, href: a.href });
   for (const l of h.otherLocales) add("meta", { property: "og:locale:alternate", content: l });
+  document.head.querySelectorAll("script[type='application/ld+json']").forEach((n) => n.remove());
+  for (const block of h.jsonLd) {
+    const el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.textContent = JSON.stringify(block).replace(/</g, "\\u003c");
+    document.head.appendChild(el);
+  }
 }
 
 /** Keeps the title, description, canonical and hreflang tags in step with the page while navigating. */
@@ -53,6 +66,7 @@ export function useSeo(lang: Lang, pathname: string) {
   useEffect(() => {
     const page = pageOf(stripLang(pathname));
     const names = Object.fromEntries(providerData.providers.map((p) => [p.id, p.name]));
-    apply(headFor(lang, page, t, LANGS, names));
+    const pro = { amountMinor: pricing.plans.pro.amount_minor, checkoutUrl: pricing.plans.pro.checkout_url };
+    apply(headFor(lang, page, t, LANGS, names, pro));
   }, [lang, pathname, t]);
 }

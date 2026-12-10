@@ -1,6 +1,7 @@
 // Build-time entry for the prerender (`vite build --ssr`). Never shipped to the browser.
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
+import pricing from "../../config/pricing.json";
 import { CONTACT } from "./contact";
 import { App } from "./App";
 import { LANGS, LOCALES, type Lang } from "./i18n/config";
@@ -16,6 +17,7 @@ export function render(url: string): string {
   );
 }
 
+const pro = { amountMinor: pricing.plans.pro.amount_minor, checkoutUrl: pricing.plans.pro.checkout_url };
 const names = Object.fromEntries(providerData.providers.map((p) => [p.id, p.name]));
 
 const tFor = (lang: Lang) => (key: string, vars?: Record<string, string | number>) => {
@@ -38,7 +40,7 @@ export function routes(): Route[] {
       lang,
       page,
       url: localePath(lang, page ? `/${page}` : "/"),
-      head: headHtml(headFor(lang, page, tFor(lang), LANGS, names)),
+      head: headHtml(headFor(lang, page, tFor(lang), LANGS, names, pro)),
     })),
   );
 }
