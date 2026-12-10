@@ -74,9 +74,7 @@ def test_refund_and_terms_cover_one_time_and_subscription(lang: str) -> None:
         "pricing.note.mor",
         "legal.payments.body",
     ):
-        assert (
-            "Dodo" in msgs[key] and "Paddle" in msgs[key]
-        )  # said to be NOT used for Merqli's own sales
+        assert "Dodo" not in msgs[key] and "Paddle" not in msgs[key]  # Polar only
     for key in ("refund.pro.body", "refund.monitor.body", "refund.how.body"):
         assert "paddle.net" not in msgs[key] and "Dodo" not in msgs[key]
     for key in ("terms.orders.body", "refund.processor.body", "pricing.note.mor"):
